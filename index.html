@@ -30,15 +30,17 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luca Monteserin · Fotógrafo & Filmmaker</title>
-  <meta name="description" content="Servicio integral de Fotografía y Filmación de Quinceaños, Bodas y Graduaciones. Descubrí trabajos recientes y armá una cotización para tu evento. ¿Planeamos el tuyo?">
+  <meta name="description" content="Fotografía y filmación de quinceaños, bodas y graduaciones en Rafaela, Santa Fe y zona. Cobertura de eventos con mirada natural, emotiva y cinematográfica.">
   <meta name="theme-color" content="#050505">
+  <meta name="geo.region" content="AR-S">
+  <meta name="geo.placename" content="Rafaela, Santa Fe">
   <link rel="canonical" href="https://www.lucamonteserin.com.ar/">
   
   <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.lucamonteserin.com.ar/">
   <meta property="og:title" content="Luca Monteserin · Fotógrafo & Filmmaker">
-  <meta property="og:description" content="Servicio integral de Fotografía y Filmación de Quinceaños, Bodas y Graduaciones. Descubrí trabajos recientes y armá una cotización para tu evento. ¿Planeamos el tuyo?">
+  <meta property="og:description" content="Fotografía y filmación de quinceaños, bodas y graduaciones en Rafaela, Santa Fe y zona. Cobertura de eventos con mirada natural, emotiva y cinematográfica.">
   <meta property="og:image" content="https://www.lucamonteserin.com.ar/portada.jpg">
   
   <!-- Thumbnail para buscadores -->
@@ -53,6 +55,8 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
 
   
   <link rel="preconnect" href="https://cdn.picflow.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Datos estructurados para Google -->
   <script type="application/ld+json">
@@ -63,7 +67,9 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
     "url": "https://www.lucamonteserin.com.ar",
     "image": "https://www.lucamonteserin.com.ar/portada.jpg",
     "primaryImageOfPage": "https://www.lucamonteserin.com.ar/portada.jpg",
-    "description": "Fotografía y Filmación de Quinceaños, Bodas y Graduaciones.",
+    "description": "Fotografía y filmación de quinceaños, bodas y graduaciones en Rafaela, Santa Fe y zona.",
+    "areaServed": [{"@type":"City","name":"Rafaela"},{"@type":"AdministrativeArea","name":"Santa Fe"}],
+    "knowsAbout": ["Fotografía de eventos", "Filmación de eventos", "Fotografía de bodas", "Fotografía de quinceaños", "Fotografía de graduaciones"],
     "telephone": "+5493492591128",
     "sameAs": ["https://instagram.com/lucamonteserin"]
   }
@@ -501,6 +507,47 @@ html, body { background: #050505 !important; color: #e5e5e5; }
   #hero-content { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 }
 
+
+/* EXPERIENCIA VISUAL REFINADA */
+:root { --surface:#0b0b0b; --surface-soft:#111; --line:rgba(255,255,255,.12); }
+html { scroll-behavior:smooth; }
+body { letter-spacing:-.012em; }
+h1,h2,h3 { text-wrap:balance; }
+p { text-wrap:pretty; }
+#main-header { padding-inline: max(0px, env(safe-area-inset-left)); }
+#main-header.scrolled { box-shadow:0 12px 38px rgba(0,0,0,.32); }
+#hero { isolation:isolate; }
+#hero::after { content:""; position:absolute; inset:0; z-index:11; pointer-events:none; background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 55%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 58%); }
+#hero-content { position:relative; z-index:20; }
+#hero-title img { filter:drop-shadow(0 8px 28px rgba(0,0,0,.55)); }
+.hero-slide img { transform:scale(1.025); transition:transform 7s ease, opacity 1.2s ease; }
+.hero-slide.active img { transform:scale(1); }
+#proyectos .section-kicker, .section-kicker { color:#a3a3a3; font-size:.68rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; }
+#gallery .card { border-radius:1.15rem; background:#0b0b0b; transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s; }
+#gallery .card:hover { transform:translateY(-6px); }
+#gallery .card img { transition:transform .8s cubic-bezier(.16,1,.3,1),filter .5s; }
+#gallery .card:hover img { filter:contrast(1.04); }
+#servicios .service-card, #metodo .method-card { background:linear-gradient(145deg,#141414,#090909); border:1px solid var(--line); border-radius:1.25rem; transition:transform .35s,border-color .35s,background .35s; }
+#servicios .service-card:hover, #metodo .method-card:hover { transform:translateY(-5px); border-color:rgba(255,255,255,.3); background:linear-gradient(145deg,#191919,#0b0b0b); }
+#servicios .service-icon { display:grid; place-items:center; width:2.8rem; height:2.8rem; border:1px solid rgba(255,255,255,.16); border-radius:50%; color:#eee; }
+#slider-cinematico video { background:#111; }
+#presupuesto-seccion { scroll-margin-top:5rem; }
+#mobile-contact { padding-bottom:max(.8rem,env(safe-area-inset-bottom)); }
+#mobile-contact a { box-shadow:0 12px 35px rgba(0,0,0,.45); }
+@media(min-width:768px) { #mobile-contact { display:none; } }
+@media(max-width:640px) {
+  #hero { min-height: min(760px,100svh); height:100svh; padding-bottom:7rem; }
+  #hero-title img { max-width: min(100%,680px); }
+  #proyectos .section-heading { font-size:clamp(2rem,9vw,3rem); }
+  #servicios, #metodo { padding-block:4.5rem; }
+  #gallery .card { border-radius:1rem; }
+  #mobile-contact { display:block; }
+  body { padding-bottom:4.6rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-slide img, #gallery .card, #gallery .card img, #servicios .service-card, #metodo .method-card { transition:none!important; transform:none!important; }
+}
+
 </style>
 </head>
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-gold-400 selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -530,6 +577,7 @@ html, body { background: #050505 !important; color: #e5e5e5; }
   </button>
 
   <nav class="flex flex-col items-center space-y-6 text-center max-w-lg px-6">
+    <a href="#servicios" data-target="#servicios" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Servicios</a>
     <a href="#proyectos" data-target="#proyectos" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Destacados</a>
     <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Presupuesto</a>
 
@@ -555,6 +603,7 @@ html, body { background: #050505 !important; color: #e5e5e5; }
         <img src="titulo.svg" alt="Fotografía y filmación para tu gran noche" class="w-full h-auto object-contain drop-shadow-lg" />
       </h1>
       
+      <p class="section-kicker mb-3">Fotografía & filmación · Rafaela y zona</p>
       <p class="max-w-xl text-sm sm:text-base text-white/85 leading-relaxed mb-4">QUINCEAÑOS, BODAS Y GRADUACIONES</p>
       
       <div class="mt-1 flex flex-row items-center justify-center gap-1.5 sm:gap-2 w-full max-w-md">
@@ -563,7 +612,25 @@ html, body { background: #050505 !important; color: #e5e5e5; }
           <span>Presupuestar</span>
         </a>
       </div>
+      <a href="#proyectos" data-target="#proyectos" class="mt-9 inline-flex flex-col items-center gap-2 text-[10px] uppercase tracking-[.24em] text-white/60 hover:text-white transition-colors" aria-label="Desplazarse para ver trabajos destacados">
+        <span>Descubrí mi trabajo</span><i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </a>
 
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="relative z-20 border-t border-white/10 bg-[#080808] py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mb-12 reveal">
+      <p class="section-kicker mb-4">Coberturas</p>
+      <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">Cada historia merece ser contada.</h2>
+      <p class="text-sm sm:text-base leading-relaxed text-zinc-400">Acompaño momentos únicos con fotografía y video, cuidando los detalles y buscando que cada recuerdo se sienta tan real como ese día.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <article class="service-card p-7 sm:p-8 reveal"><span class="service-icon mb-7"><i data-lucide="sparkles" class="w-5 h-5"></i></span><p class="section-kicker mb-3">01 / Celebraciones</p><h3 class="text-2xl font-semibold text-white mb-3">Quinceaños</h3><p class="text-sm leading-relaxed text-zinc-400">Desde los preparativos hasta la fiesta: los momentos, las personas y todos esos detalles que hacen única la noche.</p></article>
+      <article class="service-card p-7 sm:p-8 reveal"><span class="service-icon mb-7"><i data-lucide="heart" class="w-5 h-5"></i></span><p class="section-kicker mb-3">02 / Historias</p><h3 class="text-2xl font-semibold text-white mb-3">Bodas</h3><p class="text-sm leading-relaxed text-zinc-400">Una mirada natural y emotiva para guardar cada instante de una historia que merece quedar para siempre.</p></article>
+      <article class="service-card p-7 sm:p-8 reveal"><span class="service-icon mb-7"><i data-lucide="graduation-cap" class="w-5 h-5"></i></span><p class="section-kicker mb-3">03 / Nuevos comienzos</p><h3 class="text-2xl font-semibold text-white mb-3">Graduaciones</h3><p class="text-sm leading-relaxed text-zinc-400">La emoción de cerrar una etapa y celebrar todo lo que viene, con fotos y videos para compartir.</p></article>
     </div>
   </div>
 </section>
@@ -571,60 +638,62 @@ html, body { background: #050505 !important; color: #e5e5e5; }
 <section id="proyectos" class="relative py-24 bg-warm-950 z-20 shadow-[0_-30px_50px_rgba(12,11,10,1)] border-t border-white/5">
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
     <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-      <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">Historias para volver a vivir</h2>
+      <p class="section-kicker mb-4">Una selección de historias reales</p>
+      <h2 class="section-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">Historias para volver a vivir</h2>
+      <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">Un recorrido por algunos de los momentos que tuve la alegría de registrar. Entrá a cada historia para ver la galería completa.</p>
     </div>
     
     <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       <a href="https://lucamonteserin.picflow.com/xvgera" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1282/fa8c4fd5-0ea0-4fb6-b5de-c2b2411df6ca.jpg" alt="XV Geraldine" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/fa8c4fd5-0ea0-4fb6-b5de-c2b2411df6ca.jpg" alt="XV Geraldine" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">XV GERALDINE</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/xvcata" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1280/9677b423-0791-42c7-b9e5-a99c6784d29b.jpg" alt="XV Cata" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/9677b423-0791-42c7-b9e5-a99c6784d29b.jpg" alt="XV Cata" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">XV CATA</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/xvmartina" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1280/71e223c0-7fbd-4b2d-b14e-8f84e005a30e.jpg" alt="XV Martina" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/71e223c0-7fbd-4b2d-b14e-8f84e005a30e.jpg" alt="XV Martina" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">XV MARTINA</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/agoyfran" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1282/d4d58354-d5b2-4339-8f9f-d5020d298a51.jpg" alt="Agos & Fran" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/d4d58354-d5b2-4339-8f9f-d5020d298a51.jpg" alt="Agos & Fran" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">AGO & FRAN</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/daiypablo" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900 relative"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1282/f0a1cf7f-9d97-4826-b784-9ea0214a73cb.jpg" alt="DAI & PABLO" class="w-full h-full object-cover scale-[1.01] transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900 relative"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/f0a1cf7f-9d97-4826-b784-9ea0214a73cb.jpg" alt="DAI & PABLO" class="w-full h-full object-cover scale-[1.01] transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">DAI & PABLO</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/facuyluci" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1280x1920/e9e9477d-0f40-45f0-8ac5-3b3f902b4778.jpg" alt="Facu & Luci" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1280x1920/e9e9477d-0f40-45f0-8ac5-3b3f902b4778.jpg" alt="Facu & Luci" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">FACU & LUCI</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/ataliva2026" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1280/a3994a59-c48e-4a19-8bbb-d6c838c217ee.jpg" alt="Ataliva 2026" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/a3994a59-c48e-4a19-8bbb-d6c838c217ee.jpg" alt="Ataliva 2026" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">VILLA SAN JOSÉ 2025</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/villasanjose2025" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1280/4f9d2884-ca8a-41d6-963a-d7d25563fcec.jpg" alt="Villa San José 2025" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/4f9d2884-ca8a-41d6-963a-d7d25563fcec.jpg" alt="Villa San José 2025" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">COLEGIO MISERICORDIA 2025</h3></div>
       </a>
 
       <a href="https://lucamonteserin.picflow.com/misericordia2025" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1282/cf169899-471f-4e0d-a7a5-92f284d0eee4.jpg" alt="Colegio Misericordia" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
+        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/cf169899-471f-4e0d-a7a5-92f284d0eee4.jpg" alt="Colegio Misericordia" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
         <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">ATALIVA 2026</h3></div>
       </a>
@@ -669,6 +738,22 @@ html, body { background: #050505 !important; color: #e5e5e5; }
         <video src="https://cdn.picflow.com/assets/videos/caa5af15-21d2-41a6-99a9-8b274727eb9b/caa5af15-21d2-41a6-99a9-8b274727eb9b.mp4" muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 block"></video>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="metodo" class="relative z-20 border-t border-white/10 bg-[#0b0b0b] py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+      <p class="section-kicker mb-4">El proceso</p>
+      <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">Simple desde el primer mensaje.</h2>
+      <p class="text-sm sm:text-base text-zinc-400">La idea es que disfrutes tu evento. Yo me ocupo de registrar lo importante.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <article class="method-card p-7 reveal"><p class="text-xs tracking-[.2em] text-zinc-500 mb-5">PASO 01</p><h3 class="text-xl font-semibold text-white mb-2">Lo conversamos</h3><p class="text-sm leading-relaxed text-zinc-400">Me contás qué estás organizando, la fecha y qué tipo de cobertura imaginás.</p></article>
+      <article class="method-card p-7 reveal"><p class="text-xs tracking-[.2em] text-zinc-500 mb-5">PASO 02</p><h3 class="text-xl font-semibold text-white mb-2">Lo planificamos</h3><p class="text-sm leading-relaxed text-zinc-400">Definimos juntos los momentos importantes y la propuesta que mejor se adapta a tu evento.</p></article>
+      <article class="method-card p-7 reveal"><p class="text-xs tracking-[.2em] text-zinc-500 mb-5">PASO 03</p><h3 class="text-xl font-semibold text-white mb-2">Lo volvés a vivir</h3><p class="text-sm leading-relaxed text-zinc-400">Después del evento, recibís el material editado para revivir y compartir cada recuerdo.</p></article>
+    </div>
+    <div class="text-center mt-10 reveal"><a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-3 text-xs font-semibold uppercase tracking-[.16em] text-white hover:bg-white hover:text-black transition-all">Hablemos de tu evento <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
   </div>
 </section>
 
@@ -878,6 +963,19 @@ html, body { background: #050505 !important; color: #e5e5e5; }
   </div>
 </section>
 
+<section id="contacto" class="relative z-20 overflow-hidden border-t border-white/10 bg-[#050505] py-20 sm:py-28">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.09),transparent 60%)"></div>
+  <div class="relative max-w-4xl mx-auto px-6 text-center reveal">
+    <p class="section-kicker mb-5">Tu historia empieza acá</p>
+    <h2 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white mb-5">¿Tenés una fecha en mente?</h2>
+    <p class="max-w-xl mx-auto text-sm sm:text-base leading-relaxed text-zinc-400 mb-8">Contame qué estás preparando y vemos juntos cómo registrar ese momento.</p>
+    <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20quiero%20consultarte%20por%20la%20fotograf%C3%ADa%20y%20filmaci%C3%B3n%20de%20mi%20evento." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 rounded-full bg-white text-black px-7 py-4 text-xs font-bold uppercase tracking-[.16em] hover:bg-zinc-200 hover:-translate-y-1 transition-all">
+      <i data-lucide="message-circle" class="w-4 h-4"></i> Escribime por WhatsApp <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+    </a>
+    <p class="mt-5 text-[11px] tracking-wide text-zinc-600">Fotografía y filmación en Rafaela y zona.</p>
+  </div>
+</section>
+
 </main>
 
 <footer class="relative z-20 w-full border-t border-amber-500/10 bg-warm-950 py-8">
@@ -906,6 +1004,12 @@ html, body { background: #050505 !important; color: #e5e5e5; }
     </div>
   </div>
 </footer>
+
+<div id="mobile-contact" class="fixed bottom-0 inset-x-0 z-40 px-4 pt-3 bg-gradient-to-t from-black via-black/95 to-transparent">
+  <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20estuve%20viendo%20tu%20web%20y%20quiero%20consultarte%20por%20una%20cobertura." target="_blank" rel="noopener noreferrer" class="w-full max-w-md mx-auto flex items-center justify-center gap-2 rounded-full bg-white text-black py-3.5 px-5 text-xs font-bold uppercase tracking-[.12em]">
+    <i data-lucide="message-circle" class="w-4 h-4"></i> Consultar disponibilidad
+  </a>
+</div>
 
 <div id="toast" role="status" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-4 rounded-2xl glass-panel border border-gold-500/30 text-white text-sm shadow-2xl"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i><span id="toast-msg"></span></div>
 
@@ -989,7 +1093,7 @@ function initHeroSlider() {
   };
 
   // Las diapositivas avanzan aunque el usuario no tenga IntersectionObserver.
-  window.setInterval(activateNext, 5200);
+  if (!prefersReducedMotion) window.setInterval(activateNext, 5200);
 }
 
 // Menú móvil
@@ -1037,9 +1141,24 @@ function initVideoSlider() {
   if (!sliderSection || !track) return;
 
   const videos = [...track.querySelectorAll('video')];
-  videos.forEach(vid => {
-    vid.muted = true;
-    vid.play().catch(() => {});
+  const motionOK = !prefersReducedMotion;
+  const setVideoPlayback = (shouldPlay) => {
+    videos.forEach(vid => {
+      vid.muted = true;
+      if (shouldPlay && motionOK) vid.play().catch(() => {});
+      else vid.pause();
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(entries => {
+      setVideoPlayback(entries.some(entry => entry.isIntersecting));
+    }, { threshold: 0.08 });
+    videoObserver.observe(sliderSection);
+  } else {
+    setVideoPlayback(true);
+  }
+  document.addEventListener('visibilitychange', () => {
+    setVideoPlayback(!document.hidden && sliderSection.getBoundingClientRect().bottom > 0 && sliderSection.getBoundingClientRect().top < innerHeight);
   });
 
   let currentX = 0;
@@ -1082,7 +1201,7 @@ function initVideoSlider() {
     requestAnimationFrame(animateSlider);
   }
 
-  requestAnimationFrame(animateSlider);
+  if (!prefersReducedMotion) requestAnimationFrame(animateSlider);
 }
 
 // ==========================================================================

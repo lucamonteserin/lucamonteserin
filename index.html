@@ -31,7 +31,7 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luca Monteserin · Fotógrafo & Filmmaker</title>
   <meta name="description" content="Servicio integral de Fotografía y Filmación de Quinceaños, Bodas y Graduaciones. Descubrí trabajos recientes y armá una cotización para tu evento. ¿Planeamos el tuyo?">
-  <meta name="theme-color" content="#11100e">
+  <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://www.lucamonteserin.com.ar/">
   
   <!-- Open Graph / Redes Sociales -->
@@ -51,7 +51,7 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="stylesheet" href="styles.css">  
+  
   <link rel="preconnect" href="https://cdn.picflow.com" crossorigin>
 
   <!-- Datos estructurados para Google -->
@@ -82,20 +82,426 @@ tailwind.config = {
       fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
       colors: {
         gold: {
-          300: '#f2e8ce',
-          400: '#d7bf88',
-          500: '#b99856'
+          300: '#f5f5f5',
+          400: '#d4d4d4',
+          500: '#a3a3a3'
         },
         warm: {
-          950: '#0c0b0a',
-          900: '#141311',
-          800: '#1d1b18'
+          950: '#050505',
+          900: '#101010',
+          800: '#1b1b1b'
         }
       }
     }
   }
 }
 </script>
+<style>
+/* ==========================================================================
+Luca Monteserin | PH + VIDEO - Estilos Globales (Opaco y Estable)
+========================================================================== */
+
+section:not(#hero) {
+position: relative;
+z-index: 20;
+}
+
+#hero {
+z-index: 0;
+}
+
+:root {
+--ease: cubic-bezier(0.16, 1, 0.3, 1);
+--color-gold-300: #f5f5f5;
+--color-gold-400: #d4d4d4;
+--color-gold-500: #a3a3a3;
+--color-warm-950: #050505;
+--color-warm-900: #101010;
+--color-warm-800: #1b1b1b;
+}
+
+html {
+scroll-padding-top: 90px;
+scroll-behavior: smooth;
+}
+
+body {
+background: var(--color-warm-950);
+}
+
+::selection {
+background: rgba(215, 191, 136, 0.75);
+color: #11100e;
+}
+
+::-webkit-scrollbar {
+width: 6px;
+}
+::-webkit-scrollbar-track {
+background: var(--color-warm-950);
+}
+::-webkit-scrollbar-thumb {
+background: #2a2723;
+border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: var(--color-gold-500);
+}
+
+.spotlight-glow {
+pointer-events: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 450px;
+height: 450px;
+transform: translate(-50%, -50%);
+background: radial-gradient(circle, rgba(215, 191, 136, 0.055) 0%, rgba(185, 152, 86, 0.015) 40%, transparent 70%);
+border-radius: 50%;
+z-index: 9999;
+transition: opacity 0.3s ease;
+opacity: 0;
+}
+
+:focus-visible {
+outline: 2px solid var(--color-gold-400);
+outline-offset: 3px;
+}
+
+.skip {
+position: absolute;
+left: -999px;
+top: 8px;
+z-index: 100;
+background: var(--color-gold-400);
+color: var(--color-warm-950);
+padding: 8px 16px;
+border-radius: 9999px;
+font-weight: 700;
+}
+.skip:focus {
+left: 8px;
+}
+
+.glass-panel {
+background: rgba(23, 21, 18, 0.95);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border: 1px solid rgba(255, 255, 255, 0.07);
+transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.glass-panel:hover {
+border-color: rgba(230, 200, 117, 0.18);
+box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+}
+
+.gold-text {
+background: linear-gradient(135deg, #ffffff 0%, #e6c875 60%, #d4af37 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+#main-header {
+transition: background 0.5s var(--ease), border-color 0.5s, backdrop-filter 0.5s, transform 0.4s var(--ease);
+border-bottom: 1px solid transparent;
+}
+
+#main-header.scrolled {
+background: rgba(12, 11, 10, 0.85);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border-color: rgba(255, 255, 255, 0.08);
+box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.nav-link {
+position: relative;
+padding: 4px 0;
+}
+
+.nav-link::after {
+content: "";
+position: absolute;
+left: 0;
+right: 100%;
+bottom: -4px;
+height: 1px;
+background: var(--color-gold-500);
+transition: right 0.4s var(--ease);
+}
+
+.nav-link:hover::after,
+.nav-link.current::after {
+right: 0;
+}
+
+.hero-slide {
+position: absolute;
+inset: 0;
+opacity: 0;
+transition: opacity 1.5s ease-in-out;
+pointer-events: none;
+}
+
+.hero-slide.active {
+opacity: 1;
+}
+
+.hero-slide img {
+transform: scale(1.05);
+transition: transform 7s var(--ease);
+}
+
+.hero-slide.active img {
+transform: scale(1);
+}
+
+#hero-title img {
+max-width: 900px !important; /* <--- Actualizado a 900px (20% más grande) */
+width: 100% !important;
+height: auto !important;
+filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.28));
+}
+
+.reveal {
+opacity: 1;
+transform: none;
+transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+body.js-ready .reveal:not(.on) {
+opacity: 0;
+transform: translateY(24px);
+}
+
+body.js-ready .reveal.on {
+opacity: 1 !important;
+transform: none !important;
+}
+
+.card {
+transition: transform 0.6s var(--ease), border-color 0.4s, box-shadow 0.6s var(--ease);
+}
+
+.card:hover {
+transform: translateY(-6px);
+border-color: rgba(212, 175, 55, 0.25);
+box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.card img {
+transition: transform 1s var(--ease);
+}
+
+.card:hover img {
+transform: scale(1.05);
+}
+
+.btn {
+position: relative;
+overflow: hidden;
+transition: transform 0.3s var(--ease), background 0.3s;
+}
+
+.btn:hover {
+transform: translateY(-2px);
+}
+
+.btn:active {
+transform: scale(0.98);
+}
+
+#video-modal,
+#img-modal,
+#lightbox {
+z-index: 100 !important;
+}
+
+#lightbox {
+opacity: 0;
+transition: opacity 0.4s var(--ease);
+}
+
+#lightbox.open {
+opacity: 1;
+}
+
+.field {
+width: 100%;
+padding: 0.875rem 1rem;
+border-radius: 1rem;
+background: var(--color-warm-900);
+border: 1px solid rgba(255, 255, 255, 0.12);
+color: #fff;
+font-size: 0.875rem;
+}
+
+.field::placeholder {
+color: #8b95a5;
+}
+
+.field:focus {
+outline: none;
+border-color: var(--color-gold-400);
+box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.lbl {
+display: block;
+font-size: 0.75rem;
+letter-spacing: 0.06em;
+color: #cbd5e1;
+margin-bottom: 0.5rem;
+}
+
+.btn-glow {
+position: relative;
+transition: all 0.3s var(--ease);
+}
+
+.btn-glow:hover {
+box-shadow: 0 8px 24px rgba(185, 152, 86, 0.16);
+transform: translateY(-1px);
+}
+
+.opt {
+border: 1px solid rgba(255, 255, 255, 0.1);
+background: var(--color-warm-900);
+color: #cbd5e1;
+transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.3s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.opt[aria-pressed="true"] {
+background: var(--color-gold-400) !important;
+border-color: var(--color-gold-400) !important;
+color: var(--color-warm-950) !important;
+font-weight: 700;
+box-shadow: 0 4px 16px rgba(185, 152, 86, 0.18) !important;
+}
+
+#main-header .glass-panel {
+border-radius: 0 0 1.25rem 1.25rem;
+}
+
+#proyectos {
+background: linear-gradient(180deg, #15130f 0%, #050505 45%);
+}
+
+#slider-cinematico {
+border-top: 1px solid rgba(215, 191, 136, 0.09);
+border-bottom: 1px solid rgba(215, 191, 136, 0.09);
+}
+
+#gallery .card {
+border-color: rgba(255, 255, 255, 0.08);
+box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+}
+
+#gallery .card:hover {
+border-color: rgba(215, 191, 136, 0.28);
+box-shadow: 0 22px 48px rgba(0, 0, 0, 0.3);
+}
+
+#lightbox:focus {
+outline: none;
+}
+
+#toast {
+max-width: min(92vw, 28rem);
+}
+
+button, a, input, select, textarea {
+touch-action: manipulation;
+}
+
+@media (max-width: 640px) {
+  #hero { min-height: 600px; }
+  #proyectos { padding-top: 5rem; padding-bottom: 5rem; }
+  #gallery { gap: 1rem; }
+  #slider-cinematico .w-80 { width: 18rem; }
+  #slider-cinematico .h-80 { height: 18rem; }
+  #lightbox img { max-height: 62vh; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-glow { display: none; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+transition-duration: 0.01ms !important;
+scroll-behavior: auto !important;
+}
+.reveal {
+opacity: 1 !important;
+transform: none !important;
+}
+}
+
+
+
+/* ==========================================================================
+   PALETA MONOCROMÁTICA + FIXES DE VISIBILIDAD
+   ========================================================================== */
+:root {
+  --color-gold-300: #f5f5f5;
+  --color-gold-400: #d4d4d4;
+  --color-gold-500: #a3a3a3;
+  --color-warm-950: #050505;
+  --color-warm-900: #101010;
+  --color-warm-800: #1b1b1b;
+  color-scheme: dark;
+}
+html, body { background: #050505 !important; color: #e5e5e5; }
+::selection { background: #d4d4d4; color: #050505; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb, ::-webkit-scrollbar-thumb:hover { background: #737373; }
+:focus-visible { outline-color: #d4d4d4; }
+#main-header.scrolled { background: rgba(5,5,5,.88); border-color: rgba(255,255,255,.12); }
+.nav-link::after { background: #d4d4d4; }
+.glass-panel { background: rgba(17,17,17,.96); border-color: rgba(255,255,255,.10); }
+.glass-panel:hover, .card:hover, #gallery .card:hover { border-color: rgba(255,255,255,.3); }
+.gold-text {
+  background: linear-gradient(135deg,#fff 0%,#bdbdbd 65%,#777 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+#hero-content { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+#hero-title { width: 100%; }
+#hero-title img { display: block; width: min(100%, 900px) !important; height: auto !important; margin-inline: auto; }
+.hero-slide { visibility: hidden; }
+.hero-slide.active { opacity: 1; visibility: visible; }
+.hero-slide img { display: block; }
+#proyectos { background: linear-gradient(180deg,#111 0%,#050505 48%); }
+#slider-cinematico { border-color: rgba(255,255,255,.12); }
+.field, input, select, textarea { accent-color: #d4d4d4; }
+.field:focus, .field:focus-visible { border-color: #d4d4d4; box-shadow: 0 0 0 3px rgba(255,255,255,.10); }
+.opt[aria-pressed="true"],
+.bg-amber-400, .hover\:bg-amber-400:hover,
+.bg-gold-400, .hover\\:bg-gold-400:hover,
+.bg-emerald-500, .hover\\:bg-emerald-600:hover {
+  background-color: #e5e5e5 !important;
+  border-color: #e5e5e5 !important;
+  color: #050505 !important;
+}
+.text-amber-400, .text-amber-300, .text-gold-400, .text-gold-500,
+.text-emerald-400, .text-emerald-500, .text-sky-400 {
+  color: #d4d4d4 !important;
+}
+.border-amber-400, .border-amber-500, .border-gold-400, .border-gold-500,
+.border-emerald-500, .border-sky-400 { border-color: rgba(255,255,255,.28) !important; }
+.shadow-amber-500\/20, .shadow-emerald-950\/40 { --tw-shadow-color: rgba(255,255,255,.08) !important; }
+.bg-emerald-500 { background-color: #e5e5e5 !important; color: #050505 !important; }
+.text-zinc-950 { color: #050505 !important; }
+#toast { border-color: rgba(255,255,255,.2); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-slide img { transition: none !important; }
+  #hero-content { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+}
+
+</style>
 </head>
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-gold-400 selection:text-black min-h-screen flex flex-col overflow-x-hidden">
 
@@ -125,17 +531,9 @@ tailwind.config = {
 
   <nav class="flex flex-col items-center space-y-6 text-center max-w-lg px-6">
     <a href="#proyectos" data-target="#proyectos" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Destacados</a>
-    <a href="galeria/" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Galería</a>
-    <a href="equipo/" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Equipo</a>
     <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Presupuesto</a>
 
     <div class="w-16 h-px bg-white/10 my-4"></div>
-
-    <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-2">
-      <a href="galeria/?cat=quince" class="menu-nav-link text-sm font-semibold tracking-widest text-gold-400 border border-gold-400/30 px-5 py-2.5 rounded-full hover:bg-gold-400 hover:text-warm-950 transition-all">Quinceaños</a>
-      <a href="galeria/?cat=bodas" class="menu-nav-link text-sm font-semibold tracking-widest text-gold-400 border border-gold-400/30 px-5 py-2.5 rounded-full hover:bg-gold-400 hover:text-warm-950 transition-all">Bodas</a>
-      <a href="galeria/?cat=graduaciones" class="menu-nav-link text-sm font-semibold tracking-widest text-gold-400 border border-gold-400/30 px-5 py-2.5 rounded-full hover:bg-gold-400 hover:text-warm-950 transition-all">Graduaciones</a>
-    </div>
   </nav>
 </div>
 
@@ -163,10 +561,6 @@ tailwind.config = {
         <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="btn btn-glow flex-1 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest text-warm-950 bg-gold-400 hover:bg-gold-300 flex items-center justify-center gap-2 shadow-lg">
           <i data-lucide="calculator" style="width: 20px !important; height: 20px !important; min-width: 20px;" class="pointer-events-none"></i>
           <span>Presupuestar</span>
-        </a>
-        <a href="galeria/" class="btn flex-1 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest text-slate-100 bg-white/5 hover:bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center gap-2 shadow-lg">
-          <i data-lucide="grid" style="width: 20px !important; height: 20px !important; min-width: 20px;" class="text-gold-400 pointer-events-none"></i>
-          <span>Ver galería</span>
         </a>
       </div>
 
@@ -237,10 +631,6 @@ tailwind.config = {
     </div>
 
     <div class="mt-16 text-center reveal">
-      <a href="galeria/" class="btn btn-glow inline-flex items-center gap-3 px-10 py-4 rounded-full bg-gold-400 hover:bg-gold-300 text-warm-950 font-bold text-xs uppercase tracking-widest shadow-xl">
-        <i data-lucide="layers" class="w-4 h-4"></i>
-        <span>Ver galería completa</span>
-      </a>
     </div>
   </div>
 </section>
@@ -519,6 +909,613 @@ tailwind.config = {
 
 <div id="toast" role="status" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-4 rounded-2xl glass-panel border border-gold-500/30 text-white text-sm shadow-2xl"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i><span id="toast-msg"></span></div>
 
-<script src="main.js"></script>
+<script>
+/**
+ * ==========================================================================
+ * Luca Monteserin © | PH + VIDEO - Script Principal Definitivo y Blindado
+ * ==========================================================================
+ */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const WA = "5493492591128";
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2, '0');
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const todayKey = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+function toast(m) {
+  const t = $('#toast');
+  if (!t) return;
+  $('#toast-msg').textContent = m;
+  t.classList.add('flex', 'show');
+  t.classList.remove('hidden');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex', 'show'); }, 3500);
+}
+
+// ==========================================================================
+// 1. Control del Header y Hero
+// ==========================================================================
+const mainHeader = $('#main-header');
+const heroSection = $('#hero');
+
+// El encabezado cambia al desplazarse, pero el contenido del hero nunca se oculta.
+window.addEventListener('scroll', () => {
+  if (!mainHeader || !heroSection) return;
+  mainHeader.classList.toggle('scrolled', window.scrollY > heroSection.offsetHeight - 80);
+}, { passive: true });
+
+// Carrusel del hero: precarga cada imagen y activa la diapositiva cuando está lista.
+function initHeroSlider() {
+  const slides = $$('.hero-slide');
+  if (slides.length < 2) return;
+
+  let current = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
+  slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
+
+  const activateNext = () => {
+    if (document.hidden) return;
+    const nextIndex = (current + 1) % slides.length;
+    const nextSlide = slides[nextIndex];
+    const img = nextSlide.querySelector('img');
+
+    const show = () => {
+      slides[current].classList.remove('active');
+      nextSlide.classList.add('active');
+      current = nextIndex;
+    };
+
+    if (!img) {
+      show();
+      return;
+    }
+
+    if (!img.src && img.dataset.src) {
+      img.loading = 'eager';
+      img.addEventListener('load', show, { once: true });
+      img.addEventListener('error', show, { once: true });
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+      return;
+    }
+
+    if (img.complete) {
+      show();
+      return;
+    }
+    img.addEventListener('load', show, { once: true });
+    img.addEventListener('error', show, { once: true });
+  };
+
+  // Las diapositivas avanzan aunque el usuario no tenga IntersectionObserver.
+  window.setInterval(activateNext, 5200);
+}
+
+// Menú móvil
+const menuBtn = $('#menu-btn');
+const fullscreenMenu = $('#fullscreen-menu');
+const closeMenuBtn = $('#close-menu-btn');
+
+function openMenu() {
+  if (!fullscreenMenu) return;
+  fullscreenMenu.classList.remove('hidden');
+  fullscreenMenu.classList.add('flex');
+  document.body.classList.add('overflow-hidden');
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeMenu() {
+  if (!fullscreenMenu) return;
+  fullscreenMenu.classList.add('hidden');
+  fullscreenMenu.classList.remove('flex');
+  document.body.classList.remove('overflow-hidden');
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+if (menuBtn && fullscreenMenu) {
+  menuBtn.addEventListener('click', openMenu);
+  if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+  fullscreenMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !fullscreenMenu.classList.contains('hidden')) {
+      closeMenu();
+    }
+  });
+}
+
+// ==========================================================================
+// 2. Slider Cinemático de Videos (100% Funcional y Blindado)
+// ==========================================================================
+function initVideoSlider() {
+  const sliderSection = document.getElementById('slider-cinematico');
+  const track = document.getElementById('marquee-track');
+
+  if (!sliderSection || !track) return;
+
+  const videos = [...track.querySelectorAll('video')];
+  videos.forEach(vid => {
+    vid.muted = true;
+    vid.play().catch(() => {});
+  });
+
+  let currentX = 0;
+  let baseSpeed = 1.2;
+  let targetSpeed = baseSpeed;
+
+  sliderSection.addEventListener('mousemove', (e) => {
+    const rect = sliderSection.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const normalized = (mouseX / rect.width) * 2 - 1;
+    targetSpeed = normalized * 3.5;
+  });
+
+  sliderSection.addEventListener('mouseleave', () => {
+    targetSpeed = baseSpeed;
+  });
+
+  sliderSection.addEventListener('touchmove', () => {
+    targetSpeed = 2.0;
+  }, { passive: true });
+
+  sliderSection.addEventListener('touchend', () => {
+    targetSpeed = baseSpeed;
+  });
+
+  function animateSlider() {
+    let activeTarget = (targetSpeed === baseSpeed) ? baseSpeed : -targetSpeed;
+    currentX -= activeTarget;
+
+    const halfWidth = track.scrollWidth / 2;
+    if (halfWidth > 0) {
+      if (currentX <= -halfWidth) {
+        currentX += halfWidth;
+      } else if (currentX >= 0) {
+        currentX -= halfWidth;
+      }
+    }
+
+    track.style.transform = `translateX(${currentX}px)`;
+    requestAnimationFrame(animateSlider);
+  }
+
+  requestAnimationFrame(animateSlider);
+}
+
+// ==========================================================================
+// 3. Lógica del Presupuestador de Eventos
+// ==========================================================================
+let tipoEvento = 'quince';
+let tarifaPorHoraUSD = 60;
+let horas = 8;
+let sesiones = 0;
+let tipoCobertura = 'foto';
+let extraFotoUSD = 0;
+let extraVideoUSD = 0;
+let extraExpressUSD = 0;
+let extraLiveUSD = 0;
+let extraDroneUSD = 0;
+let mensajeWhatsAppInterno = '';
+let cotizacionDolar = 1535;
+const TARIFA_SESION_USD = 120;
+
+function resaltarBotonActivo(element, activo) {
+  if (!element) return;
+  if (activo) {
+    element.classList.remove('text-white', 'bg-white/5', 'sm:bg-zinc-800');
+    element.classList.add('bg-amber-400', 'text-zinc-950', 'border-amber-400', 'font-bold');
+    element.setAttribute('aria-pressed', 'true');
+  } else {
+    element.classList.remove('bg-amber-400', 'text-zinc-950', 'border-amber-400', 'font-bold');
+    element.classList.add('text-white', 'bg-white/5', 'sm:bg-zinc-800');
+    element.setAttribute('aria-pressed', 'false');
+  }
+}
+
+async function obtenerDolar() {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch('https://dolarapi.com/v1/dolares/oficial', { signal: controller.signal });
+    clearTimeout(timeoutId);
+    const data = await res.json();
+    if (data && data.venta) {
+      cotizacionDolar = data.venta;
+      const label = $('#dolar-label');
+      if (label) label.textContent = `Dólar oficial: $${cotizacionDolar}`;
+    }
+  } catch (e) {
+    const label = $('#dolar-label');
+    if (label) label.textContent = `Dólar oficial: $${cotizacionDolar} (ref)`;
+  }
+  calcular();
+}
+
+function actualizarDisponibilidad() {
+  const btnSes1 = $('#btn-ses-1');
+  const btnSes2 = $('#btn-ses-2');
+  const btnSes = $$('.btn-ses');
+  const btnXPhoto = $('#btn-xphoto');
+  const btnXVideo = $('#btn-xvideo');
+  const btnExpress = $('#btn-express');
+  const btnLive = $('#btn-live');
+  const btnDrone = $('#btn-drone');
+
+  if (tipoCobertura === 'ambos') {
+    if (btnSes1) {
+      btnSes1.disabled = true;
+      btnSes1.setAttribute('aria-disabled', 'true');
+      btnSes1.classList.remove('bg-amber-400', 'text-zinc-950', 'border-amber-400', 'font-bold');
+      btnSes1.classList.add('text-white', 'opacity-40', 'cursor-not-allowed');
+    }
+    if (sesiones === 1) {
+      btnSes.forEach(b => resaltarBotonActivo(b, false));
+      resaltarBotonActivo(btnSes2, true);
+      sesiones = 2;
+    }
+  } else if (btnSes1) {
+    btnSes1.disabled = false;
+    btnSes1.setAttribute('aria-disabled', 'false');
+    btnSes1.classList.remove('opacity-40', 'cursor-not-allowed');
+  }
+
+  if (tipoCobertura === 'video') {
+    if (btnXPhoto) { btnXPhoto.disabled = true; extraFotoUSD = 0; resaltarBotonActivo(btnXPhoto, false); btnXPhoto.classList.add('opacity-40', 'cursor-not-allowed'); }
+    if (btnExpress) { btnExpress.disabled = true; extraExpressUSD = 0; resaltarBotonActivo(btnExpress, false); btnExpress.classList.add('opacity-40', 'cursor-not-allowed'); }
+  } else {
+    if (btnXPhoto) { btnXPhoto.disabled = false; btnXPhoto.classList.remove('opacity-40', 'cursor-not-allowed'); }
+    if (btnExpress) { btnExpress.disabled = false; btnExpress.classList.remove('opacity-40', 'cursor-not-allowed'); }
+  }
+
+  if (tipoCobertura === 'foto') {
+    if (btnXVideo) { btnXVideo.disabled = true; extraVideoUSD = 0; resaltarBotonActivo(btnXVideo, false); btnXVideo.classList.add('opacity-40', 'cursor-not-allowed'); }
+    if (btnLive) { btnLive.disabled = true; extraLiveUSD = 0; resaltarBotonActivo(btnLive, false); btnLive.classList.add('opacity-40', 'cursor-not-allowed'); }
+    if (btnDrone) { btnDrone.disabled = true; extraDroneUSD = 0; resaltarBotonActivo(btnDrone, false); btnDrone.classList.add('opacity-40', 'cursor-not-allowed'); }
+  } else {
+    if (btnXVideo) { btnXVideo.disabled = false; btnXVideo.classList.remove('opacity-40', 'cursor-not-allowed'); }
+    if (btnLive) { btnLive.disabled = false; btnLive.classList.remove('opacity-40', 'cursor-not-allowed'); }
+    if (btnDrone) { btnDrone.disabled = false; btnDrone.classList.remove('opacity-40', 'cursor-not-allowed'); }
+  }
+}
+
+function calcularFinanciacion(totalListaARS) {
+  const pagoEfectivoEl = $('#pago-efectivo');
+  const containerSinInteres = $('#container-sin-interes');
+  if (!pagoEfectivoEl || !containerSinInteres) return '';
+
+  const totalEfectivo = totalListaARS * 0.85;
+  pagoEfectivoEl.textContent = `$${Math.round(totalEfectivo).toLocaleString('es-AR')} ARS`;
+
+  const opcionesSinInteres = [3]; 
+  if (totalListaARS > 2700000) opcionesSinInteres.push(6, 9, 12);
+  else if (totalListaARS > 1800000) opcionesSinInteres.push(6, 9);
+  else if (totalListaARS > 900000) opcionesSinInteres.push(6);
+
+  containerSinInteres.innerHTML = '';
+  let resumenSinInteresTexto = '';
+
+  opcionesSinInteres.forEach(n => {
+    const valorCuota = totalListaARS / n;
+    const valorFormateado = Math.round(valorCuota).toLocaleString('es-AR');
+    
+    const row = document.createElement('div');
+    row.className = 'flex justify-between items-center py-0.5';
+    row.innerHTML = `
+      <span class="text-zinc-400 flex items-center gap-1.5">
+        <i data-lucide="calendar" class="w-4 h-4 text-sky-400"></i> ${n} Cuotas sin interés:
+      </span>
+      <span class="font-medium text-sky-400">${n}x $${valorFormateado} ARS</span>
+    `;
+    containerSinInteres.appendChild(row);
+
+    resumenSinInteresTexto += `• ${n} Cuotas sin interés: ${n}x $${valorFormateado} ARS\n`;
+  });
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  return resumenSinInteresTexto;
+}
+
+function generarMensajeWhatsApp(resumenSinInteresTexto = '') {
+  const nombre = $('#client-name')?.value.trim() || 'Cliente';
+  const telefono = $('#client-phone')?.value.trim();
+  const fecha = $('#event-date')?.value;
+  const salon = $('#venue-name')?.value.trim();
+  const personas = $('#guest-count')?.value.trim();
+
+  let textoEvento = tipoEvento === 'quince' ? 'Quinceaños' : (tipoEvento === 'boda' ? 'Boda' : 'Graduación');
+  let textoCobertura = tipoCobertura === 'foto' ? 'Solo Foto' : (tipoCobertura === 'video' ? 'Solo Video' : 'Foto + Video');
+  let detallesEspecificos = '';
+
+  if (tipoEvento === 'graduacion') {
+    const cantGraduados = parseInt($('#grad-qty')?.value) || 0;
+    detallesEspecificos += `• Cantidad de graduados: ${cantGraduados}\n`;
+    detallesEspecificos += `• Horas de servicio: ${horas} hs\n`;
+
+    const momentosSeleccionados = [];
+    $$('.btn-grad-opt').forEach(btn => {
+      if (btn.classList.contains('bg-amber-400')) {
+        momentosSeleccionados.push(btn.getAttribute('data-nombre'));
+      }
+    });
+
+    if (momentosSeleccionados.length > 0) {
+      detallesEspecificos += `• Coberturas especiales: ${momentosSeleccionados.join(', ')}\n`;
+    }
+  } else {
+    detallesEspecificos += `• Horas de servicio: ${horas} hs\n`;
+    detallesEspecificos += `• Sesiones previas: ${sesiones}\n`;
+
+    const equipoSel = [];
+    if (extraFotoUSD > 0) equipoSel.push('2do Fotógrafo');
+    if (extraVideoUSD > 0) equipoSel.push('2do Videógrafo');
+    if (equipoSel.length > 0) {
+      detallesEspecificos += `• Equipo adicional: ${equipoSel.join(', ')}\n`;
+    }
+  }
+
+  const adicionalesSel = [];
+  if (extraExpressUSD > 0) adicionalesSel.push('Fotos Exprés');
+  if (extraLiveUSD > 0) adicionalesSel.push('Edición en Vivo');
+  if (extraDroneUSD > 0) adicionalesSel.push('Tomas Aéreas');
+
+  if (adicionalesSel.length > 0) {
+    detallesEspecificos += `• Adicionales: ${adicionalesSel.join(', ')}\n`;
+  }
+
+  const totalARS = $('#total-ars')?.textContent || '$0 ARS';
+  const totalUSD = $('#total-usd')?.textContent || '(USD $0)';
+  const totalEfectivo = $('#pago-efectivo')?.textContent || '$0 ARS';
+
+  let msg = `Hola! Mi nombre es ${nombre}.\n`;
+  msg += `Me gustaría cotizar el siguiente servicio:\n\n`;
+  msg += `📌 *DETALLES DEL EVENTO*\n`;
+  msg += `• Evento: ${textoEvento}\n`;
+  if (telefono) msg += `• WhatsApp de contacto: ${telefono}\n`;
+  if (fecha) msg += `• Fecha: ${fecha}\n`;
+  if (salon) msg += `• Salón / Lugar: ${salon}\n`;
+  if (personas) msg += `• Cantidad de personas: ${personas}\n`;
+  msg += `\n📌 *RESUMEN DE COBERTURA*\n`;
+  msg += `• Cobertura: ${textoCobertura}\n`;
+  msg += detallesEspecificos;
+
+  msg += `\n💰 *VALORES ESTIMADOS*\n`;
+  msg += `• Total de Lista: ${totalARS} ${totalUSD}\n`;
+  msg += `• Contado / Transferencia: ${totalEfectivo}\n`;
+  if (resumenSinInteresTexto) {
+    msg += resumenSinInteresTexto;
+  }
+  msg += `\n_Cotización calculada con Dólar Oficial de referencia ($${cotizacionDolar})._`;
+
+  mensajeWhatsAppInterno = msg;
+}
+
+function calcular() {
+  const totalArsEl = $('#total-ars');
+  const totalUsdEl = $('#total-usd');
+  if (!totalArsEl || !totalUsdEl) return;
+
+  let subtotalBaseUSD = 0;
+  let adicionalesSumUSD = 0;
+
+  if (tipoEvento === 'graduacion') {
+    const cantGraduados = parseInt($('#grad-qty')?.value) || 0;
+    let tarifaGraduadoHora = horas === 12 ? 60 : (horas === 10 ? 50 : 40);
+    if (tipoCobertura === 'ambos') tarifaGraduadoHora *= 2;
+
+    let tarifaOpcionesGraduado = 0;
+    $$('.btn-grad-opt').forEach(btn => {
+      if (btn.classList.contains('bg-amber-400')) {
+        let val = parseInt(btn.getAttribute('data-val')) || 4;
+        if (tipoCobertura === 'ambos') val *= 2;
+        tarifaOpcionesGraduado += val;
+      }
+    });
+
+    subtotalBaseUSD = cantGraduados * (tarifaGraduadoHora + tarifaOpcionesGraduado);
+    if (extraExpressUSD > 0) adicionalesSumUSD += 8;
+    if (extraLiveUSD > 0) adicionalesSumUSD += 12;
+    if (extraDroneUSD > 0) adicionalesSumUSD += 4;
+  } else {
+    const extraSesionesUSD = sesiones * TARIFA_SESION_USD;
+    subtotalBaseUSD = (tarifaPorHoraUSD * horas) + extraSesionesUSD + extraFotoUSD + extraVideoUSD;
+    adicionalesSumUSD = extraExpressUSD + extraLiveUSD + extraDroneUSD;
+  }
+
+  const totalUSD = subtotalBaseUSD + adicionalesSumUSD;
+  const totalListaARS = totalUSD * cotizacionDolar;
+
+  totalArsEl.textContent = `$${Math.round(totalListaARS).toLocaleString('es-AR')} ARS`;
+  totalUsdEl.textContent = `(USD $${totalUSD})`;
+
+  const resumenSinInteresTexto = calcularFinanciacion(totalListaARS);
+  generarMensajeWhatsApp(resumenSinInteresTexto);
+}
+
+function initPresupuestador() {
+  const btnEvs = $$('.btn-ev');
+  const btnCobs = $$('.btn-cob');
+  const btnHrs = $$('.btn-hr');
+  const btnSes = $$('.btn-ses');
+  const gradWrap = $('#grad-wrap');
+  const equipmentOptions = $('#equipment-options');
+  const sessionOptions = $('#session-options');
+
+  btnEvs.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const targetBtn = e.target.closest('.btn-ev');
+      if (!targetBtn) return;
+      btnEvs.forEach(b => resaltarBotonActivo(b, false));
+      resaltarBotonActivo(targetBtn, true);
+      tipoEvento = targetBtn.getAttribute('data-ev');
+
+      if (tipoEvento === 'graduacion') {
+        gradWrap?.classList.remove('hidden');
+        equipmentOptions?.classList.add('hidden');
+        sessionOptions?.classList.add('hidden');
+      } else {
+        gradWrap?.classList.add('hidden');
+        equipmentOptions?.classList.remove('hidden');
+        sessionOptions?.classList.remove('hidden');
+      }
+
+      actualizarDisponibilidad();
+      calcular();
+    });
+  });
+
+  $('#grad-qty')?.addEventListener('input', calcular);
+
+  $$('.btn-grad-opt').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const targetBtn = e.target.closest('.btn-grad-opt');
+      if (!targetBtn) return;
+      const estaActivo = targetBtn.classList.contains('bg-amber-400');
+      resaltarBotonActivo(targetBtn, !estaActivo);
+      calcular();
+    });
+  });
+
+  btnCobs.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const targetBtn = e.target.closest('.btn-cob');
+      if (!targetBtn) return;
+      btnCobs.forEach(b => resaltarBotonActivo(b, false));
+      resaltarBotonActivo(targetBtn, true);
+      tarifaPorHoraUSD = parseInt(targetBtn.getAttribute('data-tarifa'));
+      tipoCobertura = targetBtn.getAttribute('data-tipo');
+      actualizarDisponibilidad();
+      calcular();
+    });
+  });
+
+  btnHrs.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const targetBtn = e.target.closest('.btn-hr');
+      if (!targetBtn) return;
+      btnHrs.forEach(b => resaltarBotonActivo(b, false));
+      resaltarBotonActivo(targetBtn, true);
+      horas = parseInt(targetBtn.getAttribute('data-horas'));
+      calcular();
+    });
+  });
+
+  btnSes.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const targetBtn = e.target.closest('.btn-ses');
+      if (!targetBtn) return;
+      const valSesion = parseInt(targetBtn.getAttribute('data-sesiones'));
+      if (tipoCobertura === 'ambos' && valSesion === 1) return;
+
+      btnSes.forEach(b => resaltarBotonActivo(b, false));
+      resaltarBotonActivo(targetBtn, true);
+      sesiones = valSesion;
+      calcular();
+    });
+  });
+
+  const btnXPhoto = $('#btn-xphoto');
+  const btnXVideo = $('#btn-xvideo');
+  const btnExpress = $('#btn-express');
+  const btnLive = $('#btn-live');
+  const btnDrone = $('#btn-drone');
+
+  btnXPhoto?.addEventListener('click', () => {
+    if (tipoCobertura === 'video') return;
+    const activo = !btnXPhoto.classList.contains('bg-amber-400');
+    resaltarBotonActivo(btnXPhoto, activo);
+    extraFotoUSD = activo ? parseInt(btnXPhoto.getAttribute('data-val')) : 0;
+    calcular();
+  });
+
+  btnXVideo?.addEventListener('click', () => {
+    if (tipoCobertura === 'foto') return;
+    const activo = !btnXVideo.classList.contains('bg-amber-400');
+    resaltarBotonActivo(btnXVideo, activo);
+    extraVideoUSD = activo ? parseInt(btnXVideo.getAttribute('data-val')) : 0;
+    calcular();
+  });
+
+  btnExpress?.addEventListener('click', () => {
+    if (tipoCobertura === 'video') return;
+    const activo = !btnExpress.classList.contains('bg-amber-400');
+    resaltarBotonActivo(btnExpress, activo);
+    extraExpressUSD = activo ? parseInt(btnExpress.getAttribute('data-val')) : 0;
+    calcular();
+  });
+
+  btnLive?.addEventListener('click', () => {
+    if (tipoCobertura === 'foto') return;
+    const activo = !btnLive.classList.contains('bg-amber-400');
+    resaltarBotonActivo(btnLive, activo);
+    extraLiveUSD = activo ? parseInt(btnLive.getAttribute('data-val')) : 0;
+    calcular();
+  });
+
+  btnDrone?.addEventListener('click', () => {
+    if (tipoCobertura === 'foto') return;
+    const activo = !btnDrone.classList.contains('bg-amber-400');
+    resaltarBotonActivo(btnDrone, activo);
+    extraDroneUSD = activo ? parseInt(btnDrone.getAttribute('data-val')) : 0;
+    calcular();
+  });
+
+  $('#client-name')?.addEventListener('input', () => generarMensajeWhatsApp());
+  $('#client-phone')?.addEventListener('input', () => generarMensajeWhatsApp());
+  $('#event-date')?.addEventListener('input', () => generarMensajeWhatsApp());
+  $('#venue-name')?.addEventListener('input', () => generarMensajeWhatsApp());
+  $('#guest-count')?.addEventListener('input', () => generarMensajeWhatsApp());
+
+  $('#btn-whatsapp')?.addEventListener('click', () => {
+    const text = encodeURIComponent(mensajeWhatsAppInterno);
+    const url = `https://wa.me/5493492591128?text=${text}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+
+  const activarBotonInicial = (grupo) => { if (grupo[0]) resaltarBotonActivo(grupo[0], true); };
+  activarBotonInicial(btnEvs);
+  activarBotonInicial(btnCobs);
+  activarBotonInicial(btnHrs);
+  activarBotonInicial(btnSes);
+
+  $$('.btn-grad-opt, .btn-eq, .btn-add').forEach(b => resaltarBotonActivo(b, false));
+  actualizarDisponibilidad();
+  obtenerDolar();
+}
+
+// ==========================================================================
+// 4. Inicialización General y Navegación Limpia (Sin alterar la URL con Hash)
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const year = $('#current-year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Intercepta todos los clics en enlaces con ancla y hace scroll suave limpio sin alterar la barra de direcciones
+  document.addEventListener('click', e => {
+    const anchor = e.target.closest('a[href^="#"], [data-target]');
+    if (!anchor) return;
+    
+    const targetSelector = anchor.getAttribute('href') || anchor.getAttribute('data-target');
+    if (!targetSelector || targetSelector === '#') return;
+
+    const targetElement = document.querySelector(targetSelector);
+    if (targetElement) {
+      e.preventDefault();
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  initHeroSlider();
+  initVideoSlider();
+  initPresupuestador();
+
+  setTimeout(() => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }, 50);
+});
+
+</script>
 </body>
 </html>

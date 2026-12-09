@@ -548,6 +548,102 @@ p { text-wrap:pretty; }
   .hero-slide img, #gallery .card, #gallery .card img, #servicios .service-card, #metodo .method-card { transition:none!important; transform:none!important; }
 }
 
+
+/* HERO DINÁMICO: movimiento lento, profundidad y respuesta al cursor */
+#hero { --hero-x:0px; --hero-y:0px; }
+.hero-slide img { transform:scale(1.10) translate3d(var(--hero-x),var(--hero-y),0); transition:transform 8s cubic-bezier(.2,.65,.25,1),filter 1.2s ease; will-change:transform; }
+.hero-slide.active img { transform:scale(1.025) translate3d(var(--hero-x),var(--hero-y),0); filter:contrast(1.04) saturate(.82); }
+.hero-grain { position:absolute; inset:0; z-index:12; pointer-events:none; opacity:.13; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E"); mix-blend-mode:soft-light; }
+.hero-orbit { position:absolute; width:min(76vw,680px); aspect-ratio:1; left:50%; top:44%; transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.10); border-radius:50%; pointer-events:none; opacity:.55; animation:orbitBreath 9s ease-in-out infinite; }
+.hero-orbit span { position:absolute; width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.8); }
+.hero-orbit span:nth-child(1){top:12%;left:22%}.hero-orbit span:nth-child(2){right:9%;top:55%;width:3px;height:3px}.hero-orbit span:nth-child(3){bottom:8%;left:42%;width:4px;height:4px}
+@keyframes orbitBreath { 0%,100%{transform:translate(-50%,-50%) scale(.97);opacity:.25}50%{transform:translate(-50%,-50%) scale(1.04);opacity:.65} }
+#hero-content { animation:heroEnter 1.1s cubic-bezier(.16,1,.3,1) both; }
+@keyframes heroEnter { from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)} }
+
+/* Archivo anual */
+.year-toolbar { max-width:100%; margin:0 auto 2.2rem; }
+.year-select { min-width:190px; border:0; border-bottom:1px solid rgba(255,255,255,.3); background:transparent; color:#eee; padding:10px 28px 10px 0; outline:none; }
+.year-select option { background:#111;color:#fff; }
+.month-rail-wrap { display:flex;align-items:center;gap:12px; }
+.month-rail { display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:8px 2px 14px;flex:1; }
+.month-rail::-webkit-scrollbar{display:none}
+.month-tab { flex:0 0 auto;min-width:72px;padding:13px 12px;border:1px solid rgba(255,255,255,.13);background:transparent;color:#858585;text-align:center;transition:all .3s ease; }
+.month-tab span { display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px; }
+.month-tab strong { font-size:14px;font-weight:500; }
+.month-tab:hover,.month-tab.active { color:#fff;border-color:#eee;background:rgba(255,255,255,.08); }
+.month-arrow { display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:#ddd;transition:all .25s; }
+.month-arrow:hover { background:#eee;color:#050505; }
+.month-progress { height:1px;background:rgba(255,255,255,.12);overflow:hidden; }
+.month-progress span { display:block;width:8.333%;height:100%;background:#eee;transition:width .45s ease; }
+.month-stage { min-height:240px;padding:30px 0 46px;border-bottom:1px solid rgba(255,255,255,.12); }
+.month-stage-top { display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px; }
+.month-note { max-width:340px;color:#858585;font-size:13px;line-height:1.7;text-align:right; }
+.month-events { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.month-event { min-height:125px;padding:20px;border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,border-color .3s,transform .3s; }
+.month-event:hover { background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.35);transform:translateY(-3px); }
+.month-event small { color:#888;font-size:9px;letter-spacing:.18em;text-transform:uppercase; }
+.month-event strong { color:#f4f4f4;font-size:16px;font-weight:500; }
+.month-event p { color:#888;font-size:12px;line-height:1.5; }
+.month-empty { min-height:120px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;color:#777; }
+.month-empty strong { display:block;color:#ddd;font-size:15px;font-weight:400;margin-bottom:6px; }
+.featured-heading { display:flex;justify-content:space-between;align-items:end;gap:24px;margin:64px 0 24px; }
+.gallery-filters { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px; }
+.gallery-filter { padding:8px 15px;border:1px solid rgba(255,255,255,.15);border-radius:99px;color:#999;font-size:11px;letter-spacing:.04em;transition:all .25s; }
+.gallery-filter:hover,.gallery-filter.active { color:#050505;background:#eee;border-color:#eee; }
+#gallery .card { border:0;border-radius:0;background:transparent;box-shadow:none; }
+#gallery .card:hover { transform:translateY(-4px);box-shadow:none; }
+#gallery .card img { filter:grayscale(12%);transition:transform .9s cubic-bezier(.16,1,.3,1),filter .5s; }
+#gallery .card:hover img { transform:scale(1.045);filter:grayscale(0); }
+.gallery-card-caption { display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:15px 0 8px; }
+.gallery-card-caption span { grid-column:1/-1;color:#777;font-size:9px;letter-spacing:.18em; }
+.gallery-card-caption h4 { color:#eee;font-size:14px;font-weight:500;letter-spacing:.04em; }
+.gallery-card-caption i { width:16px;height:16px;color:#999; }
+#gallery .card[hidden] { display:none!important; }
+
+/* Presupuestador sin tarjetas ni cajas: controles livianos y jerarquía tipográfica */
+#presupuesto-seccion { background:#050505; }
+.budget-layout { background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important; }
+#presupuesto-seccion .glass-panel,#presupuesto-seccion .bg-zinc-900,#presupuesto-seccion .bg-warm-900 { background:transparent!important; }
+#presupuesto-seccion .rounded-2xl,#presupuesto-seccion .rounded-xl { border-radius:4px!important; }
+#presupuesto-seccion .border-zinc-800,#presupuesto-seccion .border-white\/10 { border-color:rgba(255,255,255,.13)!important; }
+#presupuesto-seccion .shadow-2xl,#presupuesto-seccion .shadow-lg { box-shadow:none!important; }
+#presupuesto-seccion .field,#presupuesto-seccion input[type="text"],#presupuesto-seccion input[type="number"],#presupuesto-seccion input[type="date"] { border:0;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;background:transparent;padding-left:0;padding-right:0; }
+#presupuesto-seccion .opt { border-radius:4px!important;background:transparent; }
+#presupuesto-seccion .opt[aria-pressed="true"] { background:#eee!important;color:#050505!important; }
+#presupuesto-seccion .budget-summary,#presupuesto-seccion #total-panel { border:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important; }
+#presupuesto-seccion h3 { font-weight:400;letter-spacing:-.03em; }
+#presupuesto-seccion .lbl { color:#999; }
+
+
+/* Presupuesto: eliminar paneles visibles y dejar solo estructura y líneas finas */
+#presupuesto-seccion #grad-wrap,
+#presupuesto-seccion .lg\:col-span-5 > div,
+#presupuesto-seccion .lg\:col-span-5 > div:nth-child(2),
+#presupuesto-seccion .lg\:col-span-5 > div:nth-child(3) {
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;padding:0!important;
+}
+#presupuesto-seccion .bg-white\/5,
+#presupuesto-seccion .bg-zinc-950,
+#presupuesto-seccion .bg-zinc-950\/60,
+#presupuesto-seccion .bg-zinc-950\/80 { background:transparent!important; }
+#presupuesto-seccion .border { border-color:rgba(255,255,255,.16)!important; }
+#presupuesto-seccion .rounded-xl,
+#presupuesto-seccion .rounded-2xl { border-radius:3px!important; }
+#presupuesto-seccion .lg\:col-span-5 { border-left:1px solid rgba(255,255,255,.12);padding-left:clamp(1rem,3vw,2.5rem); }
+#presupuesto-seccion #total-ars { font-weight:500;letter-spacing:-.045em; }
+#presupuesto-seccion #btn-whatsapp { border-radius:2px!important;box-shadow:none!important; }
+@media(max-width:1023px){#presupuesto-seccion .lg\:col-span-5{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:2rem 0 0}}
+
+/* Microinteracciones generales */
+.reveal { transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1); }
+.reveal.on { opacity:1!important;transform:translate3d(0,0,0)!important; }
+.card,.service-card,.method-card { will-change:transform; }
+.btn::after { content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transition:transform .7s;pointer-events:none; }
+.btn:hover::after { transform:translateX(120%); }
+@media(max-width:700px){.month-events{grid-template-columns:1fr}.month-stage-top,.featured-heading{align-items:flex-start;flex-direction:column}.month-note{text-align:left}.month-tab{min-width:62px;padding:11px 9px}.month-arrow{width:30px;height:30px}.month-empty{align-items:flex-start;flex-direction:column}.hero-orbit{width:92vw;top:37%}}
+@media(prefers-reduced-motion:reduce){.hero-orbit,#hero-content{animation:none!important}.hero-slide img{transform:none!important}.btn::after{display:none}}
 </style>
 </head>
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-gold-400 selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -588,7 +684,7 @@ p { text-wrap:pretty; }
 <main id="main" class="flex-grow">
 
 <section id="hero" aria-labelledby="hero-title" class="relative h-screen min-h-[660px] max-h-[1050px] sticky top-0 flex flex-col justify-end pb-24 sm:pb-32 pt-28 sm:pt-36 overflow-hidden z-0">
-  <div class="absolute inset-0 bg-warm-950/20 z-10 pointer-events-none"></div>
+  <div class="hero-grain" aria-hidden="true"></div><div class="absolute inset-0 bg-warm-950/20 z-10 pointer-events-none"></div>
   <div class="hero-slide active absolute inset-0"><img fetchpriority="high" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1282/e1875571-5311-439b-bd66-19c6c9047d96.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
   <div class="hero-slide absolute inset-0"><img data-src="https://cdn.picflow.com/assets/images/resized/1920x1280/de2e4144-1c3d-45a9-8927-5549316a09a9.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
   <div class="hero-slide absolute inset-0"><img data-src="https://cdn.picflow.com/assets/images/resized/1920x1282/bd353c7c-a68d-431a-a1e8-977f15f38376.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
@@ -597,6 +693,7 @@ p { text-wrap:pretty; }
   <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/40 to-warm-950/15 z-10"></div>
 
   <div class="relative z-20 max-w-5xl mx-auto px-6 text-center">
+    <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
     <div id="hero-content" class="transition-opacity duration-200 ease-out flex flex-col items-center">
       
       <h1 id="hero-title" class="w-full max-w-4xl mb-3.5">
@@ -635,72 +732,40 @@ p { text-wrap:pretty; }
   </div>
 </section>
 
-<section id="proyectos" class="relative py-24 bg-warm-950 z-20 shadow-[0_-30px_50px_rgba(12,11,10,1)] border-t border-white/5">
+<section id="proyectos" class="relative py-24 bg-warm-950 z-20 border-t border-white/10">
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-      <p class="section-kicker mb-4">Una selección de historias reales</p>
-      <h2 class="section-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">Historias para volver a vivir</h2>
-      <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">Un recorrido por algunos de los momentos que tuve la alegría de registrar. Entrá a cada historia para ver la galería completa.</p>
-    </div>
-    
-    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      <a href="https://lucamonteserin.picflow.com/xvgera" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/fa8c4fd5-0ea0-4fb6-b5de-c2b2411df6ca.jpg" alt="XV Geraldine" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">XV GERALDINE</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/xvcata" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/9677b423-0791-42c7-b9e5-a99c6784d29b.jpg" alt="XV Cata" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">XV CATA</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/xvmartina" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/71e223c0-7fbd-4b2d-b14e-8f84e005a30e.jpg" alt="XV Martina" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">XV MARTINA</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/agoyfran" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/d4d58354-d5b2-4339-8f9f-d5020d298a51.jpg" alt="Agos & Fran" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">AGO & FRAN</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/daiypablo" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900 relative"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/f0a1cf7f-9d97-4826-b784-9ea0214a73cb.jpg" alt="DAI & PABLO" class="w-full h-full object-cover scale-[1.01] transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">DAI & PABLO</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/facuyluci" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1280x1920/e9e9477d-0f40-45f0-8ac5-3b3f902b4778.jpg" alt="Facu & Luci" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">FACU & LUCI</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/ataliva2026" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/a3994a59-c48e-4a19-8bbb-d6c838c217ee.jpg" alt="Ataliva 2026" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">VILLA SAN JOSÉ 2025</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/villasanjose2025" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1280/4f9d2884-ca8a-41d6-963a-d7d25563fcec.jpg" alt="Villa San José 2025" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">COLEGIO MISERICORDIA 2025</h3></div>
-      </a>
-
-      <a href="https://lucamonteserin.picflow.com/misericordia2025" target="_blank" rel="noopener noreferrer" class="card reveal group relative overflow-hidden rounded-3xl bg-warm-900 border border-white/5 text-left block">
-        <div class="aspect-video overflow-hidden bg-warm-900"><img loading="lazy" decoding="async" fetchpriority="low" src="https://cdn.picflow.com/assets/images/resized/1920x1282/cf169899-471f-4e0d-a7a5-92f284d0eee4.jpg" alt="Colegio Misericordia" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 p-6"><h3 class="text-xl font-bold text-white">ATALIVA 2026</h3></div>
-      </a>
+    <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+      <p class="section-kicker mb-4">Un año detrás de cámara</p>
+      <h2 class="section-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">12 meses. Cientos de historias.</h2>
+      <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">Un recorrido por el año, mes a mes. Elegí un mes o filtrá por tipo de evento para encontrar cada historia.</p>
     </div>
 
-    <div class="mt-16 text-center reveal">
+    <div class="year-toolbar reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-[.22em] text-zinc-500">Temporada</span>
+          <div class="flex items-center gap-3 mt-1"><h3 id="year-label" class="text-3xl sm:text-4xl font-light text-white">2026</h3><span class="text-xs text-zinc-500">/ archivo anual</span></div>
+        </div>
+        <label class="text-xs text-zinc-400 flex flex-col gap-2">Filtrar historias
+          <select id="year-filter" class="year-select" aria-label="Filtrar por tipo de evento">
+            <option value="all">Todos los eventos</option><option value="quince">Quinceaños</option><option value="boda">Bodas</option><option value="graduacion">Graduaciones</option><option value="social">Otros eventos</option>
+          </select>
+        </label>
+      </div>
+      <div class="month-rail-wrap">
+        <button class="month-arrow" id="month-prev" type="button" aria-label="Mes anterior"><i data-lucide="chevron-left"></i></button>
+        <div id="month-rail" class="month-rail" role="tablist" aria-label="Meses del año"></div>
+        <button class="month-arrow" id="month-next" type="button" aria-label="Mes siguiente"><i data-lucide="chevron-right"></i></button>
+      </div>
+      <div class="month-progress"><span id="month-progress-bar"></span></div>
     </div>
+
+    <div id="month-stage" class="month-stage reveal" aria-live="polite">
+      <div class="month-stage-top"><div><p id="month-number" class="section-kicker mb-2">MES 01 / 12</p><h3 id="month-title" class="text-3xl sm:text-4xl font-light text-white">Enero</h3></div><p id="month-note" class="month-note">Cada fecha guarda una historia.</p></div>
+      <div id="month-events" class="month-events"></div>
+    </div>
+
+
   </div>
 </section>
 
@@ -764,9 +829,9 @@ p { text-wrap:pretty; }
       <p class="text-slate-300 text-sm">Configurá tu cobertura y obtené un estimado de referencia al instante.</p>
     </div>
 
-    <div class="w-full max-w-none sm:max-w-5xl mx-auto bg-transparent sm:bg-zinc-900 border-0 sm:border sm:border-zinc-800 p-0 sm:p-8 rounded-none sm:rounded-2xl shadow-none sm:shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+    <div class="budget-layout w-full max-w-none sm:max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start reveal">
       <div class="lg:col-span-7 space-y-6">
-        <div class="flex justify-between items-center border-b border-white/10 sm:border-zinc-800 pb-4">
+        <div class="flex justify-between items-center border-b border-white/10 pb-4">
           <h3 class="text-xl md:text-2xl font-bold flex items-center gap-2 text-white">
             <i data-lucide="calculator" class="w-6 h-6 text-amber-400"></i>
             Presupuestador
@@ -1094,6 +1159,107 @@ function initHeroSlider() {
 
   // Las diapositivas avanzan aunque el usuario no tenga IntersectionObserver.
   if (!prefersReducedMotion) window.setInterval(activateNext, 5200);
+}
+
+
+// Movimiento del hero: parallax muy sutil con cursor y desplazamiento vertical.
+function initHeroMotion() {
+  const hero = $('#hero');
+  if (!hero || prefersReducedMotion) return;
+  let raf = 0;
+  hero.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = hero.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - .5) * -12;
+    const y = ((event.clientY - rect.top) / rect.height - .5) * -9;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      hero.style.setProperty('--hero-x', `${x}px`);
+      hero.style.setProperty('--hero-y', `${y}px`);
+    });
+  }, { passive:true });
+  hero.addEventListener('pointerleave', () => {
+    hero.style.setProperty('--hero-x','0px'); hero.style.setProperty('--hero-y','0px');
+  }, { passive:true });
+  window.addEventListener('scroll', () => {
+    const rect = hero.getBoundingClientRect();
+    if (rect.bottom > 0) hero.style.setProperty('--hero-scroll', `${Math.min(45, Math.max(0, window.scrollY * .06))}px`);
+  }, { passive:true });
+}
+
+// Archivo anual editable: agregá eventos al array y asignales mes/tipo/datos.
+function initAnnualArchive() {
+  const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const monthNotes = [
+    'El comienzo de nuevas historias.','Un mes para celebrar encuentros.','Momentos que merecen quedarse.','Historias que empiezan a tomar forma.',
+    'Pequeños detalles, grandes recuerdos.','La mitad del año, nuevas emociones.','Cada celebración tiene su propio ritmo.','Un mes lleno de momentos únicos.',
+    'La temporada empieza a tomar color.','Historias que se vuelven recuerdos.','Celebraciones y nuevos comienzos.','Un cierre de año para recordar.'
+  ];
+  // Para cargar un trabajo: { month: 0, type: 'quince', title: 'XV Nombre', detail: 'Rafaela · Cobertura foto y video', link: 'https://...', image: 'https://...' }
+  const annualEvents = [
+    // { month: 0, type: 'quince', title: 'XV Nombre', detail: 'Rafaela · Fotografía y filmación', link: 'https://...', image: 'https://...' }
+  ];
+  const rail = $('#month-rail');
+  const stage = $('#month-events');
+  const filter = $('#year-filter');
+  if (!rail || !stage) return;
+  let activeMonth = new Date().getMonth();
+  const yearLabel = $('#year-label'); if (yearLabel) yearLabel.textContent = new Date().getFullYear();
+  let activeType = 'all';
+  const monthShort = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+
+  function renderMonths() {
+    rail.innerHTML = monthNames.map((name,index) => `<button type="button" role="tab" aria-selected="${index===activeMonth}" class="month-tab ${index===activeMonth?'active':''}" data-month="${index}"><span>${monthShort[index]}</span><strong>${String(index+1).padStart(2,'0')}</strong></button>`).join('');
+    rail.querySelectorAll('[data-month]').forEach(button => button.addEventListener('click', () => selectMonth(Number(button.dataset.month))));
+  }
+  function selectMonth(index) {
+    activeMonth = (index + 12) % 12;
+    renderMonths(); renderStage();
+    const selected = rail.querySelector('.month-tab.active');
+    selected?.scrollIntoView({behavior:prefersReducedMotion?'auto':'smooth',block:'nearest',inline:'center'});
+  }
+  function renderStage() {
+    const entries = annualEvents.filter(item => item.month === activeMonth && (activeType === 'all' || item.type === activeType));
+    $('#month-number').textContent = `MES ${String(activeMonth+1).padStart(2,'0')} / 12`;
+    $('#month-title').textContent = monthNames[activeMonth];
+    $('#month-note').textContent = monthNotes[activeMonth];
+    $('#month-progress-bar').style.width = `${((activeMonth+1)/12)*100}%`;
+    if (!entries.length) {
+      stage.innerHTML = `<div class="month-empty"><div><strong>Este mes todavía está esperando sus historias.</strong><span class="text-xs">Acá vas a poder destacar eventos, fechas, lugares o momentos especiales.</span></div><span class="text-[10px] uppercase tracking-[.18em] text-zinc-600">${monthShort[activeMonth]} · ${new Date().getFullYear()}</span></div>`;
+      return;
+    }
+    stage.innerHTML = entries.map(item => `<a class="month-event" href="${item.link || '#'}" ${item.link?'target="_blank" rel="noopener noreferrer"':''}>${item.image?`<img src="${item.image}" alt="" loading="lazy" class="w-full aspect-[16/9] object-cover mb-4">`:''}<small>${item.type || 'Evento'}${item.date?' · '+item.date:''}</small><strong>${item.title}</strong><p>${item.detail || ''}</p></a>`).join('');
+  }
+  filter?.addEventListener('change', () => { activeType = filter.value; renderStage(); });
+  $('#month-prev')?.addEventListener('click', () => selectMonth(activeMonth-1));
+  $('#month-next')?.addEventListener('click', () => selectMonth(activeMonth+1));
+  renderMonths(); renderStage();
+
+
+}
+
+// Entradas progresivas, microparallax de tarjetas y botones con respuesta táctil.
+function initMotionEffects() {
+  document.body.classList.add('js-ready');
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('on'); observer.unobserve(entry.target); }
+    }), { threshold:.08, rootMargin:'0px 0px -35px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  } else reveals.forEach(el => el.classList.add('on'));
+
+  if (!prefersReducedMotion && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('#gallery .card, #servicios .service-card, #metodo .method-card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const rx = ((event.clientY-rect.top)/rect.height-.5)*-2.2;
+        const ry = ((event.clientX-rect.left)/rect.width-.5)*2.2;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform=''; });
+    });
+  }
 }
 
 // Menú móvil
@@ -1627,6 +1793,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   initHeroSlider();
+  initHeroMotion();
+  initAnnualArchive();
+  initMotionEffects();
   initVideoSlider();
   initPresupuestador();
 

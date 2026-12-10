@@ -2,12 +2,13 @@
 <html lang="es" class="dark">
 <head>
 
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRBQWDG8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WRBQWDG8');</script>
+<!-- End Google Tag Manager -->
 
   <!-- Meta Pixel Code -->
 <script>
@@ -42,6 +43,15 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
   <meta property="og:title" content="Luca Monteserin · Fotógrafo & Filmmaker">
   <meta property="og:description" content="Fotografía y filmación de quinceaños, bodas y graduaciones en Rafaela, Santa Fe y zona. Cobertura de eventos con mirada natural, emotiva y cinematográfica.">
   <meta property="og:image" content="https://www.lucamonteserin.com.ar/portada.jpg">
+  <meta property="og:image:alt" content="Luca Monteserin, fotógrafo y filmmaker de eventos en Rafaela, Santa Fe">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Luca Monteserin · PH + VIDEO">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Luca Monteserin · Fotógrafo & Filmmaker">
+  <meta name="twitter:description" content="Fotografía y filmación de quinceaños, bodas y graduaciones en Rafaela, Santa Fe y zona.">
+  <meta name="twitter:image" content="https://www.lucamonteserin.com.ar/portada.jpg">
   
   <!-- Thumbnail para buscadores -->
   <meta name="thumbnail" content="https://www.lucamonteserin.com.ar/portada.jpg">
@@ -647,6 +657,10 @@ p { text-wrap:pretty; }
 </style>
 </head>
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-gold-400 selection:text-black min-h-screen flex flex-col overflow-x-hidden">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRBQWDG8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- Header con fondo transparente dinámico -->
 <header id="main-header" class="fixed top-0 z-40 w-full bg-transparent border-b border-transparent transition-all duration-500">
@@ -1798,6 +1812,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initMotionEffects();
   initVideoSlider();
   initPresupuestador();
+
+  // Medición: clics a WhatsApp (conversión principal)
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a[href*="wa.me"], #btn-whatsapp');
+    if (!el) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'whatsapp_click', click_id: el.id || 'enlace_whatsapp' });
+    if (typeof fbq === 'function') fbq('track', 'Contact');
+  });
 
   setTimeout(() => {
     if (typeof lucide !== 'undefined') lucide.createIcons();

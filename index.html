@@ -87,7 +87,7 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
   </script>
   
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -276,7 +276,7 @@ transform: scale(1);
 }
 
 #hero-title img {
-max-width: 900px !important; /* <--- Actualizado a 900px (20% más grande) */
+max-width: 900px !important;
 width: 100% !important;
 height: auto !important;
 filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.28));
@@ -458,8 +458,6 @@ transform: none !important;
 }
 }
 
-
-
 /* ==========================================================================
    PALETA MONOCROMÁTICA + FIXES DE VISIBILIDAD
    ========================================================================== */
@@ -518,7 +516,6 @@ html, body { background: #050505 !important; color: #e5e5e5; }
   #hero-content { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 }
 
-
 /* EXPERIENCIA VISUAL REFINADA */
 :root { --surface:#0b0b0b; --surface-soft:#111; --line:rgba(255,255,255,.12); }
 html { scroll-behavior:smooth; }
@@ -558,7 +555,6 @@ p { text-wrap:pretty; }
 @media(prefers-reduced-motion:reduce) {
   .hero-slide img, #gallery .card, #gallery .card img, #servicios .service-card, #metodo .method-card { transition:none!important; transform:none!important; }
 }
-
 
 /* HERO DINÁMICO: movimiento lento, profundidad y respuesta al cursor */
 #hero { --hero-x:0px; --hero-y:0px; }
@@ -625,7 +621,6 @@ p { text-wrap:pretty; }
 #presupuesto-seccion .budget-summary,#presupuesto-seccion #total-panel { border:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important; }
 #presupuesto-seccion h3 { font-weight:400;letter-spacing:-.03em; }
 #presupuesto-seccion .lbl { color:#999; }
-
 
 /* Presupuesto: eliminar paneles visibles y dejar solo estructura y líneas finas */
 #presupuesto-seccion #grad-wrap,
@@ -779,7 +774,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="month-stage-top"><div><p id="month-number" class="section-kicker mb-2">MES 01 / 12</p><h3 id="month-title" class="text-3xl sm:text-4xl font-light text-white">Enero</h3></div><p id="month-note" class="month-note">Cada fecha guarda una historia.</p></div>
       <div id="month-events" class="month-events"></div>
     </div>
-
 
   </div>
 </section>
@@ -1124,13 +1118,11 @@ function toast(m) {
 const mainHeader = $('#main-header');
 const heroSection = $('#hero');
 
-// El encabezado cambia al desplazarse, pero el contenido del hero nunca se oculta.
 window.addEventListener('scroll', () => {
   if (!mainHeader || !heroSection) return;
   mainHeader.classList.toggle('scrolled', window.scrollY > heroSection.offsetHeight - 80);
 }, { passive: true });
 
-// Carrusel del hero: precarga cada imagen y activa la diapositiva cuando está lista.
 function initHeroSlider() {
   const slides = $$('.hero-slide');
   if (slides.length < 2) return;
@@ -1172,12 +1164,9 @@ function initHeroSlider() {
     img.addEventListener('error', show, { once: true });
   };
 
-  // Las diapositivas avanzan aunque el usuario no tenga IntersectionObserver.
   if (!prefersReducedMotion) window.setInterval(activateNext, 5200);
 }
 
-
-// Movimiento del hero: parallax muy sutil con cursor y desplazamiento vertical.
 function initHeroMotion() {
   const hero = $('#hero');
   if (!hero || prefersReducedMotion) return;
@@ -1202,7 +1191,6 @@ function initHeroMotion() {
   }, { passive:true });
 }
 
-// Archivo anual editable: agregá eventos al array y asignales mes/tipo/datos.
 function initAnnualArchive() {
   const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   const monthNotes = [
@@ -1210,10 +1198,7 @@ function initAnnualArchive() {
     'Pequeños detalles, grandes recuerdos.','La mitad del año, nuevas emociones.','Cada celebración tiene su propio ritmo.','Un mes lleno de momentos únicos.',
     'La temporada empieza a tomar color.','Historias que se vuelven recuerdos.','Celebraciones y nuevos comienzos.','Un cierre de año para recordar.'
   ];
-  // Para cargar un trabajo: { month: 0, type: 'quince', title: 'XV Nombre', detail: 'Rafaela · Cobertura foto y video', link: 'https://...', image: 'https://...' }
-  const annualEvents = [
-    // { month: 0, type: 'quince', title: 'XV Nombre', detail: 'Rafaela · Fotografía y filmación', link: 'https://...', image: 'https://...' }
-  ];
+  const annualEvents = [];
   const rail = $('#month-rail');
   const stage = $('#month-events');
   const filter = $('#year-filter');
@@ -1249,11 +1234,8 @@ function initAnnualArchive() {
   $('#month-prev')?.addEventListener('click', () => selectMonth(activeMonth-1));
   $('#month-next')?.addEventListener('click', () => selectMonth(activeMonth+1));
   renderMonths(); renderStage();
-
-
 }
 
-// Entradas progresivas, microparallax de tarjetas y botones con respuesta táctil.
 function initMotionEffects() {
   document.body.classList.add('js-ready');
   const reveals = $$('.reveal');
@@ -1436,27 +1418,13 @@ async function obtenerDolar() {
 
 function actualizarDisponibilidad() {
   const btnSes1 = $('#btn-ses-1');
-  const btnSes2 = $('#btn-ses-2');
-  const btnSes = $$('.btn-ses');
   const btnXPhoto = $('#btn-xphoto');
   const btnXVideo = $('#btn-xvideo');
   const btnExpress = $('#btn-express');
   const btnLive = $('#btn-live');
   const btnDrone = $('#btn-drone');
 
-  if (tipoCobertura === 'ambos') {
-    if (btnSes1) {
-      btnSes1.disabled = true;
-      btnSes1.setAttribute('aria-disabled', 'true');
-      btnSes1.classList.remove('bg-amber-400', 'text-zinc-950', 'border-amber-400', 'font-bold');
-      btnSes1.classList.add('text-white', 'opacity-40', 'cursor-not-allowed');
-    }
-    if (sesiones === 1) {
-      btnSes.forEach(b => resaltarBotonActivo(b, false));
-      resaltarBotonActivo(btnSes2, true);
-      sesiones = 2;
-    }
-  } else if (btnSes1) {
+  if (btnSes1) {
     btnSes1.disabled = false;
     btnSes1.setAttribute('aria-disabled', 'false');
     btnSes1.classList.remove('opacity-40', 'cursor-not-allowed');
@@ -1707,7 +1675,6 @@ function initPresupuestador() {
       const targetBtn = e.target.closest('.btn-ses');
       if (!targetBtn) return;
       const valSesion = parseInt(targetBtn.getAttribute('data-sesiones'));
-      if (tipoCobertura === 'ambos' && valSesion === 1) return;
 
       btnSes.forEach(b => resaltarBotonActivo(b, false));
       resaltarBotonActivo(targetBtn, true);
@@ -1792,7 +1759,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = $('#current-year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // Intercepta todos los clics en enlaces con ancla y hace scroll suave limpio sin alterar la barra de direcciones
   document.addEventListener('click', e => {
     const anchor = e.target.closest('a[href^="#"], [data-target]');
     if (!anchor) return;
@@ -1814,7 +1780,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initVideoSlider();
   initPresupuestador();
 
-  // Medición: clics a WhatsApp (conversión principal)
   document.addEventListener('click', e => {
     const el = e.target.closest('a[href*="wa.me"], #btn-whatsapp');
     if (!el) return;
@@ -1831,3 +1796,4 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+```[cite: 1]

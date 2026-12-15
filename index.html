@@ -89,7 +89,7 @@ src="https://www.facebook.com/tr?id=3468215080029660&ev=PageView&noscript=1"
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Inter+Tight:wght@800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script>
 tailwind.config = {
@@ -651,6 +651,105 @@ p { text-wrap:pretty; }
 @media(max-width:700px){.month-events{grid-template-columns:1fr}.month-stage-top,.featured-heading{align-items:flex-start;flex-direction:column}.month-note{text-align:left}.month-tab{min-width:62px;padding:11px 9px}.month-arrow{width:30px;height:30px}.month-empty{align-items:flex-start;flex-direction:column}.hero-orbit{width:92vw;top:37%}}
 @media(prefers-reduced-motion:reduce){.hero-orbit,#hero-content{animation:none!important}.hero-slide img{transform:none!important}.btn::after{display:none}}
 </style>
+<style>
+/* ===== PORTADA EDITORIAL (nombre gigante + foto B/N) ===== */
+#hero.lm-hero{--lm-bg:#e7e7e7;--lm-ink:#111;position:sticky;top:0;z-index:0;display:block;height:100svh;min-height:560px;max-height:none;padding:0;overflow:hidden;background:var(--lm-bg);color:var(--lm-ink);isolation:isolate}
+#hero.lm-hero::after{display:none}
+.lm-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.04);transform:scale(1.03) translate3d(var(--hero-x,0px),var(--hero-y,0px),0);transition:transform .9s cubic-bezier(.2,.65,.25,1);will-change:transform;z-index:1;animation:lmPhoto 1.4s cubic-bezier(.16,1,.3,1) both}
+.lm-hero-name{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:5;margin:0;width:100%;text-align:center;pointer-events:none;font-family:'Inter Tight','Plus Jakarta Sans',sans-serif;font-weight:900;letter-spacing:-.075em;line-height:.8;color:var(--lm-ink);text-wrap:nowrap}
+.lm-name-inner{display:inline-block;white-space:nowrap;font-size:11.5vw;animation:lmName 1.3s .15s cubic-bezier(.16,1,.3,1) both}
+.lm-hero-meta{position:absolute;z-index:6;right:7vw;top:71%;display:flex;gap:clamp(1.5rem,5vw,5rem);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(.66rem,.85vw,.82rem);line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--lm-ink);animation:lmFade 1s .8s both}
+.lm-hero-meta p{margin:0}
+.lm-hero-link{position:absolute;z-index:6;bottom:clamp(1.1rem,3vh,2rem);display:inline-flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lm-ink);text-decoration:none;animation:lmFade 1s 1s both}
+.lm-hero-link-left{left:clamp(1.1rem,2.6vw,2.2rem)}.lm-hero-link-right{right:clamp(1.1rem,2.6vw,2.2rem)}
+.lm-hero-link:hover{opacity:.55}
+.lm-grid{width:16px;height:16px;display:inline-block;background:
+ linear-gradient(var(--lm-ink),var(--lm-ink)) 0 0/6px 6px no-repeat,linear-gradient(var(--lm-ink),var(--lm-ink)) 100% 0/6px 6px no-repeat,
+ linear-gradient(var(--lm-ink),var(--lm-ink)) 0 100%/6px 6px no-repeat,linear-gradient(var(--lm-ink),var(--lm-ink)) 100% 100%/6px 6px no-repeat;-webkit-mask:none}
+/* header: marca + píldoras */
+#main-header,#main-header.scrolled{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lm-bar{position:relative;display:flex;align-items:center;justify-content:center;height:5.2rem;padding:0 clamp(1.1rem,2.6vw,2.2rem)}
+.lm-mark{position:absolute;left:clamp(1.1rem,2.6vw,2.2rem);top:50%;transform:translateY(-50%);font-family:'Inter Tight',sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:-.08em;color:#fff;mix-blend-mode:difference;text-decoration:none}
+.lm-mark span{opacity:.6}
+.lm-pills{display:flex;gap:.6rem}
+.lm-pill{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6rem;padding:.95rem 1.2rem .95rem 1.5rem;border:0;border-radius:999px;background:rgba(72,72,72,.94);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.9rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:background .3s,transform .3s}
+.lm-pill:hover{background:#111;transform:translateY(-1px)}
+.lm-dot{width:.5rem;height:.5rem;margin-right:.25rem;border-radius:50%;background:#fff;display:inline-block}
+.lm-arrow{display:grid;place-items:center;width:2.1rem;height:2.1rem;margin:-.3rem -.5rem -.3rem 0;border-radius:50%;background:#fff;color:#111;font-style:normal;font-size:.9rem}
+@keyframes lmName{from{opacity:0;transform:translateY(7%);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lmPhoto{from{opacity:0;transform:scale(1.1)}to{opacity:1}}
+@keyframes lmFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+  #hero.lm-hero{min-height:520px}
+  .lm-hero-name{top:56%}
+  .lm-hero-meta{right:auto;left:1.4rem;top:auto;bottom:4.2rem;gap:2.2rem}
+  .lm-mark{display:none}
+  .lm-pill{padding:.7rem .9rem .7rem 1.1rem;gap:1rem;font-size:.74rem}
+  .lm-arrow{width:1.7rem;height:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){.lm-hero-photo,.lm-name-inner,.lm-hero-meta,.lm-hero-link{animation:none!important}}
+</style>
+<style>
+/* ===== CONTACTO EDITORIAL ===== */
+#contacto.lm-contact{--ink:#1a1a1c;position:relative;z-index:20;background:#f4f3ef;color:var(--ink);border:0;padding:clamp(7rem,16vw,12rem) 1.25rem clamp(5rem,10vw,8rem);overflow:hidden;text-align:center}
+.lm-contact-title{margin:0;position:relative;z-index:1;font-family:'Inter Tight','Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.8;color:var(--ink);white-space:nowrap}
+.lm-contact-inner{display:inline-block;font-size:11vw;transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}
+.lm-card{position:relative;z-index:2;width:min(100%,660px);margin:calc(var(--ct-size,11vw) * -.42) auto 0;padding:clamp(1.3rem,3vw,2.1rem);text-align:left;border-radius:2rem;background:rgba(246,245,241,.62);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(26,26,28,.06);box-shadow:0 40px 80px -30px rgba(26,26,28,.28)}
+.lm-card-title{margin:0 0 1.5rem;font-family:'Inter Tight',sans-serif;font-weight:500;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.lm-form{display:grid;gap:1.1rem}
+.lm-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.lm-field{display:grid;gap:.55rem;min-width:0}
+.lm-field>span{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#3a3a3d}
+.lm-field input,.lm-field select,.lm-field textarea{width:100%;border:1px solid #e3e1da;border-radius:.9rem;background:#fbfaf8;color:var(--ink);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;padding:.95rem 1.1rem;outline:none;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none}
+.lm-field textarea{resize:vertical;min-height:5.2rem;text-transform:uppercase}
+.lm-field select{padding-right:2.6rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231a1a1c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+.lm-field input::placeholder,.lm-field textarea::placeholder{color:#a3a3a6}
+.lm-field input:focus,.lm-field select:focus,.lm-field textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(26,26,28,.08)}
+.lm-field .is-invalid,.lm-field input:user-invalid,.lm-field textarea:user-invalid{border-color:#d9503a}
+.lm-error{margin:0;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#d9503a}
+.lm-submit{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;margin-top:.3rem;padding:1.15rem 1.5rem;border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:1.02rem;cursor:pointer;transition:transform .3s,background .3s}
+.lm-submit i{font-style:normal;transition:transform .3s}
+.lm-submit:hover{background:#000;transform:translateY(-2px)}.lm-submit:hover i{transform:translateX(4px)}
+.lm-legal{margin:0;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:#7b7b80;line-height:1.6}
+body.lm-in-contact #mobile-contact{display:none!important}
+@media(max-width:640px){
+  .lm-row{grid-template-columns:1fr}
+  .lm-card{border-radius:1.5rem;margin-top:calc(var(--ct-size,17vw) * -.3)}
+}
+</style>
+<style>
+/* ===== MENÚ EDITORIAL ===== */
+.lm-menu{--ink:#111;position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,38%) 1fr;grid-template-rows:auto 1fr auto;background:#e7e7e7;color:var(--ink);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s .85s}
+.lm-menu.is-open{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s}
+.lm-menu-top{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.1rem,2.6vw,2.2rem);position:relative;z-index:3}
+.lm-menu-mark{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:-.08em;color:var(--ink);text-decoration:none}
+.lm-menu-mark span{opacity:.5}
+.lm-menu-close{display:inline-flex;align-items:center;gap:1.4rem;padding:.95rem 1.3rem .95rem 1.5rem;border:0;border-radius:999px;background:rgba(72,72,72,.94);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.9rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:background .3s}
+.lm-menu-close:hover{background:#000}.lm-menu-close i{font-style:normal;font-size:.8rem}
+.lm-menu-photo{grid-column:1;grid-row:2/4;margin:0;padding:0 0 0 clamp(1.1rem,2.6vw,2.2rem);padding-bottom:clamp(1.1rem,2.6vw,2.2rem);min-height:0;overflow:hidden}
+.lm-menu-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:1.4rem;filter:grayscale(1) contrast(1.05);transform:scale(1.15);transition:transform 1.4s .15s cubic-bezier(.16,1,.3,1)}
+.lm-menu.is-open .lm-menu-photo img{transform:scale(1)}
+.lm-menu-nav{grid-column:2;grid-row:2;align-self:center;padding:0 clamp(1.5rem,5vw,5rem)}
+.lm-menu-nav ol{list-style:none;margin:0;padding:0}
+.lm-menu-nav li{overflow:hidden;border-bottom:1px solid rgba(17,17,17,.12)}
+.lm-menu-nav a{display:flex;align-items:baseline;gap:1.4rem;padding:.35em 0;color:var(--ink);text-decoration:none;font-family:'Inter Tight','Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.2rem,6.2vw,5.6rem);letter-spacing:-.06em;line-height:1;text-transform:none;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .3s,padding-left .4s}
+.lm-menu-nav a small{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:.8rem;letter-spacing:.06em;opacity:.55;transform:translateY(-.9em)}
+.lm-menu.is-open .lm-menu-nav a{transform:none;transition-delay:calc(.25s + var(--i,0) * .07s),0s,0s}
+.lm-menu-nav ol:hover a{opacity:.3}.lm-menu-nav ol a:hover{opacity:1;padding-left:1rem}
+.lm-menu-foot{grid-column:2;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 2rem;padding:1.4rem clamp(1.5rem,5vw,5rem) clamp(1.1rem,2.6vw,2.2rem);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.lm-menu.is-open .lm-menu-foot{opacity:1;transform:none;transition-delay:.7s}
+.lm-menu-foot a{color:var(--ink);text-decoration:none}.lm-menu-foot a:hover{opacity:.55}
+.lm-menu-foot em{font-style:normal;margin-left:.3rem}
+.lm-menu-foot p{margin:0 0 0 auto}.lm-menu-foot b{font-weight:400;opacity:.5;margin-right:.7rem}
+@media(max-width:760px){
+  .lm-menu{grid-template-columns:1fr}
+  .lm-menu-photo{display:none}
+  .lm-menu-nav,.lm-menu-foot{grid-column:1}
+  .lm-menu-foot p{margin-left:0;width:100%}
+  .lm-menu-close{padding:.7rem .9rem .7rem 1.1rem;font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){.lm-menu,.lm-menu-nav a,.lm-menu-photo img,.lm-menu-foot{transition:none!important}}
+</style>
 </head>
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-gold-400 selection:text-black min-h-screen flex flex-col overflow-x-hidden">
 <!-- Google Tag Manager (noscript) -->
@@ -660,71 +759,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Header con fondo transparente dinámico -->
 <header id="main-header" class="fixed top-0 z-40 w-full bg-transparent border-b border-transparent transition-all duration-500">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20 relative">
-    
-    <!-- Logo centrado redirigido al inicio -->
-    <a href="#hero" data-target="#hero" class="absolute left-1/2 -translate-x-1/2 group flex-shrink-0 z-10" aria-label="Luca Monteserin, volver al inicio">
-      <img src="logo.svg" alt="Logo Luca Monteserin" class="h-10 sm:h-12 w-auto object-contain transition-all duration-500 ease-out group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]"/>
-    </a>
-
-    <!-- Botón de Menú a la derecha -->
-    <div class="flex items-center gap-3 z-20 ml-auto">
-      <button id="menu-btn" type="button" class="p-2.5 text-slate-200 rounded-full hover:bg-white/10 transition-colors focus:outline-none cursor-pointer" aria-label="Abrir menú" aria-expanded="false" aria-controls="fullscreen-menu">
-        <i data-lucide="menu" class="w-7 h-7 pointer-events-none"></i>
+  <div class="lm-bar">
+    <a href="#hero" data-target="#hero" class="lm-mark" aria-label="Luca Monteserin, volver al inicio">lm<span>.</span></a>
+    <div class="lm-pills">
+      <button id="menu-btn" type="button" class="lm-pill" aria-label="Abrir menú" aria-expanded="false" aria-controls="fullscreen-menu">
+        <span>Menú</span><i class="lm-dot" aria-hidden="true"></i>
       </button>
+      <a href="#contacto" data-target="#contacto" class="lm-pill lm-pill-cta">
+        <span>Contacto</span><i class="lm-arrow" aria-hidden="true">→</i>
+      </a>
     </div>
   </div>
 </header>
 
-<!-- Menú Overlay a pantalla completa -->
-<div id="fullscreen-menu" aria-label="Navegación principal" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-warm-950/95 backdrop-blur-2xl transition-all duration-300">
-  <button id="close-menu-btn" type="button" class="absolute top-6 right-6 sm:top-8 sm:right-10 p-3 text-slate-200 hover:text-gold-400 hover:bg-white/5 rounded-full transition-all focus:outline-none cursor-pointer" aria-label="Cerrar menú">
-    <i data-lucide="x" class="w-8 h-8 pointer-events-none"></i>
-  </button>
+<!-- Menú a pantalla completa -->
+<div id="fullscreen-menu" class="lm-menu" role="dialog" aria-modal="true" aria-label="Navegación principal" aria-hidden="true">
+  <div class="lm-menu-top">
+    <a href="#hero" data-target="#hero" class="lm-menu-mark" aria-label="Volver al inicio">lm<span>.</span></a>
+    <button id="close-menu-btn" type="button" class="lm-menu-close" aria-label="Cerrar menú"><span>Cerrar</span><i aria-hidden="true">✕</i></button>
+  </div>
 
-  <nav class="flex flex-col items-center space-y-6 text-center max-w-lg px-6">
-    <a href="#servicios" data-target="#servicios" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Servicios</a>
-    <a href="#proyectos" data-target="#proyectos" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Destacados</a>
-    <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link text-2xl sm:text-3xl font-light text-slate-200 hover:text-gold-400 transition-colors tracking-widest uppercase">Presupuesto</a>
+  <figure class="lm-menu-photo" aria-hidden="true">
+    <img src="portada.jpg" alt="" loading="lazy" decoding="async">
+  </figure>
 
-    <div class="w-16 h-px bg-white/10 my-4"></div>
+  <nav class="lm-menu-nav" aria-label="Secciones">
+    <ol>
+      <li style="--i:0"><a href="#hero" data-target="#hero" class="menu-nav-link"><small>01</small><span>Inicio</span></a></li>
+      <li style="--i:1"><a href="#servicios" data-target="#servicios" class="menu-nav-link"><small>02</small><span>Servicios</span></a></li>
+      <li style="--i:2"><a href="#proyectos" data-target="#proyectos" class="menu-nav-link"><small>03</small><span>Destacados</span></a></li>
+      <li style="--i:3"><a href="#metodo" data-target="#metodo" class="menu-nav-link"><small>04</small><span>Método</span></a></li>
+      <li style="--i:4"><a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link"><small>05</small><span>Presupuesto</span></a></li>
+      <li style="--i:5"><a href="#contacto" data-target="#contacto" class="menu-nav-link"><small>06</small><span>Contacto</span></a></li>
+    </ol>
   </nav>
+
+  <div class="lm-menu-foot">
+    <a href="https://instagram.com/lucamonteserin" target="_blank" rel="noopener noreferrer">Instagram<em>↗</em></a>
+    <a href="https://youtube.com/@lucamonteserinph" target="_blank" rel="noopener noreferrer">YouTube<em>↗</em></a>
+    <a href="https://wa.me/5493492591128" target="_blank" rel="noopener noreferrer">WhatsApp<em>↗</em></a>
+    <p><b>Base</b>Rafaela, Argentina</p>
+  </div>
 </div>
 
 <main id="main" class="flex-grow">
 
-<section id="hero" aria-labelledby="hero-title" class="relative h-screen min-h-[660px] max-h-[1050px] sticky top-0 flex flex-col justify-end pb-24 sm:pb-32 pt-28 sm:pt-36 overflow-hidden z-0">
-  <div class="hero-grain" aria-hidden="true"></div><div class="absolute inset-0 bg-warm-950/20 z-10 pointer-events-none"></div>
-  <div class="hero-slide active absolute inset-0"><img fetchpriority="high" decoding="async" src="https://cdn.picflow.com/assets/images/resized/1920x1282/e1875571-5311-439b-bd66-19c6c9047d96.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
-  <div class="hero-slide absolute inset-0"><img data-src="https://cdn.picflow.com/assets/images/resized/1920x1280/de2e4144-1c3d-45a9-8927-5549316a09a9.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
-  <div class="hero-slide absolute inset-0"><img data-src="https://cdn.picflow.com/assets/images/resized/1920x1282/bd353c7c-a68d-431a-a1e8-977f15f38376.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
-  <div class="hero-slide absolute inset-0"><img data-src="https://cdn.picflow.com/assets/images/resized/1920x1280/823b0d6a-82d9-4295-86eb-fdbc1032ae43.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
-  <div class="hero-slide absolute inset-0"><img data-src="https://cdn.picflow.com/assets/images/resized/1920x1282/e020b22a-029d-46b8-a903-6fddad5fabba.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/40 to-warm-950/15 z-10"></div>
+<section id="hero" aria-labelledby="hero-title" class="lm-hero">
+  <img class="lm-hero-photo" src="portada.jpg" alt="Luca Monteserin, fotógrafo y filmmaker de eventos en Rafaela" fetchpriority="high" decoding="async">
 
-  <div class="relative z-20 max-w-5xl mx-auto px-6 text-center">
-    <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div id="hero-content" class="transition-opacity duration-200 ease-out flex flex-col items-center">
-      
-      <h1 id="hero-title" class="w-full max-w-4xl mb-3.5">
-        <img src="titulo.svg" alt="Fotografía y filmación para tu gran noche" class="w-full h-auto object-contain drop-shadow-lg" />
-      </h1>
-      
-      <p class="section-kicker mb-3">Fotografía & filmación · Rafaela y zona</p>
-      <p class="max-w-xl text-sm sm:text-base text-white/85 leading-relaxed mb-4">QUINCEAÑOS, BODAS Y GRADUACIONES</p>
-      
-      <div class="mt-1 flex flex-row items-center justify-center gap-1.5 sm:gap-2 w-full max-w-md">
-        <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="btn btn-glow flex-1 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest text-warm-950 bg-gold-400 hover:bg-gold-300 flex items-center justify-center gap-2 shadow-lg">
-          <i data-lucide="calculator" style="width: 20px !important; height: 20px !important; min-width: 20px;" class="pointer-events-none"></i>
-          <span>Presupuestar</span>
-        </a>
-      </div>
-      <a href="#proyectos" data-target="#proyectos" class="mt-9 inline-flex flex-col items-center gap-2 text-[10px] uppercase tracking-[.24em] text-white/60 hover:text-white transition-colors" aria-label="Desplazarse para ver trabajos destacados">
-        <span>Descubrí mi trabajo</span><i data-lucide="arrow-down" class="w-4 h-4"></i>
-      </a>
+  <h1 id="hero-title" class="lm-hero-name" aria-label="Luca Monteserin"><span class="lm-name-inner" aria-hidden="true">lucamonteserin</span></h1>
 
-    </div>
+  <div class="lm-hero-meta">
+    <p>Fotógrafo<br>Filmmaker</p>
+    <p>Rafaela<br>Argentina</p>
   </div>
+
+  <a href="#proyectos" data-target="#proyectos" class="lm-hero-link lm-hero-link-left"><i class="lm-grid" aria-hidden="true"></i>Trabajos</a>
+  <a href="#servicios" data-target="#servicios" class="lm-hero-link lm-hero-link-right" aria-label="Desplazarse para ver más">Desliza ↓</a>
 </section>
 
 <section id="servicios" class="relative z-20 border-t border-white/10 bg-[#080808] py-24">
@@ -1037,16 +1128,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section id="contacto" class="relative z-20 overflow-hidden border-t border-white/10 bg-[#050505] py-20 sm:py-28">
-  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.09),transparent 60%)"></div>
-  <div class="relative max-w-4xl mx-auto px-6 text-center reveal">
-    <p class="section-kicker mb-5">Tu historia empieza acá</p>
-    <h2 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white mb-5">¿Tenés una fecha en mente?</h2>
-    <p class="max-w-xl mx-auto text-sm sm:text-base leading-relaxed text-zinc-400 mb-8">Contame qué estás preparando y vemos juntos cómo registrar ese momento.</p>
-    <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20quiero%20consultarte%20por%20la%20fotograf%C3%ADa%20y%20filmaci%C3%B3n%20de%20mi%20evento." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 rounded-full bg-white text-black px-7 py-4 text-xs font-bold uppercase tracking-[.16em] hover:bg-zinc-200 hover:-translate-y-1 transition-all">
-      <i data-lucide="message-circle" class="w-4 h-4"></i> Escribime por WhatsApp <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-    </a>
-    <p class="mt-5 text-[11px] tracking-wide text-zinc-600">Fotografía y filmación en Rafaela y zona.</p>
+<section id="contacto" class="lm-contact" aria-labelledby="contacto-title">
+  <h2 id="contacto-title" class="lm-contact-title" aria-label="Contacto"><span class="lm-contact-inner" aria-hidden="true">CONTACTO</span></h2>
+
+  <div class="lm-card">
+    <h3 class="lm-card-title">Contame tu proyecto</h3>
+    <form id="contact-form" class="lm-form" novalidate>
+      <div class="lm-row">
+        <label class="lm-field"><span>Nombre *</span>
+          <input id="ct-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required></label>
+        <label class="lm-field"><span>Correo electrónico *</span>
+          <input id="ct-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+      </div>
+      <div class="lm-row">
+        <label class="lm-field"><span>Evento</span>
+          <select id="ct-evento" name="evento">
+            <option value="">Elegí una opción</option>
+            <option>Quinceaños</option>
+            <option>Boda</option>
+            <option>Graduación</option>
+            <option>Otro evento</option>
+          </select></label>
+        <label class="lm-field"><span>Servicio</span>
+          <select id="ct-servicio" name="servicio">
+            <option value="">¿Qué necesitás?</option>
+            <option>Fotografía</option>
+            <option>Filmación</option>
+            <option>Fotografía + filmación</option>
+            <option>Todavía no estoy seguro</option>
+          </select></label>
+      </div>
+      <label class="lm-field"><span>Detalles del evento *</span>
+        <textarea id="ct-detalles" name="detalles" rows="3" placeholder="Fecha, lugar, cantidad de invitados y todo lo que deba saber" required></textarea></label>
+      <p id="ct-error" class="lm-error" role="alert" hidden>Completá nombre, correo y detalles para poder enviarlo.</p>
+      <button type="submit" class="lm-submit"><span>Enviar mensaje</span><i aria-hidden="true">→</i></button>
+      <p class="lm-legal">Usaré tus datos solo para responderte. El mensaje se envía por WhatsApp.</p>
+    </form>
   </div>
 </section>
 
@@ -1167,6 +1284,81 @@ function initHeroSlider() {
   if (!prefersReducedMotion) window.setInterval(activateNext, 5200);
 }
 
+function initHeroName() {
+  const el = document.querySelector('.lm-name-inner');
+  if (!el) return;
+  const fit = () => {
+    const target = window.innerWidth * (window.innerWidth < 700 ? 0.92 : 0.70);
+    el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    if (w) el.style.fontSize = (100 * target / w) + 'px';
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit, { passive: true });
+}
+
+function initContactSection() {
+  const title = document.querySelector('.lm-contact-inner');
+  const section = document.getElementById('contacto');
+  if (title) {
+    const fit = () => {
+      const target = window.innerWidth * (window.innerWidth < 700 ? 0.9 : 0.56);
+      title.style.fontSize = '100px';
+      const w = title.getBoundingClientRect().width;
+      if (w) {
+        const size = 100 * target / w;
+        title.style.fontSize = size + 'px';
+        section.style.setProperty('--ct-size', size + 'px');
+      }
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit, { passive: true });
+  }
+
+  if (section && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('lm-in-contact', entry.isIntersecting);
+    }, { threshold: 0.15 }).observe(section);
+  }
+
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = id => (document.getElementById(id).value || '').trim();
+    const nombre = val('ct-nombre'), email = val('ct-email'), detalles = val('ct-detalles');
+    const evento = val('ct-evento'), servicio = val('ct-servicio');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    ['ct-nombre', 'ct-email', 'ct-detalles'].forEach(id => document.getElementById(id).classList.remove('is-invalid'));
+    const bad = [];
+    if (!nombre) bad.push('ct-nombre');
+    if (!emailOk) bad.push('ct-email');
+    if (!detalles) bad.push('ct-detalles');
+    const err = document.getElementById('ct-error');
+    if (bad.length) {
+      bad.forEach(id => document.getElementById(id).classList.add('is-invalid'));
+      err.hidden = false;
+      document.getElementById(bad[0]).focus();
+      return;
+    }
+    err.hidden = true;
+    const lines = [
+      `Hola Luca, soy ${nombre}.`,
+      evento ? `Evento: ${evento}` : '',
+      servicio ? `Servicio: ${servicio}` : '',
+      `Detalles: ${detalles}`,
+      `Mi correo: ${email}`
+    ].filter(Boolean).join('\n');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'whatsapp_click', click_id: 'form_contacto' });
+    if (typeof fbq === 'function') fbq('track', 'Contact');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+    toast('Abriendo WhatsApp para enviar tu mensaje');
+  });
+}
+
 function initHeroMotion() {
   const hero = $('#hero');
   if (!hero || prefersReducedMotion) return;
@@ -1266,29 +1458,29 @@ const closeMenuBtn = $('#close-menu-btn');
 
 function openMenu() {
   if (!fullscreenMenu) return;
-  fullscreenMenu.classList.remove('hidden');
-  fullscreenMenu.classList.add('flex');
+  fullscreenMenu.classList.add('is-open');
+  fullscreenMenu.setAttribute('aria-hidden', 'false');
   document.body.classList.add('overflow-hidden');
   if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (closeMenuBtn) setTimeout(() => closeMenuBtn.focus({ preventScroll: true }), 300);
 }
 
 function closeMenu() {
   if (!fullscreenMenu) return;
-  fullscreenMenu.classList.add('hidden');
-  fullscreenMenu.classList.remove('flex');
+  fullscreenMenu.classList.remove('is-open');
+  fullscreenMenu.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('overflow-hidden');
-  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus({ preventScroll: true }); }
 }
 
 if (menuBtn && fullscreenMenu) {
   menuBtn.addEventListener('click', openMenu);
   if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
   fullscreenMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => { document.body.classList.remove('overflow-hidden'); closeMenu(); });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !fullscreenMenu.classList.contains('hidden')) {
+    if (e.key === 'Escape' && fullscreenMenu.classList.contains('is-open')) {
       closeMenu();
     }
   });
@@ -1774,6 +1966,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   initHeroSlider();
+  initHeroName();
+  initContactSection();
   initHeroMotion();
   initAnnualArchive();
   initMotionEffects();

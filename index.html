@@ -185,10 +185,6 @@
     .hero-slide img { transform: scale(1.10) translate3d(var(--hero-x),var(--hero-y),0); transition: transform 8s cubic-bezier(.2,.65,.25,1), filter 1.2s ease; will-change: transform; }
     .hero-slide.active img { transform: scale(1.025) translate3d(var(--hero-x),var(--hero-y),0); filter: contrast(1.04) saturate(.82); }
     .hero-grain { position: absolute; inset: 0; z-index: 12; pointer-events: none; opacity: .13; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E"); }
-    .hero-orbit { position: absolute; width: min(76vw,680px); aspect-ratio: 1; left: 50%; top: 44%; transform: translate(-50%,-50%); border: 1px solid rgba(255,255,255,.10); border-radius: 50%; pointer-events: none; opacity: .55; animation: orbitBreath 9s ease-in-out infinite; }
-    .hero-orbit span { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px rgba(255,255,255,.8); }
-    .hero-orbit span:nth-child(1){top:12%;left:22%}.hero-orbit span:nth-child(2){right:9%;top:55%;width:3px;height:3px}.hero-orbit span:nth-child(3){bottom:8%;left:42%;width:4px;height:4px}
-    @keyframes orbitBreath { 0%,100%{transform:translate(-50%,-50%) scale(.97);opacity:.25}50%{transform:translate(-50%,-50%) scale(1.04);opacity:.65} }
     @keyframes heroEnter { from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)} }
 
     .reveal { opacity: 1; transform: none; transition: opacity .85s var(--ease), transform .85s var(--ease); }
@@ -315,7 +311,6 @@
       <div class="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/40 to-warm-950/15 z-10"></div>
 
       <div class="relative z-20 max-w-5xl mx-auto px-6 text-center">
-        <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
         <div id="hero-content" class="transition-opacity duration-200 ease-out flex flex-col items-center">
           <h1 id="hero-title" class="w-full max-w-4xl mb-3.5">
             <img src="titulo.svg" alt="Luca Monteserin, fotógrafo y filmmaker de quinceaños, bodas y graduaciones en Rafaela" class="w-full h-auto object-contain drop-shadow-lg" />

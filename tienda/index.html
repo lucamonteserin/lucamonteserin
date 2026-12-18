@@ -1,152 +1,394 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tienda digital | Luca Monteserin</title>
-  <meta name="description" content="Presets, LUTs y guías digitales de Luca Monteserin para fotógrafos y creadores audiovisuales.">
-  <meta name="theme-color" content="#050505">
-  <link rel="canonical" href="https://www.lucamonteserin.com.ar/tienda/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','system-ui','sans-serif']}}}}</script>
   <style>
-    :root{color-scheme:dark;--bg:#050505;--line:rgba(255,255,255,.12);--muted:#929292;--ease:cubic-bezier(.16,1,.3,1)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:#eee}
-    .grain:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
-    .topbar{background:rgba(5,5,5,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-    .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#999}
-    .hero-title{font-size:clamp(3rem,8vw,7.6rem);line-height:.96;letter-spacing:-.075em;font-weight:400}
-    .hero-title span{color:#888}
-    .product{border:1px solid var(--line);background:linear-gradient(145deg,#121212,#090909);transition:transform .5s var(--ease),border-color .4s,background .4s}
-    .product:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.32);background:linear-gradient(145deg,#171717,#0a0a0a)}
-    .art{height:245px;position:relative;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
-    .art:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 26px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.018)}
-    .art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.08),transparent 70%);transform:translateX(-100%);transition:transform .9s var(--ease)}
-    .product:hover .art:after{transform:translateX(100%)}
-    .art-mark{position:relative;z-index:1;font-size:clamp(2.2rem,5vw,4.5rem);font-weight:300;letter-spacing:-.09em;color:#eee}
-    .art-sub{position:absolute;z-index:1;bottom:18px;left:20px;font-size:9px;letter-spacing:.22em;color:#aaa;text-transform:uppercase}
-    .pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#aaa}
-    .btn{transition:transform .25s var(--ease),background .25s,border-color .25s}.btn:hover{transform:translateY(-2px)}
-    .drawer{transition:transform .4s var(--ease)}.drawer.closed{transform:translateX(105%)}
-    .overlay{opacity:0;pointer-events:none;transition:opacity .3s}.overlay.open{opacity:1;pointer-events:auto}
-    .cart-badge{min-width:19px;height:19px;border-radius:50%;background:#eee;color:#080808;font-size:10px;display:inline-flex;align-items:center;justify-content:center}
-    .filter.active{background:#eee;color:#050505;border-color:#eee}
-    @media(max-width:640px){.art{height:210px}}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #111; }
+    a { color: inherit; text-decoration: none; }
+    
+    /* NAV */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #fff; border-bottom: 1px solid #eee; }
+    nav .logo { font-weight: bold; font-size: 18px; }
+    nav .nav-links { display: flex; gap: 20px; align-items: center; }
+    nav .cart-btn { background: #111; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    
+    /* HERO */
+    .hero { text-align: center; padding: 80px 20px; }
+    .hero h1 { font-size: 48px; margin-bottom: 16px; }
+    .hero p { font-size: 18px; color: #555; max-width: 600px; margin: 0 auto 30px; }
+    .hero .btn { display: inline-block; background: #111; color: #fff; padding: 14px 28px; border-radius: 6px; }
+    
+    /* FEATURES */
+    .features { display: flex; justify-content: center; gap: 40px; padding: 30px; background: #fff; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .features span { font-size: 14px; color: #555; }
+    
+    /* CATALOGO */
+    .catalogo { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+    .catalogo h2 { font-size: 32px; margin-bottom: 10px; }
+    .catalogo .subtitle { color: #555; margin-bottom: 40px; }
+    .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    .producto { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 30px; }
+    .producto .tag { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+    .producto h3 { font-size: 22px; margin: 10px 0; }
+    .producto p { color: #555; margin-bottom: 20px; }
+    .producto .precio { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+    .producto .btn-agregar { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .producto .btn-agregar:hover { background: #333; }
+    
+    /* INFO */
+    .info { background: #fff; padding: 60px 40px; border-top: 1px solid #eee; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .info-item h4 { margin-bottom: 10px; }
+    .info-item p { color: #555; font-size: 14px; }
+    
+    /* FOOTER */
+    footer { text-align: center; padding: 40px 20px; color: #888; font-size: 14px; border-top: 1px solid #eee; }
+    
+    /* CARRITO PANEL */
+    .cart-panel { position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,0.1); transition: right 0.3s; z-index: 1000; padding: 30px; overflow-y: auto; }
+    .cart-panel.open { right: 0; }
+    .cart-panel h3 { margin-bottom: 20px; }
+    .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
+    .cart-total { margin-top: 20px; font-size: 20px; font-weight: bold; display: flex; justify-content: space-between; }
+    .btn-checkout { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+    .btn-checkout:hover { background: #333; }
+    .cart-empty { color: #888; text-align: center; padding: 40px 0; }
+    .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
+    .cart-overlay.open { display: block; }
+    
+    /* MODAL AUTH */
+    #authModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; align-items: center; justify-content: center; }
+    #authModal.open { display: flex; }
+    .auth-box { background: #fff; padding: 40px; border-radius: 12px; max-width: 420px; width: 90%; position: relative; }
+    .auth-box h2 { margin-bottom: 20px; }
+    .auth-box input { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+    .auth-box button { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .auth-box .close-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #888; }
+    .auth-box .switch-link { text-align: center; margin-top: 16px; font-size: 14px; }
+    .auth-box .switch-link a { color: #111; font-weight: bold; }
+    .auth-error { color: red; font-size: 13px; margin-top: 12px; display: none; }
   </style>
 </head>
-<body class="grain antialiased">
-  <header class="topbar fixed top-0 inset-x-0 z-40">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group" aria-label="Volver a Luca Monteserin">
-        <span class="w-8 h-8 border border-white/30 rounded-full flex items-center justify-center text-[10px] tracking-tight">LM</span>
-        <span class="text-[11px] tracking-[.18em] uppercase text-zinc-300">Luca Monteserin <span class="text-zinc-600">/ Tienda</span></span>
-      </a>
-      <div class="flex items-center gap-5">
-        <a href="/" class="hidden sm:inline text-[10px] tracking-[.16em] uppercase text-zinc-400 hover:text-white transition">Volver al sitio</a>
-        <button id="open-cart" class="btn flex items-center gap-2 border border-white/20 rounded-full px-4 py-2.5 text-[10px] uppercase tracking-[.15em] hover:bg-white hover:text-black" aria-label="Abrir carrito">
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Carrito</span><span id="cart-count" class="cart-badge">0</span>
-        </button>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">LM</div>
+    <div class="nav-links">
+      <a href="/">Luca Monteserin</a>
+      <a href="/">/ Tienda</a>
+      <a href="/">Volver al sitio</a>
+      <button class="cart-btn" onclick="abrirCarrito()">Carrito <span id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p style="font-size: 14px; color: #888; margin-bottom: 20px;">Herramientas para crear · Tienda digital</p>
+    <h1>Tu mirada. Tu proceso. Tu estilo.</h1>
+    <p>Recursos digitales creados desde mi experiencia detrás de cámara. Presets, LUTs y guías para acompañarte en cada parte de tu proceso creativo.</p>
+    <a href="#catalogo" class="btn">Explorar recursos</a>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <span>📥 Descarga digital</span>
+    <span>🌐 Acceso desde cualquier lugar</span>
+    <span>📷 Creado por Luca Monteserin</span>
+  </div>
+
+  <!-- CATALOGO -->
+  <section class="catalogo" id="catalogo">
+    <h2>Colección digital</h2>
+    <p class="subtitle">Recursos para crear mejor. Elegí lo que necesitás para llevar tus fotos y videos un paso más allá.</p>
+    
+    <div class="productos">
+      <!-- PRESET -->
+      <div class="producto">
+        <span class="tag">PRESETS · Lightroom · Color collection 01</span>
+        <h3>Preset Collection</h3>
+        <p>Una colección de ajustes para construir una estética consistente en tus fotografías.</p>
+        <div class="precio">$ 18.000</div>
+        <button class="btn-agregar" onclick="agregarCarrito('6b255225a9a950170ad34a7d', 'Preset Collection', 18000)">Agregar</button>
+      </div>
+      
+      <!-- LUT -->
+      <div class="producto">
+        <span class="tag">LUTS · Video · Cinematic looks 01</span>
+        <h3>Cinematic LUT Pack</h3>
+        <p>Perfiles de color para darle carácter a tus videos y acelerar tu edición.</p>
+        <div class="precio">$ 15.000</div>
+        <button class="btn-agregar" onclick="agregarCarrito('6b255225a9a950170ad34a7e', 'Cinematic LUT Pack', 15000)">Agregar</button>
+      </div>
+      
+      <!-- GUIA -->
+      <div class="producto">
+        <span class="tag">THE GUIDE · Photography · Field notes 01</span>
+        <h3>Guía de fotografía</h3>
+        <p>Una guía práctica para organizar tu trabajo y tomar decisiones detrás de cámara.</p>
+        <div class="precio">$ 12.000</div>
+        <button class="btn-agregar" onclick="agregarCarrito('6b255225a9a950170ad34a7f', 'Guía de fotografía', 12000)">Agregar</button>
       </div>
     </div>
-  </header>
+    
+    <p style="text-align: center; margin-top: 40px; color: #888; font-size: 13px;">Catálogo y valores de demostración: se reemplazan por tus productos, descripciones, archivos y precios definitivos.</p>
+  </section>
 
-  <main class="relative z-10">
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-20 sm:pb-28">
-      <div class="mb-12 flex items-center gap-3 border border-white/10 bg-white/[.035] px-4 py-3.5 text-[10px] sm:text-xs tracking-wide text-zinc-400" role="status" aria-live="polite">
-        <span class="relative flex h-2 w-2 shrink-0"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-300/60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-amber-300"></span></span>
-        <span><strong class="font-semibold text-zinc-200">Estamos trabajando en la tienda.</strong> Esta página continúa actualizándose; pronto vas a encontrar nuevos recursos y contenidos.</span>
+  <!-- INFO -->
+  <section class="info">
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>📥 Entrega digital</h4>
+        <p>Recibí tus recursos en formato digital, sin envíos físicos.</p>
       </div>
-      <div class="grid lg:grid-cols-[1.3fr_.7fr] gap-12 lg:gap-20 items-end">
-        <div>
-          <p class="eyebrow mb-7">Herramientas para crear · Tienda digital</p>
-          <h1 class="hero-title">Tu mirada.<br><span>Tu proceso.</span><br>Tu estilo.</h1>
-        </div>
-        <div class="max-w-md lg:pb-2">
-          <p class="text-sm sm:text-base leading-8 text-zinc-400">Recursos digitales creados desde mi experiencia detrás de cámara. Presets, LUTs y guías para acompañarte en cada parte de tu proceso creativo.</p>
-          <a href="#catalogo" class="inline-flex items-center gap-3 mt-8 text-[10px] uppercase tracking-[.2em] text-white border-b border-white/40 pb-3 hover:border-white transition">Explorar recursos <i data-lucide="arrow-down-right" class="w-4 h-4"></i></a>
-        </div>
+      <div class="info-item">
+        <h4>⏱️ A tu ritmo</h4>
+        <p>Usalos en tus propios proyectos y adaptalos a tu flujo de trabajo.</p>
       </div>
-      <div class="mt-20 border-t border-white/10 pt-5 flex flex-wrap gap-5 justify-between text-[9px] uppercase tracking-[.18em] text-zinc-500"><span>Descarga digital</span><span>Acceso desde cualquier lugar</span><span>Creado por Luca Monteserin</span></div>
-    </section>
-
-    <section id="catalogo" class="border-t border-white/10 bg-[#080808] py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-7 mb-10">
-          <div><p class="eyebrow mb-4">Colección digital</p><h2 class="text-3xl sm:text-5xl font-light tracking-tight">Recursos para crear mejor.</h2></div>
-          <p class="text-xs text-zinc-500 max-w-xs leading-6">Elegí lo que necesitás para llevar tus fotos y videos un paso más allá.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 mb-8" id="filters">
-          <button class="filter active pill" data-filter="all">Todo</button><button class="filter pill" data-filter="presets">Presets</button><button class="filter pill" data-filter="luts">LUTs</button><button class="filter pill" data-filter="guias">Guías</button>
-        </div>
-        <div id="products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <article class="product rounded-sm overflow-hidden" data-category="presets">
-            <div class="art"><span class="art-mark">PRESETS</span><span class="art-sub">Lightroom · Color collection 01</span></div>
-            <div class="p-6 sm:p-7"><div class="flex items-center justify-between mb-4"><span class="pill">Lightroom</span><span class="text-[10px] text-zinc-500">01 / COLOR</span></div><h3 class="text-xl font-medium">Preset Collection</h3><p class="text-xs text-zinc-500 leading-6 mt-2 min-h-[48px]">Una colección de ajustes para construir una estética consistente en tus fotografías.</p><div class="flex items-center justify-between gap-4 mt-7 pt-5 border-t border-white/10"><div><span class="text-[9px] text-zinc-500 uppercase tracking-widest">Precio</span><p class="text-lg">$ 18.000</p></div><button class="add-to-cart btn bg-white text-black px-5 py-3 text-[9px] font-bold uppercase tracking-[.15em]" data-id="preset-collection">Agregar <i data-lucide="plus" class="inline w-3 h-3 ml-1"></i></button></div></div>
-          </article>
-          <article class="product rounded-sm overflow-hidden" data-category="luts">
-            <div class="art" style="background:linear-gradient(135deg,#1c2422,#111313 60%,#28221b)"><span class="art-mark">LUTS</span><span class="art-sub">Video · Cinematic looks 01</span></div>
-            <div class="p-6 sm:p-7"><div class="flex items-center justify-between mb-4"><span class="pill">DaVinci · Premiere</span><span class="text-[10px] text-zinc-500">02 / VIDEO</span></div><h3 class="text-xl font-medium">Cinematic LUT Pack</h3><p class="text-xs text-zinc-500 leading-6 mt-2 min-h-[48px]">Perfiles de color para darle carácter a tus videos y acelerar tu edición.</p><div class="flex items-center justify-between gap-4 mt-7 pt-5 border-t border-white/10"><div><span class="text-[9px] text-zinc-500 uppercase tracking-widest">Precio</span><p class="text-lg">$ 15.000</p></div><button class="add-to-cart btn bg-white text-black px-5 py-3 text-[9px] font-bold uppercase tracking-[.15em]" data-id="cinematic-luts">Agregar <i data-lucide="plus" class="inline w-3 h-3 ml-1"></i></button></div></div>
-          </article>
-          <article class="product rounded-sm overflow-hidden" data-category="guias">
-            <div class="art" style="background:linear-gradient(135deg,#26211d,#141313 55%,#201e1b)"><span class="art-mark">THE GUIDE</span><span class="art-sub">Photography · Field notes 01</span></div>
-            <div class="p-6 sm:p-7"><div class="flex items-center justify-between mb-4"><span class="pill">PDF · Digital</span><span class="text-[10px] text-zinc-500">03 / KNOWLEDGE</span></div><h3 class="text-xl font-medium">Guía de fotografía</h3><p class="text-xs text-zinc-500 leading-6 mt-2 min-h-[48px]">Una guía práctica para organizar tu trabajo y tomar decisiones detrás de cámara.</p><div class="flex items-center justify-between gap-4 mt-7 pt-5 border-t border-white/10"><div><span class="text-[9px] text-zinc-500 uppercase tracking-widest">Precio</span><p class="text-lg">$ 12.000</p></div><button class="add-to-cart btn bg-white text-black px-5 py-3 text-[9px] font-bold uppercase tracking-[.15em]" data-id="photo-guide">Agregar <i data-lucide="plus" class="inline w-3 h-3 ml-1"></i></button></div></div>
-          </article>
-        </div>
-        <p class="text-[10px] text-zinc-600 mt-7">Catálogo y valores de demostración: se reemplazan por tus productos, descripciones, archivos y precios definitivos.</p>
+      <div class="info-item">
+        <h4>💬 ¿Tenés dudas?</h4>
+        <p>Escribime y te ayudo a elegir el recurso que necesitás.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
-      <div class="grid md:grid-cols-3 gap-9 border-y border-white/10 py-9">
-        <div class="flex gap-4"><i data-lucide="download" class="w-5 h-5 text-zinc-400 shrink-0"></i><div><h3 class="text-sm mb-2">Entrega digital</h3><p class="text-xs text-zinc-500 leading-6">Recibí tus recursos en formato digital, sin envíos físicos.</p></div></div>
-        <div class="flex gap-4"><i data-lucide="laptop" class="w-5 h-5 text-zinc-400 shrink-0"></i><div><h3 class="text-sm mb-2">A tu ritmo</h3><p class="text-xs text-zinc-500 leading-6">Usalos en tus propios proyectos y adaptalos a tu flujo de trabajo.</p></div></div>
-        <div class="flex gap-4"><i data-lucide="message-circle" class="w-5 h-5 text-zinc-400 shrink-0"></i><div><h3 class="text-sm mb-2">¿Tenés dudas?</h3><p class="text-xs text-zinc-500 leading-6">Escribime y te ayudo a elegir el recurso que necesitás.</p></div></div>
+  <!-- FOOTER -->
+  <footer>
+    <p>© Luca Monteserin · PH + VIDEO</p>
+    <p style="margin-top: 10px;"><a href="/" style="color: #888;">Volver a lucamonteserin.com.ar ↗</a></p>
+  </footer>
+
+  <!-- OVERLAY CARRITO -->
+  <div class="cart-overlay" id="cartOverlay" onclick="cerrarCarrito()"></div>
+
+  <!-- PANEL CARRITO -->
+  <div class="cart-panel" id="cartPanel">
+    <h3>Tu selección</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <span id="cartTotal">$ 0</span>
+    </div>
+    <button class="btn-checkout" onclick="procesarPago()">Pagar con MercadoPago</button>
+    <p style="font-size: 12px; color: #888; margin-top: 12px; text-align: center;">Pago seguro a través de MercadoPago</p>
+  </div>
+
+  <!-- MODAL LOGIN/REGISTRO -->
+  <div id="authModal">
+    <div class="auth-box">
+      <button class="close-btn" onclick="cerrarModal()">×</button>
+      
+      <h2 id="authTitulo">Iniciar sesión</h2>
+      
+      <!-- Login -->
+      <div id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Contraseña">
+        <button onclick="hacerLogin()">Entrar</button>
+        <p class="switch-link">¿No tenés cuenta? <a href="#" onclick="mostrarRegistro(); return false;">Registrate</a></p>
       </div>
-    </section>
-  </main>
+      
+      <!-- Registro -->
+      <div id="registroForm" style="display:none;">
+        <input type="text" id="regNombre" placeholder="Nombre">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="password" id="regPassword" placeholder="Contraseña">
+        <button onclick="hacerRegistro()">Crear cuenta</button>
+        <p class="switch-link">¿Ya tenés cuenta? <a href="#" onclick="mostrarLogin(); return false;">Entrar</a></p>
+      </div>
+      
+      <p class="auth-error" id="authError"></p>
+    </div>
+  </div>
 
-  <footer class="border-t border-white/10 py-8"><div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row gap-4 justify-between items-center text-[10px] text-zinc-600"><span>© <span id="year"></span> Luca Monteserin · PH + VIDEO</span><a href="/" class="uppercase tracking-[.16em] hover:text-white transition">Volver a lucamonteserin.com.ar ↗</a></div></footer>
-
-  <div id="cart-overlay" class="overlay fixed inset-0 bg-black/70 z-50"></div>
-  <aside id="cart-drawer" class="drawer closed fixed top-0 right-0 bottom-0 z-[60] w-full max-w-md bg-[#0c0c0c] border-l border-white/10 flex flex-col" aria-label="Carrito de compras" aria-hidden="true">
-    <div class="flex items-center justify-between p-6 border-b border-white/10"><div><p class="eyebrow mb-1">Tu selección</p><h2 class="text-xl">Carrito</h2></div><button id="close-cart" class="p-2 text-zinc-400 hover:text-white" aria-label="Cerrar carrito"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-    <div id="cart-items" class="flex-1 overflow-y-auto p-6"><p class="text-sm text-zinc-500">Todavía no agregaste productos.</p></div>
-    <div class="border-t border-white/10 p-6"><div class="flex justify-between items-center mb-5"><span class="text-xs text-zinc-400 uppercase tracking-widest">Subtotal</span><strong id="cart-total" class="text-xl font-medium">$ 0</strong></div><button id="checkout" class="btn w-full bg-white text-black py-4 text-[10px] font-bold uppercase tracking-[.18em] disabled:opacity-40 disabled:cursor-not-allowed" disabled>Continuar por WhatsApp <i data-lucide="arrow-up-right" class="inline w-4 h-4 ml-1"></i></button><p class="text-[9px] leading-5 text-zinc-600 mt-4">Esta versión prepara el pedido por WhatsApp. El cobro y la entrega automática requieren integrar una pasarela de pago y un servicio de entrega seguro.</p></div>
-  </aside>
-
+  <!-- SCRIPTS -->
   <script>
-    // Productos y precios de muestra: reemplazar por el catálogo definitivo.
-    const catalog={
-      'preset-collection':{name:'Preset Collection',price:18000},
-      'cinematic-luts':{name:'Cinematic LUT Pack',price:15000},
-      'photo-guide':{name:'Guía de fotografía',price:12000}
-    };
-    const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
-    let cart=JSON.parse(localStorage.getItem('lm-digital-cart')||'{}');
-    const $=s=>document.querySelector(s);
-    function save(){localStorage.setItem('lm-digital-cart',JSON.stringify(cart));renderCart()}
-    function add(id){cart[id]=(cart[id]||0)+1;save();openCart()}
-    function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];save()}
-    function renderCart(){
-      const entries=Object.entries(cart).filter(([id,q])=>catalog[id]&&q>0);
-      const count=entries.reduce((a,[,q])=>a+q,0),total=entries.reduce((a,[id,q])=>a+catalog[id].price*q,0);
-      $('#cart-count').textContent=count;$('#cart-total').textContent=money(total);$('#checkout').disabled=!count;
-      $('#cart-items').innerHTML=entries.length?entries.map(([id,q])=>`<div class="flex items-start justify-between gap-4 py-4 border-b border-white/10"><div><h3 class="text-sm">${catalog[id].name}</h3><p class="text-xs text-zinc-500 mt-1">${money(catalog[id].price)} c/u</p><div class="flex items-center gap-3 mt-3"><button class="qty-btn text-zinc-400 hover:text-white" data-id="${id}" data-delta="-1" aria-label="Quitar uno">−</button><span class="text-xs">${q}</span><button class="qty-btn text-zinc-400 hover:text-white" data-id="${id}" data-delta="1" aria-label="Agregar uno">+</button></div></div><strong class="text-sm">${money(catalog[id].price*q)}</strong></div>`).join(''):'<p class="text-sm text-zinc-500">Todavía no agregaste productos.</p>';
+    const API_URL = 'http://localhost:3000/api';
+    let carrito = JSON.parse(localStorage.getItem('carrito') || '[]');
+    actualizarCarritoUI();
+
+    // === CARRITO ===
+    function agregarCarrito(productId, nombre, precio) {
+      const existe = carrito.find(p => p.productId === productId);
+      if (existe) {
+        existe.cantidad++;
+      } else {
+        carrito.push({ productId, nombre, precio, cantidad: 1 });
+      }
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      actualizarCarritoUI();
+      abrirCarrito();
     }
-    function openCart(){$('#cart-overlay').classList.add('open');$('#cart-drawer').classList.remove('closed');$('#cart-drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-    function closeCart(){$('#cart-overlay').classList.remove('open');$('#cart-drawer').classList.add('closed');$('#cart-drawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}
-    document.addEventListener('click',e=>{
-      const addBtn=e.target.closest('.add-to-cart');if(addBtn){add(addBtn.dataset.id);return}
-      const qty=e.target.closest('.qty-btn');if(qty){change(qty.dataset.id,Number(qty.dataset.delta));return}
-      const filter=e.target.closest('.filter');if(filter){document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===filter));document.querySelectorAll('.product').forEach(p=>p.hidden=filter.dataset.filter!=='all'&&p.dataset.category!==filter.dataset.filter)}
-    });
-    $('#open-cart').addEventListener('click',openCart);$('#close-cart').addEventListener('click',closeCart);$('#cart-overlay').addEventListener('click',closeCart);
-    $('#checkout').addEventListener('click',()=>{const lines=Object.entries(cart).filter(([id,q])=>catalog[id]&&q>0).map(([id,q])=>`• ${catalog[id].name} x${q} — ${money(catalog[id].price*q)}`);const total=Object.entries(cart).reduce((sum,[id,q])=>sum+(catalog[id]?.price||0)*q,0);const msg=`Hola Luca, quiero consultar por este pedido:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(total)}\n\n¿Me indicás cómo continuar con el pago y la entrega?`;window.open('https://wa.me/5493492591128?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')});
-    $('#year').textContent=new Date().getFullYear();renderCart();if(window.lucide)lucide.createIcons();
+
+    function actualizarCarritoUI() {
+      const itemsDiv = document.getElementById('cartItems');
+      const totalSpan = document.getElementById('cartTotal');
+      const countSpan = document.getElementById('cartCount');
+      
+      const totalItems = carrito.reduce((sum, p) => sum + p.cantidad, 0);
+      countSpan.textContent = totalItems;
+      
+      if (carrito.length === 0) {
+        itemsDiv.innerHTML = '<p class="cart-empty">Todavía no agregaste productos.</p>';
+        totalSpan.textContent = '$ 0';
+        return;
+      }
+      
+      itemsDiv.innerHTML = carrito.map(p => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight: bold;">${p.nombre}</div>
+            <div style="font-size: 13px; color: #888;">Cantidad: ${p.cantidad}</div>
+          </div>
+          <div style="font-weight: bold;">$ ${(p.precio * p.cantidad).toLocaleString()}</div>
+        </div>
+      `).join('');
+      
+      const total = carrito.reduce((sum, p) => sum + (p.precio * p.cantidad), 0);
+      totalSpan.textContent = '$ ' + total.toLocaleString();
+    }
+
+    function abrirCarrito() {
+      document.getElementById('cartPanel').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+    }
+
+    function cerrarCarrito() {
+      document.getElementById('cartPanel').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+    }
+
+    // === MODAL AUTH ===
+    function abrirModal() {
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function cerrarModal() {
+      document.getElementById('authModal').classList.remove('open');
+      document.getElementById('authError').style.display = 'none';
+    }
+
+    function mostrarRegistro() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registroForm').style.display = 'block';
+      document.getElementById('authTitulo').textContent = 'Crear cuenta';
+    }
+
+    function mostrarLogin() {
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('registroForm').style.display = 'none';
+      document.getElementById('authTitulo').textContent = 'Iniciar sesión';
+    }
+
+    function mostrarError(msg) {
+      const el = document.getElementById('authError');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // === LOGIN ===
+    async function hacerLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      if (!email || !password) {
+        mostrarError('Completá todos los campos');
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        
+        if (!res.ok) {
+          mostrarError(data.error || 'Credenciales incorrectas');
+          return;
+        }
+        
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        cerrarModal();
+        procesarPago();
+      } catch (err) {
+        mostrarError('Error de conexión con el servidor');
+      }
+    }
+
+    // === REGISTRO ===
+    async function hacerRegistro() {
+      const nombre = document.getElementById('regNombre').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      
+      if (!nombre || !email || !password) {
+        mostrarError('Completá todos los campos');
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, email, password })
+        });
+        const data = await res.json();
+        
+        if (!res.ok) {
+          mostrarError(data.error || 'Error al registrar');
+          return;
+        }
+        
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        cerrarModal();
+        procesarPago();
+      } catch (err) {
+        mostrarError('Error de conexión con el servidor');
+      }
+    }
+
+    // === PROCESAR PAGO ===
+    async function procesarPago() {
+      if (carrito.length === 0) {
+        alert('Tu carrito está vacío. Agregá un producto primero.');
+        return;
+      }
+      
+      const token = localStorage.getItem('token');
+      if (!token) {
+        abrirModal();
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API_URL}/orders/create-preference`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ productos: carrito })
+        });
+        const data = await res.json();
+        
+        if (!res.ok) {
+          alert('Error al crear el pago: ' + (data.detalle || data.error));
+          return;
+        }
+        
+        window.location.href = data.init_point;
+      } catch (err) {
+        alert('Error de conexión con el servidor. Asegurate de que el backend esté corriendo.');
+      }
+    }
   </script>
+
 </body>
 </html>

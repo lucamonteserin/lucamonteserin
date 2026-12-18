@@ -1223,9 +1223,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<style> a </script>) en tu index.html,
-  justo ANTES de la línea  <section id="contacto" ...>
--->
+
 
 <style>
 #faq { position:relative; isolation:isolate; background:#000 !important; border-top:1px solid rgba(255,255,255,.1); padding:6rem 0; }
@@ -1244,6 +1242,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 #faq .faq-answer { max-width:62ch; padding:0 2.5rem 1.5rem 0; color:#a1a1aa; font-size:.92rem; line-height:1.75; }
 #faq .faq-answer p + p { margin-top:.75rem; }
 @media(prefers-reduced-motion:reduce){ #faq summary::after { transition:none; } }
+
+/* Legal modals & cookie banner */
+#legal-modal { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.legal-prose h3 { color:#fff; font-size:1rem; font-weight:600; margin:1.4rem 0 .45rem; }
+.legal-prose p { color:#a1a1aa; font-size:.875rem; line-height:1.7; margin-bottom:.6rem; }
+.legal-prose ul { list-style:disc; padding-left:1.25rem; color:#a1a1aa; font-size:.875rem; line-height:1.65; margin-bottom:.75rem; }
+.legal-prose li { margin-bottom:.3rem; }
+
 </style>
 
 <section id="faq" aria-labelledby="faq-title">
@@ -1388,6 +1394,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
     <div class="text-sm text-gray-400 order-3 md:order-1 text-center md:text-left">
       <p>Luca Monteserin · Fotógrafo & Filmmaker &copy; <span id="current-year">2026</span></p>
+      <div class="mt-2 flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 text-xs text-zinc-500">
+        <button type="button" data-legal-doc="terminos" class="hover:text-white underline-offset-4 hover:underline transition">Términos y condiciones</button>
+        <span>·</span>
+        <button type="button" data-legal-doc="privacidad" class="hover:text-white underline-offset-4 hover:underline transition">Privacidad</button>
+        <span>·</span>
+        <button type="button" data-legal-doc="cookies" class="hover:text-white underline-offset-4 hover:underline transition">Cookies</button>
+      </div>
     </div>
     <div class="flex justify-center order-1 md:order-2">
       <a href="#hero" data-target="#hero" class="inline-block group" aria-label="Luca Monteserin · Fotógrafo & Filmmaker, volver al inicio">
@@ -2084,6 +2097,138 @@ function initPresupuestador() {
   obtenerDolar();
 }
 
+
+// ==========================================================================
+// 5. Documentos Legales (Modales) y Consentimiento de Cookies
+// ==========================================================================
+const LEGAL_DOCS = {
+  terminos: {
+    kicker: 'Bases y condiciones',
+    title: 'Términos y Condiciones del Servicio',
+    html: `
+      <p><strong>Última actualización:</strong> diciembre de 2026. Estos términos regulan el uso de <em>lucamonteserin.com.ar</em> y la contratación de servicios de fotografía y filmación de <strong>Luca Monteserin</strong> (Rafaela, Santa Fe, Argentina).</p>
+      <h3>1. Presupuestador online</h3>
+      <p>Los montos calculados en el sitio son estimaciones de referencia expresadas en USD y convertidas a ARS según cotización oficial. No implican bloqueo de fecha ni congelamiento de precio hasta confirmar disponibilidad y abonar la seña.</p>
+      <h3>2. Reserva, cuotas y cambios de fecha</h3>
+      <ul>
+        <li>La fecha queda reservada únicamente con el pago de la seña acordada.</li>
+        <li>Las cuotas pactadas en pesos al momento de la reserva se mantienen fijas según lo acordado por escrito; los adicionales incorporados con posterioridad se cotizan aparte.</li>
+        <li>Los cambios de fecha están sujetos a disponibilidad de agenda.</li>
+      </ul>
+      <h3>3. Cancelaciones y cobertura de respaldo</h3>
+      <ul>
+        <li>En caso de cancelación por parte del cliente, los importes abonados no son reembolsables por el bloqueo de agenda.</li>
+        <li>Ante fuerza mayor o imprevisto del titular, un colaborador calificado del equipo cubrirá el evento con las condiciones contratadas.</li>
+      </ul>
+      <h3>4. Entrega y respaldo de archivos</h3>
+      <p>El adelanto se entrega durante la primera semana y el material completo dentro del mes a través de galería privada online (sin entrega en pendrive). El cliente es responsable de descargar y respaldar sus copias.</p>
+      <h3>5. Propiedad intelectual y uso en portafolio</h3>
+      <p>Luca Monteserin conserva los derechos de autor sobre fotografías, videos y piezas creativas. Podrá publicar una selección en su web y redes sociales (<strong>@lucamonteserin</strong> / <strong>@lucamonteserinph</strong>), salvo oposición expresa por escrito del cliente.</p>
+    `
+  },
+  privacidad: {
+    kicker: 'Ley 25.326 · Argentina',
+    title: 'Política de Privacidad',
+    html: `
+      <p><strong>Responsable:</strong> Luca Monteserin · Rafaela, Santa Fe, Argentina · WhatsApp: +54 9 3492 591128.</p>
+      <h3>1. Datos recopilados</h3>
+      <p>Al completar el presupuestador se procesan los datos ingresados (nombre, WhatsApp, fecha, salón y cantidad de invitados) para generar el mensaje de consulta hacia WhatsApp. No se almacenan en bases públicas ni se venden a terceros.</p>
+      <h3>2. Finalidad y analítica</h3>
+      <p>Los datos se utilizan para responder presupuestos, coordinar reuniones y analizar el rendimiento general del sitio mediante Google Tag Manager y Meta Pixel (sujeto a preferencias de cookies).</p>
+      <h3>3. Derechos del titular (ARCO)</h3>
+      <p>Podés solicitar acceso, rectificación o supresión de tus datos escribiendo por WhatsApp. La Agencia de Acceso a la Información Pública es el órgano de control en materia de Ley N.º 25.326.</p>
+    `
+  },
+  cookies: {
+    kicker: 'Preferencias técnicas',
+    title: 'Política de Cookies',
+    html: `
+      <p>Este sitio utiliza cookies y tecnologías similares para funcionar correctamente y medir conversiones.</p>
+      <h3>Tipos de cookies</h3>
+      <ul>
+        <li><strong>Esenciales:</strong> necesarias para navegación, accesibilidad y guardado de tu preferencia de consentimiento.</li>
+        <li><strong>Analítica y marketing:</strong> Google Tag Manager y Meta Pixel para medir visitas y clics de consulta.</li>
+      </ul>
+      <h3>Gestión y revocación</h3>
+      <p>Podés aceptar o rechazar las cookies no esenciales desde el aviso de cookies o borrarlas desde la configuración de tu navegador en cualquier momento.</p>
+    `
+  }
+};
+
+function initLegalAndCookies() {
+  const modal = $('#legal-modal');
+  const titleEl = $('#legal-modal-title');
+  const kickerEl = $('#legal-modal-kicker');
+  const bodyEl = $('#legal-modal-body');
+  const closeBtn = $('#close-legal-modal');
+  const okBtn = $('#legal-modal-ok');
+
+  function openLegal(key) {
+    const doc = LEGAL_DOCS[key] || LEGAL_DOCS.terminos;
+    if (!modal || !titleEl || !bodyEl) return;
+    kickerEl.textContent = doc.kicker;
+    titleEl.textContent = doc.title;
+    bodyEl.innerHTML = doc.html;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.classList.add('overflow-hidden');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
+  function closeLegal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-legal-doc]');
+    if (!trigger) return;
+    e.preventDefault();
+    openLegal(trigger.getAttribute('data-legal-doc'));
+  });
+
+  closeBtn?.addEventListener('click', closeLegal);
+  okBtn?.addEventListener('click', closeLegal);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeLegal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeLegal(); });
+
+  const banner = $('#cookie-banner');
+  const acceptBtn = $('#cookie-accept');
+  const rejectBtn = $('#cookie-reject');
+  const STORAGE_KEY = 'lm_cookie_consent_v1';
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  function applyConsent(choice) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'cookie_consent_update', consent_choice: choice });
+    if (typeof fbq === 'function') {
+      fbq('consent', choice === 'accepted' ? 'grant' : 'revoke');
+    }
+  }
+
+  if (!saved && banner) {
+    banner.classList.remove('hidden');
+  } else if (saved) {
+    applyConsent(saved);
+  }
+
+  acceptBtn?.addEventListener('click', () => {
+    localStorage.setItem(STORAGE_KEY, 'accepted');
+    applyConsent('accepted');
+    banner?.classList.add('hidden');
+    toast('Preferencias de cookies guardadas');
+  });
+
+  rejectBtn?.addEventListener('click', () => {
+    localStorage.setItem(STORAGE_KEY, 'rejected');
+    applyConsent('rejected');
+    banner?.classList.add('hidden');
+    toast('Cookies no esenciales rechazadas');
+  });
+}
+
 // ==========================================================================
 // 4. Inicialización General y Navegación Limpia (Sin alterar la URL con Hash)
 // ==========================================================================
@@ -2111,6 +2256,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMotionEffects();
   initVideoSlider();
   initPresupuestador();
+  initLegalAndCookies();
 
   document.addEventListener('click', e => {
     const el = e.target.closest('a[href*="wa.me"], #btn-whatsapp');
@@ -2126,5 +2272,39 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
+
+<!-- Modal Legal (Términos, Privacidad, Cookies) -->
+<div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/80 p-4 sm:p-6">
+  <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl border border-white/15 bg-[#0c0c0c] text-zinc-200 shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
+      <div>
+        <p id="legal-modal-kicker" class="text-[10px] uppercase tracking-[.22em] text-zinc-500">Marco legal</p>
+        <h2 id="legal-modal-title" class="text-lg sm:text-xl font-semibold text-white">Términos y Condiciones</h2>
+      </div>
+      <button id="close-legal-modal" type="button" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition" aria-label="Cerrar documento legal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="legal-modal-body" class="legal-prose overflow-y-auto px-6 py-5 space-y-2"></div>
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-6 py-3.5 bg-[#080808] text-xs text-zinc-500">
+      <span>Luca Monteserin · Rafaela, Santa Fe, Argentina</span>
+      <button id="legal-modal-ok" type="button" class="rounded-full bg-white text-black px-5 py-2 font-bold uppercase tracking-[.14em] hover:bg-zinc-200 transition">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Banner de Cookies -->
+<div id="cookie-banner" role="region" aria-label="Aviso de cookies" class="fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-[110] hidden max-w-md rounded-2xl border border-white/15 bg-[#101010]/95 backdrop-blur-xl p-5 shadow-2xl">
+  <p class="text-[10px] uppercase tracking-[.2em] text-zinc-400 mb-1.5">Cookies y privacidad</p>
+  <p class="text-xs leading-relaxed text-zinc-300 mb-4">
+    Usamos cookies propias y de terceros (Google Tag Manager y Meta Pixel) para medir visitas y mejorar tu experiencia. Podés aceptarlas o rechazar las no esenciales.
+  </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <button id="cookie-accept" type="button" class="flex-1 rounded-full bg-white text-black px-4 py-2 text-[11px] font-bold uppercase tracking-[.12em] hover:bg-zinc-200 transition">Aceptar</button>
+    <button id="cookie-reject" type="button" class="flex-1 rounded-full border border-white/20 text-zinc-200 px-4 py-2 text-[11px] font-semibold uppercase tracking-[.12em] hover:bg-white/10 transition">Rechazar</button>
+    <button type="button" data-legal-doc="cookies" class="w-full text-center text-[11px] text-zinc-400 hover:text-white underline underline-offset-4 mt-1">Ver Política de Cookies</button>
+  </div>
+</div>
+
 </body>
 </html>

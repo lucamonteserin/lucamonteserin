@@ -6,89 +6,516 @@
   <title>Tienda digital | Luca Monteserin</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #111; }
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+      background: #fff; 
+      color: #111; 
+      line-height: 1.6;
+    }
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; }
     
-    /* NAV */
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #fff; border-bottom: 1px solid #eee; }
-    nav .logo { font-weight: bold; font-size: 18px; }
-    nav .nav-links { display: flex; gap: 20px; align-items: center; }
-    nav .cart-btn { background: #111; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    /* HEADER */
+    header { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      background: rgba(255,255,255,0.95); 
+      backdrop-filter: blur(10px);
+      z-index: 100; 
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { 
+      font-weight: 600; 
+      font-size: 18px; 
+      letter-spacing: -0.5px;
+    }
+    nav { display: flex; gap: 30px; align-items: center; }
+    nav a { 
+      font-size: 14px; 
+      color: #555; 
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #111; }
+    nav a.active { color: #111; font-weight: 500; }
+    .cart-btn { 
+      background: #111; 
+      color: #fff; 
+      border: none; 
+      padding: 10px 20px; 
+      border-radius: 6px; 
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .cart-btn:hover { background: #333; }
     
     /* HERO */
-    .hero { text-align: center; padding: 80px 20px; }
-    .hero h1 { font-size: 48px; margin-bottom: 16px; }
-    .hero p { font-size: 18px; color: #555; max-width: 600px; margin: 0 auto 30px; }
-    .hero .btn { display: inline-block; background: #111; color: #fff; padding: 14px 28px; border-radius: 6px; }
+    .hero { 
+      padding: 160px 40px 100px; 
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero .tag { 
+      font-size: 12px; 
+      color: #888; 
+      text-transform: uppercase; 
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { 
+      font-size: 56px; 
+      font-weight: 300; 
+      letter-spacing: -2px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero p { 
+      font-size: 18px; 
+      color: #555; 
+      max-width: 600px; 
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .hero .btn { 
+      display: inline-block; 
+      background: #111; 
+      color: #fff; 
+      padding: 16px 32px; 
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .hero .btn:hover { background: #333; }
     
     /* FEATURES */
-    .features { display: flex; justify-content: center; gap: 40px; padding: 30px; background: #fff; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
-    .features span { font-size: 14px; color: #555; }
+    .features { 
+      display: flex; 
+      justify-content: center; 
+      gap: 60px; 
+      padding: 40px; 
+      background: #fafafa; 
+      border-top: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .features span { 
+      font-size: 14px; 
+      color: #555;
+    }
     
     /* CATALOGO */
-    .catalogo { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
-    .catalogo h2 { font-size: 32px; margin-bottom: 10px; }
-    .catalogo .subtitle { color: #555; margin-bottom: 40px; }
-    .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-    .producto { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 30px; }
-    .producto .tag { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
-    .producto h3 { font-size: 22px; margin: 10px 0; }
-    .producto p { color: #555; margin-bottom: 20px; }
-    .producto .precio { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
-    .producto .btn-agregar { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .catalogo { 
+      padding: 100px 40px; 
+      max-width: 1400px; 
+      margin: 0 auto; 
+    }
+    .catalogo-header {
+      margin-bottom: 60px;
+    }
+    .catalogo h2 { 
+      font-size: 42px; 
+      font-weight: 300; 
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .catalogo .subtitle { 
+      color: #555; 
+      font-size: 16px;
+      max-width: 600px;
+    }
+    
+    /* FILTROS */
+    .filtros {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .filtro {
+      padding: 8px 20px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .filtro:hover, .filtro.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+    
+    /* PRODUCTOS */
+    .productos { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+      gap: 40px; 
+    }
+    .producto { 
+      background: #fff; 
+      border: 1px solid #f0f0f0; 
+      border-radius: 12px; 
+      padding: 40px;
+      transition: box-shadow 0.3s;
+    }
+    .producto:hover {
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    .producto .tag { 
+      font-size: 11px; 
+      color: #888; 
+      text-transform: uppercase; 
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .producto h3 { 
+      font-size: 24px; 
+      font-weight: 500;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .producto p { 
+      color: #555; 
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .producto .precio { 
+      font-size: 28px; 
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    .producto .btn-agregar { 
+      width: 100%; 
+      padding: 16px; 
+      background: #111; 
+      color: #fff; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-weight: 500;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
     .producto .btn-agregar:hover { background: #333; }
     
     /* INFO */
-    .info { background: #fff; padding: 60px 40px; border-top: 1px solid #eee; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
-    .info-item h4 { margin-bottom: 10px; }
-    .info-item p { color: #555; font-size: 14px; }
+    .info { 
+      background: #fafafa; 
+      padding: 80px 40px; 
+      border-top: 1px solid #f0f0f0;
+    }
+    .info-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 40px; 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+    .info-item h4 { 
+      font-size: 18px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .info-item p { 
+      color: #555; 
+      font-size: 15px;
+      line-height: 1.7;
+    }
     
     /* FOOTER */
-    footer { text-align: center; padding: 40px 20px; color: #888; font-size: 14px; border-top: 1px solid #eee; }
+    footer { 
+      background: #111; 
+      color: #fff;
+      padding: 60px 40px 30px;
+    }
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+    .footer-brand h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .footer-brand p {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+    .footer-social a {
+      color: #888;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: #fff; }
+    .footer-links h4 {
+      font-size: 14px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .footer-links a {
+      display: block;
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #888;
+    }
+    .footer-bottom a {
+      color: #888;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+    .footer-bottom a:hover { color: #fff; }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn-whatsapp:hover { background: #20bd5a; }
     
     /* CARRITO PANEL */
-    .cart-panel { position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,0.1); transition: right 0.3s; z-index: 1000; padding: 30px; overflow-y: auto; }
+    .cart-panel { 
+      position: fixed; 
+      top: 0; 
+      right: -450px; 
+      width: 420px; 
+      height: 100%; 
+      background: #fff; 
+      box-shadow: -10px 0 40px rgba(0,0,0,0.1); 
+      transition: right 0.3s ease; 
+      z-index: 1000; 
+      padding: 40px; 
+      overflow-y: auto; 
+    }
     .cart-panel.open { right: 0; }
-    .cart-panel h3 { margin-bottom: 20px; }
-    .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
-    .cart-total { margin-top: 20px; font-size: 20px; font-weight: bold; display: flex; justify-content: space-between; }
-    .btn-checkout { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+    .cart-panel h3 { 
+      font-size: 24px; 
+      font-weight: 500;
+      margin-bottom: 30px;
+      letter-spacing: -0.5px;
+    }
+    .cart-item { 
+      display: flex; 
+      justify-content: space-between; 
+      padding: 16px 0; 
+      border-bottom: 1px solid #f0f0f0; 
+    }
+    .cart-item-name {
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .cart-item-qty {
+      font-size: 13px;
+      color: #888;
+    }
+    .cart-item-price {
+      font-weight: 500;
+    }
+    .cart-total { 
+      margin-top: 30px; 
+      font-size: 20px; 
+      font-weight: 500;
+      display: flex; 
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 2px solid #111;
+    }
+    .btn-checkout { 
+      width: 100%; 
+      padding: 16px; 
+      background: #111; 
+      color: #fff; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-weight: 500;
+      font-size: 14px;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
     .btn-checkout:hover { background: #333; }
-    .cart-empty { color: #888; text-align: center; padding: 40px 0; }
-    .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
+    .cart-empty { 
+      color: #888; 
+      text-align: center; 
+      padding: 60px 0; 
+      font-size: 15px;
+    }
+    .cart-overlay { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      background: rgba(0,0,0,0.5); 
+      z-index: 999; 
+      display: none; 
+    }
     .cart-overlay.open { display: block; }
+    .cart-note {
+      font-size: 12px;
+      color: #888;
+      margin-top: 12px;
+      text-align: center;
+    }
     
     /* MODAL AUTH */
-    #authModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; align-items: center; justify-content: center; }
+    #authModal { 
+      display: none; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      background: rgba(0,0,0,0.7); 
+      z-index: 9999; 
+      align-items: center; 
+      justify-content: center; 
+    }
     #authModal.open { display: flex; }
-    .auth-box { background: #fff; padding: 40px; border-radius: 12px; max-width: 420px; width: 90%; position: relative; }
-    .auth-box h2 { margin-bottom: 20px; }
-    .auth-box input { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
-    .auth-box button { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
-    .auth-box .close-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #888; }
-    .auth-box .switch-link { text-align: center; margin-top: 16px; font-size: 14px; }
-    .auth-box .switch-link a { color: #111; font-weight: bold; }
-    .auth-error { color: red; font-size: 13px; margin-top: 12px; display: none; }
+    .auth-box { 
+      background: #fff; 
+      padding: 50px; 
+      border-radius: 12px; 
+      max-width: 440px; 
+      width: 90%; 
+      position: relative; 
+    }
+    .auth-box h2 { 
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 30px;
+      letter-spacing: -0.5px;
+    }
+    .auth-box input { 
+      width: 100%; 
+      padding: 14px; 
+      margin-bottom: 16px; 
+      border: 1px solid #ddd; 
+      border-radius: 6px; 
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .auth-box input:focus {
+      outline: none;
+      border-color: #111;
+    }
+    .auth-box button { 
+      width: 100%; 
+      padding: 16px; 
+      background: #111; 
+      color: #fff; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-weight: 500; 
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .auth-box button:hover { background: #333; }
+    .auth-box .close-btn { 
+      position: absolute; 
+      top: 20px; 
+      right: 20px; 
+      background: none; 
+      border: none; 
+      font-size: 28px; 
+      cursor: pointer; 
+      color: #888;
+      width: auto;
+      padding: 0;
+    }
+    .auth-box .close-btn:hover { color: #111; }
+    .auth-box .switch-link { 
+      text-align: center; 
+      margin-top: 20px; 
+      font-size: 14px;
+      color: #555;
+    }
+    .auth-box .switch-link a { 
+      color: #111; 
+      font-weight: 500;
+    }
+    .auth-error { 
+      color: #e74c3c; 
+      font-size: 13px; 
+      margin-top: 16px; 
+      display: none; 
+    }
+    
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .header-container { padding: 16px 20px; }
+      nav { gap: 16px; }
+      nav a { font-size: 13px; }
+      .hero { padding: 120px 20px 60px; }
+      .hero h1 { font-size: 36px; }
+      .features { flex-direction: column; gap: 20px; padding: 30px 20px; }
+      .catalogo { padding: 60px 20px; }
+      .catalogo h2 { font-size: 32px; }
+      .productos { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; gap: 40px; }
+      .cart-panel { width: 100%; right: -100%; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="logo">LM</div>
-    <div class="nav-links">
-      <a href="/">Luca Monteserin</a>
-      <a href="/">/ Tienda</a>
-      <a href="/">Volver al sitio</a>
-      <button class="cart-btn" onclick="abrirCarrito()">Carrito <span id="cartCount">0</span></button>
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo">Luca Monteserin</a>
+      <nav>
+        <a href="/quinceanos/">Quinceaños</a>
+        <a href="/bodas/">Bodas</a>
+        <a href="/graduaciones/">Graduaciones</a>
+        <a href="/tienda/" class="active">Tienda digital</a>
+        <a href="#catalogo">Destacados</a>
+        <a href="/#presupuesto-seccion">Presupuesto</a>
+        <a href="/#faq">Preguntas</a>
+        <button class="cart-btn" onclick="abrirCarrito()">Carrito <span id="cartCount">0</span></button>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <!-- HERO -->
   <section class="hero">
-    <p style="font-size: 14px; color: #888; margin-bottom: 20px;">Herramientas para crear · Tienda digital</p>
-    <h1>Tu mirada. Tu proceso. Tu estilo.</h1>
+    <p class="tag">Herramientas para crear · Tienda digital</p>
+    <h1>Tu mirada.<br>Tu proceso.<br>Tu estilo.</h1>
     <p>Recursos digitales creados desde mi experiencia detrás de cámara. Presets, LUTs y guías para acompañarte en cada parte de tu proceso creativo.</p>
     <a href="#catalogo" class="btn">Explorar recursos</a>
   </section>
@@ -102,8 +529,17 @@
 
   <!-- CATALOGO -->
   <section class="catalogo" id="catalogo">
-    <h2>Colección digital</h2>
-    <p class="subtitle">Recursos para crear mejor. Elegí lo que necesitás para llevar tus fotos y videos un paso más allá.</p>
+    <div class="catalogo-header">
+      <h2>Colección digital</h2>
+      <p class="subtitle">Recursos para crear mejor. Elegí lo que necesitás para llevar tus fotos y videos un paso más allá.</p>
+    </div>
+    
+    <div class="filtros">
+      <button class="filtro active">Todo</button>
+      <button class="filtro">Presets</button>
+      <button class="filtro">LUTs</button>
+      <button class="filtro">Guías</button>
+    </div>
     
     <div class="productos">
       <!-- PRESET -->
@@ -134,7 +570,7 @@
       </div>
     </div>
     
-    <p style="text-align: center; margin-top: 40px; color: #888; font-size: 13px;">Catálogo y valores de demostración: se reemplazan por tus productos, descripciones, archivos y precios definitivos.</p>
+    <p style="text-align: center; margin-top: 60px; color: #888; font-size: 13px;">Catálogo y valores de demostración: se reemplazan por tus productos, descripciones, archivos y precios definitivos.</p>
   </section>
 
   <!-- INFO -->
@@ -157,8 +593,33 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>© Luca Monteserin · PH + VIDEO</p>
-    <p style="margin-top: 10px;"><a href="/" style="color: #888;">Volver a lucamonteserin.com.ar ↗</a></p>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Luca Monteserin</h3>
+        <p>Fotografía y filmación en Rafaela, departamento Castellanos, San Francisco, Crespo y Santa Fe capital.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/lucamonteserin" target="_blank">@lucamonteserin</a>
+          <a href="https://instagram.com/lucamonteserinph" target="_blank">@lucamonteserinph</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <a href="/quinceanos/">Quinceaños</a>
+        <a href="/bodas/">Bodas</a>
+        <a href="/graduaciones/">Graduaciones</a>
+        <a href="/tienda/">Tienda digital</a>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a href="/terminos/">Términos y condiciones</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/cookies/">Cookies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Luca Monteserin · Fotógrafo & Filmmaker © 2026</span>
+      <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20tengo%20una%20consulta%20sobre%20la%20tienda%20digital." class="btn-whatsapp" target="_blank">Consultar disponibilidad</a>
+    </div>
   </footer>
 
   <!-- OVERLAY CARRITO -->
@@ -173,7 +634,7 @@
       <span id="cartTotal">$ 0</span>
     </div>
     <button class="btn-checkout" onclick="procesarPago()">Pagar con MercadoPago</button>
-    <p style="font-size: 12px; color: #888; margin-top: 12px; text-align: center;">Pago seguro a través de MercadoPago</p>
+    <p class="cart-note">Pago seguro a través de MercadoPago</p>
   </div>
 
   <!-- MODAL LOGIN/REGISTRO -->
@@ -240,10 +701,10 @@
       itemsDiv.innerHTML = carrito.map(p => `
         <div class="cart-item">
           <div>
-            <div style="font-weight: bold;">${p.nombre}</div>
-            <div style="font-size: 13px; color: #888;">Cantidad: ${p.cantidad}</div>
+            <div class="cart-item-name">${p.nombre}</div>
+            <div class="cart-item-qty">Cantidad: ${p.cantidad}</div>
           </div>
-          <div style="font-weight: bold;">$ ${(p.precio * p.cantidad).toLocaleString()}</div>
+          <div class="cart-item-price">$ ${(p.precio * p.cantidad).toLocaleString()}</div>
         </div>
       `).join('');
       
@@ -388,6 +849,14 @@
         alert('Error de conexión con el servidor. Asegurate de que el backend esté corriendo.');
       }
     }
+
+    // === FILTROS ===
+    document.querySelectorAll('.filtro').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
   </script>
 
 </body>

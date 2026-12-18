@@ -1,20 +1,22 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/orders', require('./routes/orders'));
-app.use('/api/webhooks', require('./routes/webhooks'));
-app.use('/api/download', require('./routes/download'));
-app.use('/api/marketing', require('./routes/marketing'));
-
-app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
-
-app.use('/api/products', require('./routes/products'));
+// Endpoint temporal de diagnóstico (borrar después)
+app.get('/api/debug', async (req, res) => {
+  const token = process.env.MP_ACCESS_TOKEN || '';
+  let mpTest = 'no ejecutado';
+  try {
+    const r = await fetch('https://api.mercadopago.com/v1/payment_methods', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    mpTest = r.status === 200 ? 'TOKEN OK (200)' : `TOKEN FALLÓ (${r.status})`;
+  } catch (e) {
+    mpTest = 'error: ' + e.message;
+  }
+  res.json({
+    longitud: token.length,
+    primeros8: token.substring(0, 8),
+    ultimos4: token.slice(-4),
+    tieneEspacios: token !== token.trim(),
+    mpTest
+  });
+});
 
 module.exports = app;

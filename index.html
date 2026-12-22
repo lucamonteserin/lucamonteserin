@@ -963,6 +963,28 @@
 
       if (typeof lucide !== 'undefined') lucide.createIcons();
     });
+
+    (function () {
+    var done = false;
+    function loadTrackers() {
+      if (done) return;
+      done = true;
+      if (typeof window.__initMetaPixel === 'function') window.__initMetaPixel();
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WRBQWDG8';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, loadTrackers, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () {
+      setTimeout(loadTrackers, 3500);
+    }, { once: true });
+  })();
+    
   </script>
 </body>
 </html>

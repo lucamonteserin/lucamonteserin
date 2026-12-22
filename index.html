@@ -356,6 +356,17 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 </style>
+<style>
+  #presupuesto-seccion .ev-card { position:relative; overflow:hidden; isolation:isolate; min-height:15rem; justify-content:flex-end; background:#111; color:#fff; }
+  #presupuesto-seccion .ev-portada { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
+  #presupuesto-seccion .ev-card::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.45) 55%, rgba(0,0,0,.15)); }
+  #presupuesto-seccion .ev-card.opt-card { background:#111; color:#fff; } #presupuesto-seccion .ev-card.opt-card .opt-sub { color:#e4e4e7; }
+  #presupuesto-seccion .ev-card .opt-icon { display:none; }
+  #presupuesto-seccion .ev-card > div { position:relative; z-index:2; }
+  #presupuesto-seccion .ev-card.ev-card::before { z-index:2; }
+  #presupuesto-seccion .ev-card.opt-card.selected { border-color:#fff; box-shadow:0 0 0 3px #fff; }
+  #presupuesto-seccion .ev-card.opt-card.selected::before { content:"✓"; position:absolute; top:.75rem; right:.75rem; width:2rem; height:2rem; border-radius:999px; background:#fff; color:#000; font-weight:800; display:flex; align-items:center; justify-content:center; }
+</style>
 </head>
 
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -595,7 +606,7 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-        <button type="button" data-ev="quince" class="ev-card opt-card selected rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer">
+        <button type="button" data-ev="quince" class="ev-card opt-card selected rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="xv.webp" alt="" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
           </span>
@@ -605,7 +616,7 @@
           </div>
         </button>
 
-        <button type="button" data-ev="boda" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer">
+        <button type="button" data-ev="boda" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="bodas.webp" alt="" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </span>
@@ -615,7 +626,7 @@
           </div>
         </button>
 
-        <button type="button" data-ev="graduacion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer">
+        <button type="button" data-ev="graduacion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="graduacion.webp" alt="" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
           </span>
@@ -625,7 +636,7 @@
           </div>
         </button>
 
-        <button type="button" data-ev="sesion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer">
+        <button type="button" data-ev="sesion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="recibida.webp" alt="" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
           </span>

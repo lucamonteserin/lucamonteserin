@@ -281,13 +281,13 @@
   #slider-cinematico h2 span { display: block; color: #999894; }
   #vx-open { display: block; width: min(100%,440px); margin: 3rem auto 0; }
   .vx-stack { display: block; position: relative; aspect-ratio: 16/9; }
-  .vx-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; box-shadow: 0 20px 45px rgba(0,0,0,.22); transition: transform .4s ease; }
-  .vx-stack img:nth-child(1) { transform: rotate(-6deg) translateX(-4%); }
-  .vx-stack img:nth-child(2) { transform: rotate(5deg) translateX(4%); }
-  .vx-stack img:nth-child(3) { transform: rotate(-3deg) translate(-2%,-4%); }
-  .vx-stack img:nth-child(4) { transform: rotate(3deg) translate(2%,-3%); }
-  #vx-open:hover img:nth-child(1) { transform: rotate(-10deg) translateX(-9%); }
-  #vx-open:hover img:nth-child(2) { transform: rotate(9deg) translateX(9%); }
+  .vx-stack img, .vx-stack video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; box-shadow: 0 20px 45px rgba(0,0,0,.22); transition: transform .4s ease; }
+  .vx-stack video:nth-child(1) { transform: rotate(-6deg) translateX(-4%); }
+  .vx-stack video:nth-child(2) { transform: rotate(5deg) translateX(4%); }
+  .vx-stack video:nth-child(3) { transform: rotate(-3deg) translate(-2%,-4%); }
+  .vx-stack video:nth-child(4) { transform: rotate(3deg) translate(2%,-3%); }
+  #vx-open:hover .vx-stack video:nth-child(1) { transform: rotate(-10deg) translateX(-9%); }
+  #vx-open:hover .vx-stack video:nth-child(2) { transform: rotate(9deg) translateX(9%); }
   .vx-hint { display: block; margin-top: 2.5rem; font: 12px ui-monospace,Menlo,monospace; letter-spacing: .08em; text-transform: uppercase; color: #77756f; }
   #vx { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 5rem 5vw 2rem; background: #f5f4f0; color: #1a1a1c; overflow-y: auto; }
   #vx[open] { display: grid; align-items: center; }
@@ -300,7 +300,7 @@
   .vx-thumbs { display: flex; gap: .6rem; overflow-x: auto; order: 2; }
   .vx-thumb { flex: 0 0 5.5rem; aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; opacity: .7; }
   .vx-thumb[aria-current="true"] { opacity: 1; outline: 2px solid #dc5540; outline-offset: -2px; }
-  .vx-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .vx-thumb img, .vx-thumb video { width: 100%; height: 100%; object-fit: cover; }
   .vx-info { order: 3; }
   #vx-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
   #vx-tags span { padding: .3rem .8rem; border-radius: 99px; background: #e7e5e0; font: 12px ui-monospace,Menlo,monospace; }
@@ -399,10 +399,12 @@
       <div class="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center reveal">
         <img src="portada.jpg" alt="Luca Monteserin, fotógrafo y filmmaker" loading="lazy" decoding="async" class="w-full rounded-3xl object-cover" style="aspect-ratio:1">
         <div class="text-center">
-          <p class="section-kicker mb-4">Sobre mí</p>
+          <p class="section-kicker mb-4">Detrás de la cámara</p>
           <h2 id="sobre-title" class="section-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-6">Hola, soy Luca.</h2>
-          <p class="text-sm sm:text-base leading-relaxed text-zinc-400 mb-4">Soy fotógrafo y filmmaker en Rafaela. Trabajo en quinceaños, bodas y graduaciones.</p>
-          <p class="text-sm sm:text-base leading-relaxed text-zinc-400">Acompaño momentos únicos con fotografía y video, cuidando los detalles y <strong class="font-semibold text-white">buscando que cada recuerdo se sienta tan real como ese día.</strong></p>
+          <p class="text-sm sm:text-base leading-relaxed text-zinc-300 mb-4">Soy fotógrafo y filmmaker de Rafaela. Me dedico a contar historias a través de imágenes, acompañando quinceaños, bodas y graduaciones.</p>
+          <p class="text-sm sm:text-base leading-relaxed text-zinc-400 mb-4">Disfruto encontrar esos momentos que pasan casi sin darse cuenta: una mirada, un abrazo, una emoción compartida. Me gusta trabajar de manera natural, sin apuros ni poses forzadas, prestando atención a lo que hace único a cada evento.</p>
+          <p class="text-sm sm:text-base leading-relaxed text-zinc-400">Mi objetivo es que, cuando vuelvas a ver tus fotos y videos, <strong class="font-semibold text-white">no solo recuerdes cómo fue ese día, sino que puedas volver a sentirlo.</strong></p>
+          <p class="mt-6 text-xs uppercase tracking-[.2em] text-zinc-500">Fotografía · Filmación · Historias reales</p>
         </div>
       </div>
     </section>
@@ -410,18 +412,18 @@
     <section id="slider-cinematico">
       <h2>Mejores<span>videos</span></h2>
       <button type="button" id="vx-open" aria-haspopup="dialog">
-        <span class="vx-stack"><img src="https://cdn.picflow.com/assets/videos/b38baaee-6bc8-499f-be4b-ecdc90b3963e/poster/resized/1920x1080/fbe56fbd-20e1-48de-9b67-0bf59ad1c1ba.jpg" alt="" loading="lazy" decoding="async"><img src="https://cdn.picflow.com/assets/videos/2b6ca723-52ea-41c4-9993-d25ed9f907b0/poster/resized/1920x1080/ebafac8d-f705-4df7-8aa3-ea28fa7d9164.jpg" alt="" loading="lazy" decoding="async"><img src="https://cdn.picflow.com/assets/videos/31b6874a-06b7-4a5f-b65b-633ca49cbe93/poster/resized/1920x1080/8731c0a6-1742-46e9-b98a-763559ec6ad0.jpg" alt="" loading="lazy" decoding="async"><img src="https://cdn.picflow.com/assets/videos/9a404868-76ab-4a91-b638-3927fb207596/poster/resized/1920x1080/67aeaf34-c3b6-491f-8c8c-aed1fc1b8755.jpg" alt="" loading="lazy" decoding="async"><img src="https://cdn.picflow.com/assets/videos/38eee4f4-f80f-4d3e-b6a9-4823edf7962d/poster/resized/1920x1080/c73a5bf8-302a-4d9c-b9d0-8955d91dc59c.jpg" alt="" loading="lazy" decoding="async"></span>
+        <span class="vx-stack"><video src="https://cdn.picflow.com/assets/videos/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video><video src="https://cdn.picflow.com/assets/videos/2a23ccbc-5946-4df6-a714-6de0966b9b7c/2a23ccbc-5946-4df6-a714-6de0966b9b7c.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video><video src="https://cdn.picflow.com/assets/videos/7e0db047-e915-432e-8e41-4160cfe75200/7e0db047-e915-432e-8e41-4160cfe75200.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video><video src="https://cdn.picflow.com/assets/videos/caa5af15-21d2-41a6-99a9-8b274727eb9b/caa5af15-21d2-41a6-99a9-8b274727eb9b.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video><video src="https://cdn.picflow.com/assets/videos/b38baaee-6bc8-499f-be4b-ecdc90b3963e/fbe56fbd-20e1-48de-9b67-0bf59ad1c1ba.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video></span>
         <span class="vx-hint">Pulsá para ver</span>
       </button>
       <dialog id="vx" aria-label="Mejores videos">
         <button type="button" id="vx-close" aria-label="Cerrar">✕</button>
         <div class="vx-grid">
           <div class="vx-thumbs">
-          <button type="button" class="vx-thumb" aria-label="Video 01" data-video="https://cdn.picflow.com/assets/videos/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d.mp4" data-title="Video 01" data-tags="Filmmaking" data-text=""><img src="https://cdn.picflow.com/assets/videos/38eee4f4-f80f-4d3e-b6a9-4823edf7962d/poster/resized/1920x1080/c73a5bf8-302a-4d9c-b9d0-8955d91dc59c.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="vx-thumb" aria-label="Video 02" data-video="https://cdn.picflow.com/assets/videos/2a23ccbc-5946-4df6-a714-6de0966b9b7c/2a23ccbc-5946-4df6-a714-6de0966b9b7c.mp4" data-title="Video 02" data-tags="Filmmaking" data-text=""><img src="https://cdn.picflow.com/assets/videos/9a404868-76ab-4a91-b638-3927fb207596/poster/resized/1920x1080/67aeaf34-c3b6-491f-8c8c-aed1fc1b8755.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="vx-thumb" aria-label="Video 03" data-video="https://cdn.picflow.com/assets/videos/7e0db047-e915-432e-8e41-4160cfe75200/7e0db047-e915-432e-8e41-4160cfe75200.mp4" data-title="Video 03" data-tags="Filmmaking" data-text=""><img src="https://cdn.picflow.com/assets/videos/31b6874a-06b7-4a5f-b65b-633ca49cbe93/poster/resized/1920x1080/8731c0a6-1742-46e9-b98a-763559ec6ad0.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="vx-thumb" aria-label="Video 04" data-video="https://cdn.picflow.com/assets/videos/caa5af15-21d2-41a6-99a9-8b274727eb9b/caa5af15-21d2-41a6-99a9-8b274727eb9b.mp4" data-title="Video 04" data-tags="Filmmaking" data-text=""><img src="https://cdn.picflow.com/assets/videos/2b6ca723-52ea-41c4-9993-d25ed9f907b0/poster/resized/1920x1080/ebafac8d-f705-4df7-8aa3-ea28fa7d9164.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="vx-thumb" aria-label="Video 05" data-video="https://cdn.picflow.com/assets/videos/b38baaee-6bc8-499f-be4b-ecdc90b3963e/fbe56fbd-20e1-48de-9b67-0bf59ad1c1ba.mp4" data-title="Video 05" data-tags="Filmmaking" data-text=""><img src="https://cdn.picflow.com/assets/videos/b38baaee-6bc8-499f-be4b-ecdc90b3963e/poster/resized/1920x1080/fbe56fbd-20e1-48de-9b67-0bf59ad1c1ba.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="vx-thumb" aria-label="Video 01" data-video="https://cdn.picflow.com/assets/videos/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d.mp4" data-title="Video 01" data-tags="Filmmaking" data-text=""><video src="https://cdn.picflow.com/assets/videos/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d/c2e30dfe-f8f7-447d-a927-8745c5fe4d2d.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video></button>
+          <button type="button" class="vx-thumb" aria-label="Video 02" data-video="https://cdn.picflow.com/assets/videos/2a23ccbc-5946-4df6-a714-6de0966b9b7c/2a23ccbc-5946-4df6-a714-6de0966b9b7c.mp4" data-title="Video 02" data-tags="Filmmaking" data-text=""><video src="https://cdn.picflow.com/assets/videos/2a23ccbc-5946-4df6-a714-6de0966b9b7c/2a23ccbc-5946-4df6-a714-6de0966b9b7c.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video></button>
+          <button type="button" class="vx-thumb" aria-label="Video 03" data-video="https://cdn.picflow.com/assets/videos/7e0db047-e915-432e-8e41-4160cfe75200/7e0db047-e915-432e-8e41-4160cfe75200.mp4" data-title="Video 03" data-tags="Filmmaking" data-text=""><video src="https://cdn.picflow.com/assets/videos/7e0db047-e915-432e-8e41-4160cfe75200/7e0db047-e915-432e-8e41-4160cfe75200.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video></button>
+          <button type="button" class="vx-thumb" aria-label="Video 04" data-video="https://cdn.picflow.com/assets/videos/caa5af15-21d2-41a6-99a9-8b274727eb9b/caa5af15-21d2-41a6-99a9-8b274727eb9b.mp4" data-title="Video 04" data-tags="Filmmaking" data-text=""><video src="https://cdn.picflow.com/assets/videos/caa5af15-21d2-41a6-99a9-8b274727eb9b/caa5af15-21d2-41a6-99a9-8b274727eb9b.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video></button>
+          <button type="button" class="vx-thumb" aria-label="Video 05" data-video="https://cdn.picflow.com/assets/videos/b38baaee-6bc8-499f-be4b-ecdc90b3963e/fbe56fbd-20e1-48de-9b67-0bf59ad1c1ba.mp4" data-title="Video 05" data-tags="Filmmaking" data-text=""><video src="https://cdn.picflow.com/assets/videos/b38baaee-6bc8-499f-be4b-ecdc90b3963e/fbe56fbd-20e1-48de-9b67-0bf59ad1c1ba.mp4" muted playsinline autoplay loop preload="metadata" aria-hidden="true"></video></button>
           </div>
           <div class="vx-player"><video id="vx-video" playsinline preload="none"></video><button type="button" id="vx-play" aria-label="Reproducir">▶</button></div>
           <div class="vx-info"><div id="vx-tags"></div><h3 id="vx-title"></h3><p id="vx-text"></p></div>
@@ -431,9 +433,16 @@
       (() => {
         const $ = q => document.querySelector(q), d = $('#vx'), v = $('#vx-video'), play = $('#vx-play');
         const thumbs = [...document.querySelectorAll('.vx-thumb')];
+        document.querySelectorAll('.vx-stack video, .vx-thumb video').forEach(preview => {
+          preview.muted = true;
+          preview.playsInline = true;
+          const startPreview = () => preview.play().catch(() => {});
+          if (preview.readyState >= 2) startPreview();
+          else preview.addEventListener('loadeddata', startPreview, { once: true });
+        });
         const show = t => {
           v.pause(); v.controls = false; play.hidden = false;
-          v.poster = t.querySelector('img').src; v.src = t.dataset.video;
+          v.removeAttribute('poster'); v.src = t.dataset.video;
           thumbs.forEach(x => x.setAttribute('aria-current', x === t));
           $('#vx-title').textContent = t.dataset.title;
           $('#vx-text').textContent = t.dataset.text;

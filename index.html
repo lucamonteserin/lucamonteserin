@@ -205,11 +205,11 @@
     #tarifas { position: relative; isolation: isolate; overflow: hidden; background: #050505; border-top: 1px solid rgba(255,255,255,.1); padding: 6rem 0; }
     .tarifas-bg, .tarifas-velo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .tarifas-bg { object-fit: cover; z-index: -2; }
-    .tarifas-velo { z-index: -1; background: linear-gradient(rgba(5,5,5,.85), rgba(5,5,5,.6) 50%, rgba(5,5,5,.9)); }
+    .tarifas-velo { z-index: -1; background: linear-gradient(rgba(5,5,5,.55), rgba(5,5,5,.25) 50%, rgba(5,5,5,.65)); }
     .tarifas-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: -1px; position: relative; z-index: 2; }
-    .tarifas-tab { padding: 15px 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #8e8e8e; background: rgba(16,16,16,.55); border: 1px solid rgba(255,255,255,.08); border-bottom: 0; border-radius: 16px 16px 0 0; transition: all .25s ease; }
-    .tarifas-tab[aria-selected="true"] { color: #fff; background: #0d0d0d; border-color: rgba(255,255,255,.18); }
-    .tarifas-panel { background: #0d0d0d; border: 1px solid rgba(255,255,255,.18); border-radius: 0 0 22px 22px; box-shadow: 0 28px 80px rgba(0,0,0,.72); overflow: hidden; }
+    .tarifas-tab { padding: 15px 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #d4d4d4; background: rgba(16,16,16,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-bottom: 0; border-radius: 16px 16px 0 0; transition: all .25s ease; }
+    .tarifas-tab[aria-selected="true"] { color: #fff; background: rgba(22,22,22,.55); border-color: rgba(255,255,255,.18); }
+    .tarifas-panel { background: rgba(22,22,22,.55); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,.18); border-radius: 0 0 22px 22px; box-shadow: 0 28px 80px rgba(0,0,0,.72); overflow: hidden; }
 
     /* Presupuestador */
     #presupuesto-seccion { background: #050505; scroll-margin-top: 5rem; }

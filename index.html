@@ -369,8 +369,19 @@
 
     <section id="proyectos" aria-labelledby="sobre-title" class="relative py-24 bg-warm-950 z-20 border-t border-white/10">
       <div class="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center reveal">
-        <img src="portada.webp" alt="Luca Monteserin, fotógrafo y filmmaker" loading="lazy" decoding="async" class="w-full rounded-3xl object-cover" style="aspect-ratio:1">
-        <div class="text-center">
+        <div class="w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0c] aspect-square">
+          <img
+            src="portada.webp?v=2"
+            srcset="portada-800.webp 800w, portada-1200.webp 1200w, portada-1600.webp 1600w"
+            sizes="(max-width: 767px) 100vw, 45vw"
+            width="1200"
+            height="1200"
+            alt="Luca Monteserin, fotógrafo y filmmaker"
+            decoding="async"
+            class="w-full h-full object-cover object-top"
+          >
+        </div>
+        <div class="text-center md:text-left">
           <p class="section-kicker mb-4">Detrás de la cámara</p>
           <h2 id="sobre-title" class="section-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-6">Hola, soy Luca.</h2>
           <p class="text-sm sm:text-base leading-relaxed text-zinc-300 mb-4">Soy fotógrafo y filmmaker de Rafaela. Me dedico a contar historias a través de imágenes, acompañando quinceaños, bodas y graduaciones.</p>

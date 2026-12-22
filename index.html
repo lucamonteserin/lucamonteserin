@@ -189,6 +189,11 @@
     .tarifas-panel { background: rgba(22,22,22,.55); backdrop-filter: blur(6px) saturate(140%); -webkit-backdrop-filter: blur(6px) saturate(140%); border: 1px solid rgba(255,255,255,.18); border-radius: 0 0 22px 22px; box-shadow: 0 28px 80px rgba(0,0,0,.72); overflow: hidden; }
 
     /* Presupuestador */
+    #momentos .fila { border: 1px solid rgba(255,255,255,.1); border-radius: .75rem; padding: .375rem; }
+    #momentos button { border: 1px solid rgba(255,255,255,.1); border-radius: .5rem; padding: .625rem .875rem; font-size: .75rem; font-weight: 600; color: #fff; }
+    #momentos button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #000; }
+    #momentos .nombre { width: 100%; text-align: left; }
+    #momentos .horas { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .375rem; }
     #presupuesto-seccion { background: #050505; scroll-margin-top: 5rem; }
     #presupuesto-seccion .lg\:col-span-5 { border-left: 1px solid rgba(255,255,255,.12); padding-left: clamp(1rem,3vw,2.5rem); }
     @media(max-width:1023px){ #presupuesto-seccion .lg\:col-span-5 { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); padding: 2rem 0 0; } }
@@ -515,10 +520,11 @@
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Selecciona el tipo de evento:</label>
-              <div class="grid grid-cols-3 gap-2.5" id="group-evento" role="group">
+              <div class="grid grid-cols-2 gap-2.5" id="group-evento" role="group">
                 <button type="button" data-ev="quince" class="btn-ev py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white flex items-center justify-center gap-2"><svg aria-hidden="true" class="w-4 h-4 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Quinceaños</button>
                 <button type="button" data-ev="boda" class="btn-ev py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white flex items-center justify-center gap-2"><svg aria-hidden="true" class="w-4 h-4 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Boda</button>
                 <button type="button" data-ev="graduacion" class="btn-ev py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white flex items-center justify-center gap-2"><svg aria-hidden="true" class="w-4 h-4 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Graduación</button>
+                <button type="button" data-ev="sesion" class="btn-ev py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white flex items-center justify-center gap-2">Sesión</button>
               </div>
             </div>
             <div id="grad-wrap" class="hidden space-y-4 bg-white/5 p-4 rounded-xl border border-white/10">
@@ -526,14 +532,13 @@
                 <label for="grad-qty" class="block text-xs font-medium text-zinc-400 mb-2">Cantidad de graduados:</label>
                 <input type="number" id="grad-qty" min="1" value="30" class="w-full p-2.5 rounded-xl bg-warm-900 border border-white/10 text-xs text-white">
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="btn-upd" data-val="4" data-nombre="UPD" class="btn-grad-opt py-2 px-2 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">UPD</button>
-                <button type="button" id="btn-buzos" data-val="4" data-nombre="Presentación de buzos" class="btn-grad-opt py-2 px-2 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">Presentación buzos</button>
-                <button type="button" id="btn-book" data-val="4" data-nombre="Book" class="btn-grad-opt py-2 px-2 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">Book</button>
-                <button type="button" id="btn-colacion" data-val="4" data-nombre="Acto de colación" class="btn-grad-opt py-2 px-2 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">Acto de colación</button>
+              <div>
+                <p class="text-xs font-medium text-zinc-400 mb-2">Elegí los momentos y las horas de cada uno:</p>
+                <div id="momentos" class="space-y-2"></div>
+                <p id="grad-error" role="alert" class="hidden text-xs mt-3" style="color:#fca5a5">Elegí al menos un momento para consultar.</p>
               </div>
             </div>
-            <div>
+            <div id="cobertura-wrap">
               <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Tipo de cobertura:</label>
               <div class="grid grid-cols-3 gap-2.5" id="group-cobertura">
                 <button type="button" data-tipo="foto" data-tarifa="60" class="btn-cob py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">Solo Foto</button>
@@ -541,7 +546,7 @@
                 <button type="button" data-tipo="ambos" data-tarifa="120" class="btn-cob py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">PH + VIDEO</button>
               </div>
             </div>
-            <div>
+            <div id="horas-wrap">
               <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Horas de cobertura:</label>
               <div class="grid grid-cols-3 gap-2.5" id="group-horas">
                 <button type="button" data-horas="8" class="btn-hr py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">8 Horas</button>
@@ -557,7 +562,7 @@
                 <button type="button" id="btn-ses-2" data-sesiones="2" class="btn-ses py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">2 Sesiones</button>
               </div>
             </div>
-            <div>
+            <div id="guest-wrap">
               <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Cantidad de invitados:</label>
               <input type="number" id="guest-count" min="1" placeholder="Ej: 150" aria-label="Cantidad de invitados" class="w-full p-2.5 rounded-xl bg-warm-900 border border-white/10 text-xs text-white">
             </div>
@@ -568,7 +573,7 @@
                 <button type="button" id="btn-xvideo" data-val="240" data-nombre="2do Videógrafo" class="btn-eq py-3 px-3 rounded-xl border border-white/10 text-xs font-semibold bg-white/5 text-white">2do Videógrafo</button>
               </div>
             </div>
-            <div>
+            <div id="adicionales-wrap">
               <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Adicionales de servicio:</label>
               <div class="grid grid-cols-3 gap-2.5">
                 <button type="button" id="btn-express" data-val="120" data-val-grad="8" data-nombre="Fotos Exprés" class="btn-add py-3 px-2 rounded-xl border border-white/10 text-[11px] font-semibold bg-white/5 text-white">Fotos Exprés</button>
@@ -579,6 +584,7 @@
           </div>
 
           <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+            <div id="precio-box" class="space-y-6">
             <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2 shadow-lg">
               <div class="flex justify-between items-baseline">
                 <span class="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Total de lista:</span>
@@ -594,8 +600,13 @@
               </div>
               <div id="container-sin-interes" class="space-y-2 border-t border-white/10 pt-2.5"></div>
             </div>
+            </div>
+            <div id="consulta-box" class="hidden bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2 shadow-lg">
+              <p class="text-2xl font-bold text-white">Consultar precio</p>
+              <p class="text-sm text-zinc-400">Enviá tu selección por WhatsApp y te preparo un presupuesto personalizado en PDF.</p>
+            </div>
             <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4 shadow-lg">
-              <h3 class="text-sm font-bold text-zinc-200">Enviar Presupuesto</h3>
+              <h3 id="envio-titulo" class="text-sm font-bold text-zinc-200">Enviar Presupuesto</h3>
               <input type="text" id="client-name" aria-label="Tu nombre" placeholder="Ej: Sofía Gómez" class="w-full p-2.5 rounded-xl bg-warm-900 border border-white/10 text-xs text-white">
               <div class="grid grid-cols-2 gap-2">
                 <input type="tel" id="client-phone" aria-label="Tu teléfono" placeholder="Ej: 3492 123456" class="w-full p-2.5 rounded-xl bg-warm-900 border border-white/10 text-xs text-white">
@@ -603,7 +614,7 @@
               </div>
               <input type="text" id="venue-name" aria-label="Salón o lugar del evento" placeholder="Salón / lugar (Ej: Tipuana)" class="w-full p-2.5 rounded-xl bg-warm-900 border border-white/10 text-xs text-white">
               <button type="button" id="btn-whatsapp" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs transition flex items-center justify-center gap-2">
-                <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Enviar por WhatsApp
+                <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span id="wa-label">Enviar por WhatsApp</span>
               </button>
             </div>
           </div>
@@ -780,7 +791,7 @@
     const PLANS = {
       quince: { kicker: 'Cobertura estándar + book', usd: 600, m1: '8 hs + 2 hs book', m2: 'Galería privada', items: ['Cobertura de 8 horas desde la entrada hasta el cierre.', 'Book previo de 2 horas para fotos y/o video.', 'Adelanto en la primera semana y entrega completa dentro del mes.', 'Hasta 3 cuotas sin interés congeladas en pesos al reservar.'] },
       bodas: { kicker: 'Historias y ceremonia', usd: 600, m1: '8 hs + 2 reuniones', m2: 'PH / Video / Ambos', items: ['Acompañamiento en civil, ceremonia y fiesta.', 'Dos reuniones previas para planificar tiempos y momentos clave.', 'Galería privada online sin vencimiento.', 'Equipo de respaldo garantizado ante imprevistos.'] },
-      graduaciones: { kicker: 'Promociones y egresados', usd: 600, m1: 'Según cantidad', m2: 'UPD / Colación / Fiesta', items: ['Opciones para UPD, presentación de buzos, book y colación.', 'Refuerzo de fotógrafos en promociones de más de 30 egresados.', 'Cotización escalonada en el presupuestador.', 'Entrega digital organizada por momentos.'] },
+      graduaciones: { kicker: 'Promociones y egresados', usd: 600, m1: 'Según cantidad', m2: 'UPD / UUD / Fiesta', items: ['Opciones para UPD, UUD, fiesta, presentación de buzos, book y colación.', 'Refuerzo de fotógrafos en promociones de más de 30 egresados.', 'Presupuesto personalizado en PDF por WhatsApp.', 'Entrega digital organizada por momentos.'] },
       extras: { kicker: 'Adicionales a medida', usd: 120, m1: 'Dron / Exprés / Live', m2: '2do cámara', items: ['Horas previas extra desde USD 60 por hora.', 'Fotos Exprés editadas en menos de 72 horas.', 'Edición en Vivo para proyectar en la noche.', 'Tomas aéreas con dron habilitadas con video.'] }
     };
 
@@ -792,9 +803,11 @@
       const p = PLANS[activePlan] || PLANS.quince;
       $('#tarifa-kicker').textContent = p.kicker;
       const pesos = v => '$' + Math.round(v * dolar).toLocaleString('es-AR');
-      $('#tarifa-usd').textContent = pesos(p.usd);
+      const consultar = activePlan === 'graduaciones';
+      $('#tarifa-usd').textContent = consultar ? 'Consultar precio' : pesos(p.usd);
+      $('#tarifa-hora')?.closest('p')?.classList.toggle('hidden', consultar);
       const hx = $('#tarifa-hora'); if (hx) hx.textContent = pesos(60);
-      $('#tarifa-ars').textContent = 'ARS · sujeto a actualización';
+      $('#tarifa-ars').textContent = consultar ? 'Presupuesto a medida' : 'ARS · sujeto a actualización';
       $('#tarifa-meta-1').lastChild.textContent = ` ${p.m1}`;
       $('#tarifa-meta-2').lastChild.textContent = ` ${p.m2}`;
       $('#tarifa-items').innerHTML = p.items.map(x => x.replace(/USD (\d+)/g, (_, n) => pesos(Number(n)))).map(t => `<li class="py-3.5 flex items-center gap-3"><svg aria-hidden="true" class="w-4 h-4 text-zinc-400 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>${t}</span></li>`).join('');
@@ -810,6 +823,38 @@
       el.classList.toggle('bg-white/5', !activo);
       el.classList.toggle('border-white/10', !activo);
       el.setAttribute('aria-pressed', String(activo));
+    }
+
+    const MOMENTOS = [['UPD',[2,3,4,5,6]], ['UUD',[2,3,4,5,6]], ['Graduación',[8,10,12]], ['Presentación de buzos',[1,2]], ['Book',[1,2]], ['Acto de colación',[1,2]]];
+    const elegidos = {};
+    let sesionAuto = false;
+    const listaMomentos = () => MOMENTOS.filter(([n]) => elegidos[n]).map(([n]) => `${n}: ${elegidos[n]} hs`);
+
+    function renderMomentos() {
+      $('#momentos').innerHTML = MOMENTOS.map(([n, hs]) => `<div class="fila">
+        <button type="button" class="nombre" data-m="${n}" aria-pressed="${!!elegidos[n]}">${n}</button>
+        ${elegidos[n] ? `<div class="horas">${hs.map(h => `<button type="button" data-m="${n}" data-h="${h}" aria-pressed="${h === elegidos[n]}">${h} hs</button>`).join('')}</div>` : ''}
+      </div>`).join('');
+    }
+
+    function mostrarSegunEvento() {
+      const grad = tipoEvento === 'graduacion', ses = tipoEvento === 'sesion';
+      const ocultar = (id, si) => $(id)?.classList.toggle('hidden', si);
+      ocultar('#grad-wrap', !grad);
+      ocultar('#horas-wrap', grad || ses);
+      ocultar('#cobertura-wrap', ses);
+      ocultar('#guest-wrap', ses);
+      ocultar('#equipment-options', grad || ses);
+      ocultar('#adicionales-wrap', ses);
+      ocultar('#session-options', grad);
+      ocultar('.btn-ses[data-sesiones="0"]', ses);
+      ocultar('#precio-box', grad);
+      ocultar('#consulta-box', !grad);
+      ocultar('#dolar-label', grad);
+      $('#envio-titulo').textContent = grad ? 'Consultar precio' : 'Enviar Presupuesto';
+      $('#wa-label').textContent = grad ? 'Consultar precio por WhatsApp' : 'Enviar por WhatsApp';
+      if (ses && sesiones === 0) { sesionAuto = true; $('#btn-ses-1').click(); }
+      else if (!ses && sesionAuto) { sesionAuto = false; $('.btn-ses[data-sesiones="0"]').click(); }
     }
 
     function actualizarDisponibilidad() {
@@ -841,18 +886,11 @@
 
     function calcular() {
       limitarSegundoEquipo();
+      const grad = tipoEvento === 'graduacion', ses = tipoEvento === 'sesion';
       let baseUSD = 0, extrasUSD = 0;
-      if (tipoEvento === 'graduacion') {
-        const cant = parseInt($('#grad-qty')?.value, 10) || 0;
-        let tarifaH = horas === 12 ? 60 : (horas === 10 ? 50 : 40);
-        if (tipoCobertura === 'ambos') tarifaH *= 2;
-        let opts = 0;
-        $$('.btn-grad-opt').forEach(b => { if (b.classList.contains('bg-white')) opts += (parseInt(b.dataset.val,10)||4) * (tipoCobertura==='ambos'?2:1); });
-        baseUSD = cant * (tarifaH + opts);
-        if (extraExpressUSD > 0) extrasUSD += 8;
-        if (extraLiveUSD > 0) extrasUSD += 12;
-        if (extraDroneUSD > 0) extrasUSD += 4;
-      } else {
+      if (ses) {
+        baseUSD = sesiones * TARIFA_SESION_USD;
+      } else if (!grad) {
         baseUSD = (tarifaPorHoraUSD * horas) + (sesiones * TARIFA_SESION_USD) + extraFotoUSD + extraVideoUSD;
         extrasUSD = extraExpressUSD + extraLiveUSD + extraDroneUSD;
       }
@@ -869,19 +907,25 @@
       }
       $('#container-sin-interes').innerHTML = cuotas.map(n => `<div class="flex justify-between py-0.5"><span class="text-zinc-400">${n} Cuotas sin interés:</span><span class="font-medium text-white">${n}x $${Math.round(totalARS/n).toLocaleString('es-AR')} ARS</span></div>`).join('');
       const nombre = $('#client-name')?.value.trim() || 'Cliente';
-      const grad = tipoEvento === 'graduacion';
       const val = id => $(id)?.value.trim() || '';
-      const extras = [...$$(grad ? '.btn-grad-opt' : '#btn-xphoto, #btn-xvideo'), ...$$('#btn-express, #btn-live, #btn-drone')]
+      const extras = ses ? [] : [...$$(grad ? '#btn-express, #btn-live, #btn-drone' : '#btn-xphoto, #btn-xvideo, #btn-express, #btn-live, #btn-drone')]
         .filter(x => x.classList.contains('bg-white')).map(x => x.dataset.nombre);
+      const cobertura = { foto: 'Solo Foto', video: 'Solo Video', ambos: 'PH + VIDEO' }[tipoCobertura];
+      const detalle = grad
+        ? [`Evento: Graduación (${cobertura}, ${val('#grad-qty')} graduados).`, ...listaMomentos().map(t => `• ${t}`)]
+        : ses
+          ? [`Sesión de fotos: ${sesiones} de 2 hs.`]
+          : [`Evento: ${tipoEvento} (${cobertura}, ${horas} hs, ${sesiones} sesión/es).`];
       mensajeWhatsAppInterno = [
-        `Hola! Mi nombre es ${nombre}.`,
-        `Evento: ${tipoEvento} (${tipoCobertura}, ${horas} hs${grad ? `, ${val('#grad-qty')} graduados` : `, ${sesiones} sesión/es`}).`,
+        `Hola Luca! Mi nombre es ${nombre}.`,
+        grad ? 'Quiero consultar el precio para mi graduación.' : '',
+        ...detalle,
         extras.length ? `Adicionales: ${extras.join(', ')}` : '',
         val('#event-date') ? `Fecha: ${val('#event-date').split('-').reverse().join('/')}` : '',
         val('#venue-name') ? `Salón: ${val('#venue-name')}` : '',
-        val('#guest-count') ? `Invitados: ${val('#guest-count')}` : '',
+        !ses && val('#guest-count') ? `Invitados: ${val('#guest-count')}` : '',
         val('#client-phone') ? `Teléfono: ${val('#client-phone')}` : '',
-        `Total estimado: $${Math.round(totalARS).toLocaleString('es-AR')} ARS (USD $${totalUSD}).`
+        grad ? '¿Me pasás el presupuesto en PDF?' : `Total estimado: $${Math.round(totalARS).toLocaleString('es-AR')} ARS (USD $${totalUSD}).`
       ].filter(Boolean).join('\n');
     }
 
@@ -924,11 +968,20 @@
       }));
 
       // Presupuestador eventos
-      $$('.btn-ev').forEach(b => b.addEventListener('click', () => { $$('.btn-ev').forEach(x=>resaltarBotonActivo(x,false)); resaltarBotonActivo(b,true); tipoEvento=b.dataset.ev; $('#grad-wrap')?.classList.toggle('hidden',tipoEvento!=='graduacion'); $('#equipment-options')?.classList.toggle('hidden',tipoEvento==='graduacion'); $('#session-options')?.classList.toggle('hidden',tipoEvento==='graduacion'); actualizarDisponibilidad(); calcular(); }));
+      $$('.btn-ev').forEach(b => b.addEventListener('click', () => { $$('.btn-ev').forEach(x=>resaltarBotonActivo(x,false)); resaltarBotonActivo(b,true); tipoEvento=b.dataset.ev; mostrarSegunEvento(); actualizarDisponibilidad(); calcular(); }));
+      $('#momentos').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const { m, h } = btn.dataset;
+        if (h) elegidos[m] = Number(h);
+        else if (elegidos[m]) delete elegidos[m];
+        else elegidos[m] = MOMENTOS.find(x => x[0] === m)[1][0];
+        $('#grad-error').classList.add('hidden');
+        renderMomentos(); calcular();
+      });
       $$('.btn-cob').forEach(b => b.addEventListener('click', () => { $$('.btn-cob').forEach(x=>resaltarBotonActivo(x,false)); resaltarBotonActivo(b,true); tipoCobertura=b.dataset.tipo; tarifaPorHoraUSD=Number(b.dataset.tarifa); actualizarDisponibilidad(); calcular(); }));
       $$('.btn-hr').forEach(b => b.addEventListener('click', () => { $$('.btn-hr').forEach(x=>resaltarBotonActivo(x,false)); resaltarBotonActivo(b,true); horas=Number(b.dataset.horas); calcular(); }));
       $$('.btn-ses').forEach(b => b.addEventListener('click', () => { $$('.btn-ses').forEach(x=>resaltarBotonActivo(x,false)); resaltarBotonActivo(b,true); sesiones=Number(b.dataset.sesiones); calcular(); }));
-      $$('.btn-grad-opt').forEach(b => b.addEventListener('click', () => { resaltarBotonActivo(b, !b.classList.contains('bg-white')); calcular(); }));
       $('#btn-xphoto')?.addEventListener('click', () => { if (tipoCobertura==='video') return; const on=!$('#btn-xphoto').classList.contains('bg-white'); resaltarBotonActivo($('#btn-xphoto'),on); extraFotoUSD=on?240:0; calcular(); });
       $('#btn-xvideo')?.addEventListener('click', () => { if (tipoCobertura==='foto') return; const on=!$('#btn-xvideo').classList.contains('bg-white'); resaltarBotonActivo($('#btn-xvideo'),on); extraVideoUSD=on?240:0; calcular(); });
       $('#btn-express')?.addEventListener('click', () => { if (tipoCobertura==='video') return; const on=!$('#btn-express').classList.contains('bg-white'); resaltarBotonActivo($('#btn-express'),on); extraExpressUSD=on?120:0; calcular(); });
@@ -936,7 +989,7 @@
       $('#btn-drone')?.addEventListener('click', () => { if (tipoCobertura==='foto') return; const on=!$('#btn-drone').classList.contains('bg-white'); resaltarBotonActivo($('#btn-drone'),on); extraDroneUSD=on?120:0; calcular(); });
       $('#grad-qty')?.addEventListener('input', calcular);
       ['#client-name', '#client-phone', '#event-date', '#venue-name', '#guest-count'].forEach(id => $(id)?.addEventListener('input', calcular));
-      $('#btn-whatsapp')?.addEventListener('click', () => window.open(`https://wa.me/5493492591128?text=${encodeURIComponent(mensajeWhatsAppInterno)}`, '_blank', 'noopener,noreferrer'));
+      $('#btn-whatsapp')?.addEventListener('click', () => (tipoEvento === 'graduacion' && !listaMomentos().length) ? $('#grad-error').classList.remove('hidden') : window.open(`https://wa.me/5493492591128?text=${encodeURIComponent(mensajeWhatsAppInterno)}`, '_blank', 'noopener,noreferrer'));
 
       // Formulario Contacto flotante -> WhatsApp
       $('#contact-form')?.addEventListener('submit', e => {
@@ -1002,6 +1055,7 @@
       resaltarBotonActivo($('.btn-cob'), true);
       resaltarBotonActivo($('.btn-hr'), true);
       resaltarBotonActivo($('.btn-ses'), true);
+      renderMomentos();
       actualizarDisponibilidad();
       syncFaqAndTarifas(cotizacionDolar);
       calcular();

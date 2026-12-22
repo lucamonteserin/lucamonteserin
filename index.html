@@ -193,18 +193,19 @@
     #presupuesto-seccion .lg\:col-span-5 { border-left: 1px solid rgba(255,255,255,.12); padding-left: clamp(1rem,3vw,2.5rem); }
     @media(max-width:1023px){ #presupuesto-seccion .lg\:col-span-5 { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); padding: 2rem 0 0; } }
 
-    /* FAQ numerado unificado en blanco y negro */
-    #faq { position: relative; isolation: isolate; background: #000 !important; border-top: 1px solid rgba(255,255,255,.1); padding: 6rem 0; }
-    #faq .faq-row { border-top: 1px solid rgba(255,255,255,.13); }
+    /* FAQ numerado unificado en blanco */
+    #faq { position: relative; isolation: isolate; background: #fff !important; color: #111; border-top: 1px solid rgba(0,0,0,.1); padding: 6rem 0; }
+    #faq .section-kicker { color: #52525b; }
+    #faq .faq-row { border-top: 1px solid rgba(0,0,0,.12); }
     #faq .faq-row:last-child { border-bottom: 0; }
-    #faq summary { display: grid; grid-template-columns: 56px 1fr 28px; align-items: center; gap: 16px; padding: 22px 8px; cursor: pointer; list-style: none; color: #f4f4f5; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; transition: color .25s; }
+    #faq summary { display: grid; grid-template-columns: 56px 1fr 28px; align-items: center; gap: 16px; padding: 16px 8px; cursor: pointer; list-style: none; color: #111; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.3; transition: color .25s; }
     #faq summary::-webkit-details-marker { display: none; }
     #faq .faq-num { color: #71717a; font-variant-numeric: tabular-nums; font-size: 12px; }
-    #faq summary::after { content: "+"; justify-self: end; font-size: 20px; font-weight: 300; color: #a3a3a3; transition: transform .3s var(--ease), color .25s; }
-    #faq summary:hover { color: #fff; }
-    #faq details[open] > summary::after { transform: rotate(45deg); color: #fff; }
-    #faq .faq-answer { max-width: 68ch; padding: 0 28px 22px 72px; color: #a1a1aa; font-size: .92rem; line-height: 1.75; }
-    #faq .faq-answer p + p { margin-top: .75rem; }
+    #faq summary::after { content: "+"; justify-self: end; font-size: 20px; font-weight: 300; color: #52525b; transition: transform .3s var(--ease), color .25s; }
+    #faq summary:hover { color: #000; }
+    #faq details[open] > summary::after { transform: rotate(45deg); color: #000; }
+    #faq .faq-answer { max-width: 68ch; padding: 0 28px 16px 72px; color: #3f3f46; font-size: .92rem; line-height: 1.4; }
+    #faq .faq-answer p + p { margin-top: .5rem; }
 
     /* Contacto con palabra gigante detrás + tarjeta flotante */
     #contacto { background: #050505; border-top: 1px solid rgba(255,255,255,.1); padding: 6rem 0; }
@@ -218,14 +219,14 @@
     .legal-prose ul { list-style: disc; padding-left: 1.25rem; color: #a1a1aa; font-size: .875rem; line-height: 1.65; margin-bottom: .75rem; }
     #mobile-contact { padding-bottom: max(.8rem,env(safe-area-inset-bottom)); }
     @media(min-width:768px){ #mobile-contact { display: none; } }
-    @media(max-width:700px){ #faq summary { grid-template-columns: 40px 1fr 24px; padding: 18px 4px; } #faq .faq-answer { padding: 0 8px 18px 44px; } body { padding-bottom: 4.6rem; } }
+    @media(max-width:700px){ #faq summary { grid-template-columns: 40px 1fr 24px; padding: 14px 4px; } #faq .faq-answer { padding: 0 8px 14px 44px; } body { padding-bottom: 4.6rem; } }
     @media(max-width:767px){ .hero-grain { display:none; } .hero-slide img { will-change:auto; transition:none; transform:none; } .hero-slide.active img { transform:none; } }
     @media(prefers-reduced-motion:reduce){ *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
-    #faq .faq-cat { border-top: 1px solid rgba(255,255,255,.2); }
-    #faq .faq-cat:last-of-type { border-bottom: 1px solid rgba(255,255,255,.2); }
-    #faq .faq-cat > summary { grid-template-columns: 1fr auto 28px; padding: 28px 8px; }
-    #faq .faq-cat > summary h3 { font-size: 1.05rem; font-weight: 600; }
-    #faq .faq-cat > summary span { color: #8b8b8b; font-size: .75rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
+    #faq .faq-cat { border-top: 1px solid rgba(0,0,0,.18); }
+    #faq .faq-cat:last-of-type { border-bottom: 1px solid rgba(0,0,0,.18); }
+    #faq .faq-cat > summary { grid-template-columns: 1fr auto 28px; padding: 20px 8px; }
+    #faq .faq-cat > summary h3 { font-size: 1.05rem; font-weight: 600; color: #111; }
+    #faq .faq-cat > summary span { color: #71717a; font-size: .75rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
     #faq .faq-cat[open] > summary::after { transform: rotate(45deg); }
     #faq .faq-cat:not([open]) details[open] summary::after { transform: none; }
 
@@ -360,9 +361,9 @@
           <p class="text-sm sm:text-base leading-relaxed text-zinc-400">Acompaño momentos únicos con fotografía y video, cuidando los detalles y buscando que cada recuerdo se sienta tan real como ese día.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          <a href="/quinceanos/" class="block service-card card-foto p-7 sm:p-8 reveal group"><img src="quince.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="card-foto-img"><span class="card-foto-velo" aria-hidden="true"></span><span class="service-icon mb-7"><svg aria-hidden="true" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><p class="section-kicker mb-3">01 / Celebraciones</p><h3 class="text-2xl font-semibold text-white mb-3 group-hover:underline underline-offset-4">Quinceaños</h3><p class="text-sm leading-relaxed text-zinc-400 mb-5">Desde los preparativos hasta la fiesta: los momentos, las personas y todos esos detalles que hacen única la noche.</p><span class="inline-flex items-center gap-2 text-xs uppercase tracking-[.16em] text-zinc-300 group-hover:text-white">Ver propuesta <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
-          <a href="/bodas/" class="block service-card card-foto p-7 sm:p-8 reveal group"><img src="ezeysol.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="card-foto-img"><span class="card-foto-velo" aria-hidden="true"></span><span class="service-icon mb-7"><svg aria-hidden="true" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><p class="section-kicker mb-3">02 / Historias</p><h3 class="text-2xl font-semibold text-white mb-3 group-hover:underline underline-offset-4">Bodas</h3><p class="text-sm leading-relaxed text-zinc-400 mb-5">Una mirada natural y emotiva para guardar cada instante de una historia que merece quedar para siempre.</p><span class="inline-flex items-center gap-2 text-xs uppercase tracking-[.16em] text-zinc-300 group-hover:text-white">Ver propuesta <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
-          <a href="/graduaciones/" class="block service-card card-foto p-7 sm:p-8 reveal group"><img src="promo2025.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="card-foto-img"><span class="card-foto-velo" aria-hidden="true"></span><span class="service-icon mb-7"><svg aria-hidden="true" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><p class="section-kicker mb-3">03 / Nuevos comienzos</p><h3 class="text-2xl font-semibold text-white mb-3 group-hover:underline underline-offset-4">Graduaciones</h3><p class="text-sm leading-relaxed text-zinc-400 mb-5">La emoción de cerrar una etapa y celebrar todo lo que viene, con fotos y videos para compartir.</p><span class="inline-flex items-center gap-2 text-xs uppercase tracking-[.16em] text-zinc-300 group-hover:text-white">Ver propuesta <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+          <a href="/quinceanos/" class="block service-card card-foto p-7 sm:p-8 reveal group"><img src="quince.webp" width="940" height="627" sizes="(max-width: 767px) 100vw, 33vw" alt="" aria-hidden="true" loading="lazy" decoding="async" class="card-foto-img"><span class="card-foto-velo" aria-hidden="true"></span><span class="service-icon mb-7"><svg aria-hidden="true" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><p class="section-kicker mb-3">01 / Celebraciones</p><h3 class="text-2xl font-semibold text-white mb-3 group-hover:underline underline-offset-4">Quinceaños</h3><p class="text-sm leading-relaxed text-zinc-400 mb-5">Desde los preparativos hasta la fiesta: los momentos, las personas y todos esos detalles que hacen única la noche.</p><span class="inline-flex items-center gap-2 text-xs uppercase tracking-[.16em] text-zinc-300 group-hover:text-white">Ver propuesta <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+          <a href="/bodas/" class="block service-card card-foto p-7 sm:p-8 reveal group"><img src="ezeysol.webp" width="940" height="627" sizes="(max-width: 767px) 100vw, 33vw" alt="" aria-hidden="true" loading="lazy" decoding="async" class="card-foto-img"><span class="card-foto-velo" aria-hidden="true"></span><span class="service-icon mb-7"><svg aria-hidden="true" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><p class="section-kicker mb-3">02 / Historias</p><h3 class="text-2xl font-semibold text-white mb-3 group-hover:underline underline-offset-4">Bodas</h3><p class="text-sm leading-relaxed text-zinc-400 mb-5">Una mirada natural y emotiva para guardar cada instante de una historia que merece quedar para siempre.</p><span class="inline-flex items-center gap-2 text-xs uppercase tracking-[.16em] text-zinc-300 group-hover:text-white">Ver propuesta <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+          <a href="/graduaciones/" class="block service-card card-foto p-7 sm:p-8 reveal group"><img src="promo2025.webp" width="940" height="627" sizes="(max-width: 767px) 100vw, 33vw" alt="" aria-hidden="true" loading="lazy" decoding="async" class="card-foto-img"><span class="card-foto-velo" aria-hidden="true"></span><span class="service-icon mb-7"><svg aria-hidden="true" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><p class="section-kicker mb-3">03 / Nuevos comienzos</p><h3 class="text-2xl font-semibold text-white mb-3 group-hover:underline underline-offset-4">Graduaciones</h3><p class="text-sm leading-relaxed text-zinc-400 mb-5">La emoción de cerrar una etapa y celebrar todo lo que viene, con fotos y videos para compartir.</p><span class="inline-flex items-center gap-2 text-xs uppercase tracking-[.16em] text-zinc-300 group-hover:text-white">Ver propuesta <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -371,11 +372,14 @@
       <div class="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center reveal">
         <div class="w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0c] aspect-square">
           <img
-            src="portada.webp?v=2"
+            src="portada.webp"
             width="1200"
             height="1200"
             alt="Luca Monteserin, fotógrafo y filmmaker"
+            loading="lazy"
             decoding="async"
+            fetchpriority="low"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='hero-1.webp';}"
             class="w-full h-full object-cover object-top"
           >
         </div>
@@ -668,9 +672,9 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
         <div>
           <p class="section-kicker mb-2">Dudas frecuentes</p>
-          <h2 id="faq-title" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white">Preguntas frecuentes</h2>
+          <h2 id="faq-title" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-black">Preguntas frecuentes</h2>
         </div>
-        <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20tengo%20una%20consulta%20sobre%20la%20cobertura%20de%20mi%20evento." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold uppercase tracking-[.16em] text-white hover:bg-white hover:text-black transition-all self-start sm:self-auto">Escribime por WhatsApp</a>
+        <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20tengo%20una%20consulta%20sobre%20la%20cobertura%20de%20mi%20evento." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-full border border-black/25 px-5 py-2.5 text-xs font-semibold uppercase tracking-[.16em] text-black hover:bg-black hover:text-white transition-all self-start sm:self-auto">Escribime por WhatsApp</a>
       </div>
 
       <details class="faq-cat" name="faq-cat"><summary><h3>Precio y reserva</h3><span>5 preguntas</span></summary>

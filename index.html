@@ -154,7 +154,7 @@
     .section-kicker { color: #a3a3a3; font-size: .68rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
 
     #main-header { padding-inline: max(0px, env(safe-area-inset-left)); transition: background 0.5s var(--ease), border-color 0.5s, backdrop-filter 0.5s; border-bottom: 1px solid transparent; }
-    #main-header.scrolled { background: rgba(5,5,5,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: rgba(255,255,255,.12); box-shadow: 0 12px 38px rgba(0,0,0,.32); }
+    #main-header.scrolled { background: rgba(5,5,5,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-color: rgba(255,255,255,.12); box-shadow: 0 12px 38px rgba(0,0,0,.32); }
 
     #hero { --hero-x: 0px; --hero-y: 0px; }
     #hero::after { content: ""; position: absolute; inset: 0; z-index: 11; pointer-events: none; background: linear-gradient(90deg,rgba(0,0,0,.24),transparent 55%), linear-gradient(0deg,rgba(0,0,0,.45),transparent 58%); }
@@ -207,9 +207,9 @@
     .tarifas-bg { object-fit: cover; z-index: -2; }
     .tarifas-velo { z-index: -1; background: linear-gradient(rgba(5,5,5,.55), rgba(5,5,5,.25) 50%, rgba(5,5,5,.65)); }
     .tarifas-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: -1px; position: relative; z-index: 2; }
-    .tarifas-tab { padding: 15px 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #d4d4d4; background: rgba(16,16,16,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-bottom: 0; border-radius: 16px 16px 0 0; transition: all .25s ease; }
+    .tarifas-tab { padding: 15px 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #d4d4d4; background: rgba(16,16,16,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); border-bottom: 0; border-radius: 16px 16px 0 0; transition: all .25s ease; }
     .tarifas-tab[aria-selected="true"] { color: #fff; background: rgba(22,22,22,.55); border-color: rgba(255,255,255,.18); }
-    .tarifas-panel { background: rgba(22,22,22,.55); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,.18); border-radius: 0 0 22px 22px; box-shadow: 0 28px 80px rgba(0,0,0,.72); overflow: hidden; }
+    .tarifas-panel { background: rgba(22,22,22,.55); backdrop-filter: blur(8px) saturate(140%); -webkit-backdrop-filter: blur(8px) saturate(140%); border: 1px solid rgba(255,255,255,.18); border-radius: 0 0 22px 22px; box-shadow: 0 28px 80px rgba(0,0,0,.72); overflow: hidden; }
 
     /* Presupuestador */
     #presupuesto-seccion { background: #050505; scroll-margin-top: 5rem; }
@@ -234,10 +234,10 @@
     /* Contacto con palabra gigante detrás + tarjeta flotante */
     #contacto { background: #050505; border-top: 1px solid rgba(255,255,255,.1); padding: 6rem 0; }
     .contact-hero-word { font-size: clamp(3rem,15.5vw,12rem); line-height: .88; font-weight: 700; letter-spacing: -.04em; text-transform: uppercase; color: rgba(255,255,255,.82); text-align: center; white-space: nowrap; user-select: none; pointer-events: none; }
-    .contact-float-card { position: relative; z-index: 2; max-width: 780px; margin: clamp(-5.5rem,-6.5vw,-1.6rem) auto 0; background: rgba(22,22,22,.55); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,.18); border-radius: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 90px rgba(0,0,0,.6); }
+    .contact-float-card { position: relative; z-index: 2; max-width: 780px; margin: clamp(-5.5rem,-6.5vw,-1.6rem) auto 0; background: rgba(22,22,22,.55); backdrop-filter: blur(8px) saturate(140%); -webkit-backdrop-filter: blur(8px) saturate(140%); border: 1px solid rgba(255,255,255,.18); border-radius: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 90px rgba(0,0,0,.6); }
 
     /* Legales & Responsive */
-    #legal-modal { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    #legal-modal { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(8px); }
     .legal-prose h3 { color: #fff; font-size: 1rem; font-weight: 600; margin: 1.4rem 0 .45rem; }
     .legal-prose p { color: #a1a1aa; font-size: .875rem; line-height: 1.7; margin-bottom: .6rem; }
     .legal-prose ul { list-style: disc; padding-left: 1.25rem; color: #a1a1aa; font-size: .875rem; line-height: 1.65; margin-bottom: .75rem; }

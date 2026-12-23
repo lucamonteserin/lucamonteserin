@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fotografía y Video de Quinceaños en Rafaela | Luca Monteserin</title>
+  <title>Fotografía y Filmación de Quinceaños en Rafaela | Luca Monteserin</title>
   <meta name="description" content="Cobertura completa de fotografía y filmación para quinceaños en Rafaela y zona. Book previo, galería privada online y presupuesto al instante.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#050505">
@@ -15,18 +15,18 @@
   <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.lucamonteserin.com.ar/quinceanos/">
-  <meta property="og:title" content="Fotografía y Video de Quinceaños en Rafaela | Luca Monteserin">
+  <meta property="og:title" content="Fotografía y Filmación de Quinceaños en Rafaela | Luca Monteserin">
   <meta property="og:description" content="Cobertura completa de fotografía y filmación para quinceaños en Rafaela y zona. Book previo, galería privada online y presupuesto al instante.">
-  <meta property="og:image" content="https://cdn.picflow.com/assets/images/resized/1920x1282/e1875571-5311-439b-bd66-19c6c9047d96.jpg">
-  <meta property="og:image:alt" content="Fotografía y Video de Quinceaños en Rafaela - Luca Monteserin">
+  <meta property="og:image" content="https://www.lucamonteserin.com.ar/quince.webp">
+  <meta property="og:image:alt" content="Fotografía y Filmación de Quinceaños en Rafaela - Luca Monteserin">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:site_name" content="Luca Monteserin · PH + VIDEO">
+  <meta property="og:site_name" content="Luca Monteserin · Fotógrafo &amp; Filmmaker">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fotografía y Video de Quinceaños en Rafaela | Luca Monteserin">
+  <meta name="twitter:title" content="Fotografía y Filmación de Quinceaños en Rafaela | Luca Monteserin">
   <meta name="twitter:description" content="Cobertura completa de fotografía y filmación para quinceaños en Rafaela y zona. Book previo, galería privada online y presupuesto al instante.">
-  <meta name="twitter:image" content="https://cdn.picflow.com/assets/images/resized/1920x1282/e1875571-5311-439b-bd66-19c6c9047d96.jpg">
+  <meta name="twitter:image" content="https://www.lucamonteserin.com.ar/quince.webp">
 
   <!-- Favicons y Manifiesto -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -42,7 +42,7 @@
     "@graph": [
       {
         "@type": "Service",
-        "name": "Fotografía y Video de Quinceaños en Rafaela",
+        "name": "Fotografía y Filmación de Quinceaños en Rafaela",
         "serviceType": "Fotografía y filmación de quinceaños",
         "description": "Cobertura completa de fotografía y filmación para quinceaños en Rafaela y zona. Book previo, galería privada online y presupuesto al instante.",
         "url": "https://www.lucamonteserin.com.ar/quinceanos/",
@@ -63,29 +63,19 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Inicio",
-            "item": "https://www.lucamonteserin.com.ar/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Quinceaños",
-            "item": "https://www.lucamonteserin.com.ar/quinceanos/"
-          }
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.lucamonteserin.com.ar/" },
+          { "@type": "ListItem", "position": 2, "name": "Quinceaños", "item": "https://www.lucamonteserin.com.ar/quinceanos/" }
         ]
       }
     ]
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="preload" as="image" href="/quince.webp" fetchpriority="high">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -93,35 +83,41 @@
     }
   </script>
   <style>
+    :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
     html, body { background:#050505; color:#e5e5e5; scroll-behavior:smooth; }
-    #main-header.scrolled { background:rgba(5,5,5,.88); backdrop-filter:blur(16px); border-color:rgba(255,255,255,.12); }
+    ::selection { background:#d4d4d4; color:#050505; }
+    :focus-visible { outline:2px solid #d4d4d4; outline-offset:3px; }
+    #main-header { transition: background .4s var(--ease), border-color .4s, backdrop-filter .4s; }
+    #main-header.scrolled { background:rgba(5,5,5,.88); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-color:rgba(255,255,255,.12); }
+    .method-card { background:linear-gradient(145deg,#141414,#090909); border:1px solid rgba(255,255,255,.12); border-radius:1.25rem; }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-white selection:text-black">
 
-<header id="main-header" class="fixed top-0 z-40 w-full bg-transparent border-b border-transparent transition-all duration-300">
+<header id="main-header" class="fixed top-0 z-40 w-full bg-transparent border-b border-transparent">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20 relative">
     <a href="/" class="text-xs uppercase tracking-[.18em] text-zinc-300 hover:text-white inline-flex items-center gap-2 z-20">
-      <i data-lucide="arrow-left" class="w-4 h-4"></i> Inicio
+      <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Inicio
     </a>
-    <a href="/" class="absolute left-1/2 -translate-x-1/2 z-10" aria-label="Luca Monteserin, inicio">
-      <img src="/logo.svg" alt="Logo Luca Monteserin" class="h-10 sm:h-12 w-auto object-contain"/>
+    <a href="/" class="absolute left-1/2 -translate-x-1/2 z-10 group" aria-label="Luca Monteserin, inicio">
+      <img src="/logo.svg" alt="Logo Luca Monteserin" width="150" height="48" class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"/>
     </a>
     <button id="menu-btn" type="button" class="p-2.5 text-slate-200 rounded-full hover:bg-white/10 transition ml-auto z-20" aria-label="Abrir menú" aria-expanded="false" aria-controls="fullscreen-menu">
-      <i data-lucide="menu" class="w-7 h-7 pointer-events-none"></i>
+      <svg aria-hidden="true" class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
   </div>
 </header>
 
 <div id="fullscreen-menu" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#050505]/95 backdrop-blur-2xl">
   <button id="close-menu-btn" type="button" class="absolute top-6 right-6 sm:top-8 sm:right-10 p-3 text-slate-200 hover:text-white hover:bg-white/5 rounded-full" aria-label="Cerrar menú">
-    <i data-lucide="x" class="w-8 h-8 pointer-events-none"></i>
+    <svg aria-hidden="true" class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
   </button>
   <nav class="flex flex-col items-center space-y-6 text-center max-w-lg px-6">
     <a href="/" class="text-lg font-light text-zinc-400 hover:text-white tracking-widest uppercase">Inicio</a>
-    <a href="/quinceanos/" class="text-2xl sm:text-3xl font-light text-slate-200 hover:text-white tracking-widest uppercase">Quinceaños</a>
+    <a href="/quinceanos/" class="text-2xl sm:text-3xl font-light text-white tracking-widest uppercase">Quinceaños</a>
     <a href="/bodas/" class="text-2xl sm:text-3xl font-light text-slate-200 hover:text-white tracking-widest uppercase">Bodas</a>
     <a href="/graduaciones/" class="text-2xl sm:text-3xl font-light text-slate-200 hover:text-white tracking-widest uppercase">Graduaciones</a>
+    <a href="/tienda/" class="text-2xl sm:text-3xl font-light text-slate-200 hover:text-white tracking-widest uppercase">Tienda digital</a>
     <div class="w-12 h-px bg-white/10 my-1"></div>
     <a href="/#presupuesto-seccion" class="text-lg font-light text-zinc-400 hover:text-white tracking-widest uppercase">Presupuestar</a>
   </nav>
@@ -129,7 +125,7 @@
 
 <main class="flex-grow">
   <section class="relative min-h-[78vh] flex flex-col justify-end pb-20 pt-32 overflow-hidden">
-    <img src="https://cdn.picflow.com/assets/images/resized/1920x1282/e1875571-5311-439b-bd66-19c6c9047d96.jpg" alt="Quinceaños" class="absolute inset-0 w-full h-full object-cover opacity-55">
+    <img src="/quince.webp" width="1920" height="1280" fetchpriority="high" decoding="async" alt="Fotografía y filmación de quinceaños en Rafaela por Luca Monteserin" class="absolute inset-0 w-full h-full object-cover opacity-65">
     <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-black/30"></div>
     <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
       <p class="text-[11px] uppercase tracking-[.28em] text-zinc-300 mb-4">01 / Celebraciones · Rafaela y zona</p>
@@ -137,10 +133,10 @@
       <p class="max-w-2xl mx-auto text-sm sm:text-base text-zinc-300 leading-relaxed mb-8">Capturamos la energía, los nervios previos y cada momento inolvidable de tu noche, con fotos y video naturales y cinematográficos.</p>
       <div class="flex flex-wrap items-center justify-center gap-3">
         <a href="/#presupuesto-seccion" class="rounded-full bg-white text-black px-7 py-3.5 text-xs font-bold uppercase tracking-[.16em] hover:bg-zinc-200 transition inline-flex items-center gap-2">
-          <i data-lucide="calculator" class="w-4 h-4"></i> Armar presupuesto
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/></svg> Armar presupuesto
         </a>
         <a href="https://wa.me/5493492591128?text=Hola%20Luca%2C%20quiero%20consultar%20por%20la%20cobertura%20de%20mis%2015." target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/25 text-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[.16em] hover:bg-white/10 transition inline-flex items-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> Consultar fecha
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Consultar fecha
         </a>
       </div>
     </div>
@@ -154,21 +150,21 @@
         <p class="text-sm sm:text-base leading-relaxed text-zinc-400">Trabajamos desde los preparativos hasta el último tema del baile para que puedas revivir tu fiesta una y otra vez.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <article class="rounded-2xl border border-white/10 bg-[#0d0d0d] p-7">
-        <span class="grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 mb-6"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
-        <h3 class="text-xl font-semibold text-white mb-2">Book previo</h3>
-        <p class="text-sm leading-relaxed text-zinc-400">Una sesión relajada antes de la fiesta para conectar con la cámara y tener material listo para las pantallas.</p>
-      </article>
-      <article class="rounded-2xl border border-white/10 bg-[#0d0d0d] p-7">
-        <span class="grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 mb-6"><i data-lucide="camera" class="w-5 h-5"></i></span>
-        <h3 class="text-xl font-semibold text-white mb-2">Cobertura de 8 hs</h3>
-        <p class="text-sm leading-relaxed text-zinc-400">Desde tu entrada hasta la finalización del evento, con opción de sumar horas previas de getting ready.</p>
-      </article>
-      <article class="rounded-2xl border border-white/10 bg-[#0d0d0d] p-7">
-        <span class="grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 mb-6"><i data-lucide="zap" class="w-5 h-5"></i></span>
-        <h3 class="text-xl font-semibold text-white mb-2">Entrega en galería online</h3>
-        <p class="text-sm leading-relaxed text-zinc-400">Adelanto durante la primera semana y material completo dentro del mes, dividido en álbumes por momento.</p>
-      </article>
+        <article class="method-card p-7">
+          <span class="grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 mb-6"><svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg></span>
+          <h3 class="text-xl font-semibold text-white mb-2">Book previo</h3>
+          <p class="text-sm leading-relaxed text-zinc-400">Una sesión relajada antes de la fiesta para conectar con la cámara y tener material listo para las pantallas.</p>
+        </article>
+        <article class="method-card p-7">
+          <span class="grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 mb-6"><svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+          <h3 class="text-xl font-semibold text-white mb-2">Cobertura de 8 hs</h3>
+          <p class="text-sm leading-relaxed text-zinc-400">Desde tu entrada hasta la finalización del evento, con opción de sumar horas previas de getting ready.</p>
+        </article>
+        <article class="method-card p-7">
+          <span class="grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 mb-6"><svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <h3 class="text-xl font-semibold text-white mb-2">Entrega en galería online</h3>
+          <p class="text-sm leading-relaxed text-zinc-400">Adelanto durante la primera semana y material completo dentro del mes, dividido en álbumes por momento.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -177,27 +173,27 @@
     <div class="max-w-4xl mx-auto px-6 lg:px-10">
       <h2 class="text-2xl sm:text-4xl font-semibold text-white mb-8">Cómo trabajamos en tu fiesta de 15</h2>
       <div class="border-b border-white/10">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 py-6 border-t border-white/10">
-        <p class="md:col-span-3 text-xs uppercase tracking-[.2em] text-zinc-500 pt-1">01 / Previa</p>
-        <div class="md:col-span-9">
-          <h3 class="text-lg font-semibold text-white mb-1">Reunión y planificación</h3>
-          <p class="text-sm leading-relaxed text-zinc-400">Definimos horarios, momentos clave, lista de personas infaltables y detalles de la sesión previa.</p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 py-6 border-t border-white/10">
+          <p class="md:col-span-3 text-xs uppercase tracking-[.2em] text-zinc-500 pt-1">01 / Previa</p>
+          <div class="md:col-span-9">
+            <h3 class="text-lg font-semibold text-white mb-1">Reunión y planificación</h3>
+            <p class="text-sm leading-relaxed text-zinc-400">Definimos horarios, momentos clave, lista de personas infaltables y detalles de la sesión previa.</p>
+          </div>
         </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 py-6 border-t border-white/10">
-        <p class="md:col-span-3 text-xs uppercase tracking-[.2em] text-zinc-500 pt-1">02 / Día del evento</p>
-        <div class="md:col-span-9">
-          <h3 class="text-lg font-semibold text-white mb-1">Equipo dedicado</h3>
-          <p class="text-sm leading-relaxed text-zinc-400">Fotógrafo y/o filmmaker exclusivos para tu noche, con opción de dron, fotos exprés o edición en vivo.</p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 py-6 border-t border-white/10">
+          <p class="md:col-span-3 text-xs uppercase tracking-[.2em] text-zinc-500 pt-1">02 / Día del evento</p>
+          <div class="md:col-span-9">
+            <h3 class="text-lg font-semibold text-white mb-1">Equipo dedicado</h3>
+            <p class="text-sm leading-relaxed text-zinc-400">Fotógrafo y/o filmmaker exclusivos para tu noche, con opción de dron, fotos exprés o edición en vivo.</p>
+          </div>
         </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 py-6 border-t border-white/10">
-        <p class="md:col-span-3 text-xs uppercase tracking-[.2em] text-zinc-500 pt-1">03 / Entrega</p>
-        <div class="md:col-span-9">
-          <h3 class="text-lg font-semibold text-white mb-1">Galería sin vencimiento</h3>
-          <p class="text-sm leading-relaxed text-zinc-400">Descargás todas tus fotos y videos cuando quieras y las veces que quieras desde tu enlace privado.</p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 py-6 border-t border-white/10">
+          <p class="md:col-span-3 text-xs uppercase tracking-[.2em] text-zinc-500 pt-1">03 / Entrega</p>
+          <div class="md:col-span-9">
+            <h3 class="text-lg font-semibold text-white mb-1">Galería sin vencimiento</h3>
+            <p class="text-sm leading-relaxed text-zinc-400">Descargás todas tus fotos y videos cuando quieras y las veces que quieras desde tu enlace privado.</p>
+          </div>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -207,14 +203,15 @@
       <h2 class="text-3xl sm:text-5xl font-semibold text-white mb-4">¿Planeás tus 15?</h2>
       <p class="text-sm sm:text-base text-zinc-400 mb-8">Rafaela, departamento Castellanos, San Francisco, Crespo y Santa Fe capital.</p>
       <a href="/#presupuesto-seccion" class="inline-flex items-center gap-3 rounded-full bg-white text-black px-8 py-4 text-xs font-bold uppercase tracking-[.16em] hover:bg-zinc-200 transition">
-        Ir al presupuestador <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        Ir al presupuestador
+        <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
     </div>
   </section>
 </main>
 
 <footer class="border-t border-white/10 bg-[#050505] py-8 text-center text-xs text-zinc-500">
-  <p>Luca Monteserin · Fotógrafo & Filmmaker &copy; <span id="year">2026</span> · <a href="/" class="hover:text-white underline underline-offset-4">Volver al inicio</a></p>
+  <p>Luca Monteserin · Fotógrafo &amp; Filmmaker &copy; <span id="year">2026</span> · <a href="/" class="hover:text-white underline underline-offset-4">Volver al inicio</a></p>
 </footer>
 
 <script>
@@ -223,10 +220,18 @@
   const mb = document.getElementById('menu-btn');
   const cb = document.getElementById('close-menu-btn');
   const fm = document.getElementById('fullscreen-menu');
-  mb?.addEventListener('click', () => { fm.classList.remove('hidden'); fm.classList.add('flex'); document.body.classList.add('overflow-hidden'); });
-  cb?.addEventListener('click', () => { fm.classList.add('hidden'); fm.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); });
-  document.getElementById('year').textContent = new Date().getFullYear();
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  const closeMenu = () => { fm.classList.add('hidden'); fm.classList.remove('flex'); mb?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('overflow-hidden'); };
+  mb?.addEventListener('click', () => { fm.classList.remove('hidden'); fm.classList.add('flex'); mb.setAttribute('aria-expanded', 'true'); document.body.classList.add('overflow-hidden'); });
+  cb?.addEventListener('click', closeMenu);
+  fm?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !fm.classList.contains('hidden')) closeMenu(); });
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+  document.addEventListener('click', e => {
+    if (e.target.closest('a[href*="wa.me"]')) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'whatsapp_click', page: 'quinceanos' });
+    }
+  });
 </script>
 </body>
 </html>

@@ -257,6 +257,10 @@
     #slider-cinematico { position: relative; z-index: 20; background: #f5f4f0; color: #1a1a1c; padding: 7rem 1.5rem; text-align: center; }
     #slider-cinematico h2 { font-size: clamp(2.75rem,6vw,5rem); font-weight: 600; line-height: .95; letter-spacing: -.04em; text-transform: uppercase; }
     #slider-cinematico h2 span { display: block; color: #595854; }
+    .vx-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.5rem; }
+    .vx-filter { padding: .45rem 1rem; border-radius: 999px; border: 1px solid #ccc9c2; background: transparent; color: #1a1a1c; font: 600 11px/1 ui-monospace,Menlo,monospace; letter-spacing: .08em; text-transform: uppercase; transition: all .2s ease; }
+    .vx-filter[aria-pressed="true"] { background: #1a1a1c; color: #fff; border-color: #1a1a1c; }
+
     #vx-open { display: block; width: min(100%,440px); margin: 3rem auto 0; }
     .vx-stack { display: block; position: relative; aspect-ratio: 16/9; }
     .vx-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; background: #111; box-shadow: 0 20px 45px rgba(0,0,0,.22); transition: transform .4s ease; }
@@ -479,13 +483,18 @@
     <!-- MEJORES VIDEOS (GOOGLE DRIVE) -->
     <section id="slider-cinematico">
       <h2>Mejores<span>videos</span></h2>
+      <div class="vx-filters" role="group" aria-label="Filtrar videos por categoría">
+        <button type="button" class="vx-filter" data-cat="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="vx-filter" data-cat="quince" aria-pressed="false">Quinceaños</button>
+        <button type="button" class="vx-filter" data-cat="bodas" aria-pressed="false">Bodas</button>
+      </div>
       <button type="button" id="vx-open" aria-haspopup="dialog">
         <span class="vx-stack">
           <img src="https://drive.google.com/thumbnail?id=1uLojnLeZMp6-gJieIlceTwnBcvCHUgxs&sz=w1000" alt="" loading="lazy" decoding="async" aria-hidden="true">
           <img src="https://drive.google.com/thumbnail?id=1apzRk5d4a7e6tI2bM2n20gfC6B45FjQB&sz=w1000" alt="" loading="lazy" decoding="async" aria-hidden="true">
           <img src="https://drive.google.com/thumbnail?id=1ps4ZQnjX6KXLDDeuCkdxwnsik6WNT51a&sz=w1000" alt="" loading="lazy" decoding="async" aria-hidden="true">
           <img src="https://drive.google.com/thumbnail?id=1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM&sz=w1000" alt="" loading="lazy" decoding="async" aria-hidden="true">
-          <img src="https://drive.google.com/thumbnail?id=1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB&sz=w1000" alt="" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="ezeysol.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
         </span>
         <span class="vx-hint">Pulsá para ver</span>
       </button>
@@ -493,15 +502,16 @@
         <button type="button" id="vx-close" aria-label="Cerrar">✕</button>
         <div class="vx-grid">
           <div class="vx-thumbs">
-            <button type="button" class="vx-thumb" aria-label="XV UMI" data-drive-id="1uLojnLeZMp6-gJieIlceTwnBcvCHUgxs" data-title="XV UMI" data-tags="Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1uLojnLeZMp6-gJieIlceTwnBcvCHUgxs&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
-            <button type="button" class="vx-thumb" aria-label="XV PILU" data-drive-id="1apzRk5d4a7e6tI2bM2n20gfC6B45FjQB" data-title="XV PILU" data-tags="Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1apzRk5d4a7e6tI2bM2n20gfC6B45FjQB&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
-            <button type="button" class="vx-thumb" aria-label="XV PAULI" data-drive-id="1ps4ZQnjX6KXLDDeuCkdxwnsik6WNT51a" data-title="XV PAULI" data-tags="Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1ps4ZQnjX6KXLDDeuCkdxwnsik6WNT51a&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
-            <button type="button" class="vx-thumb" aria-label="XV EMMA" data-drive-id="1KPFJCiCVCAd8blaV1EcbvPRGeaUPP5m6" data-title="XV EMMA" data-tags="Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1KPFJCiCVCAd8blaV1EcbvPRGeaUPP5m6&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
-            <button type="button" class="vx-thumb" aria-label="XV MARTI" data-drive-id="1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM" data-title="XV MARTI" data-tags="Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
-            <button type="button" class="vx-thumb" aria-label="XV EMA" data-drive-id="1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB" data-title="XV EMA" data-tags="Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV UMI" data-drive-id="1uLojnLeZMp6-gJieIlceTwnBcvCHUgxs" data-title="XV UMI" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1uLojnLeZMp6-gJieIlceTwnBcvCHUgxs&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV PILU" data-drive-id="1apzRk5d4a7e6tI2bM2n20gfC6B45FjQB" data-title="XV PILU" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1apzRk5d4a7e6tI2bM2n20gfC6B45FjQB&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV PAULI" data-drive-id="1ps4ZQnjX6KXLDDeuCkdxwnsik6WNT51a" data-title="XV PAULI" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1ps4ZQnjX6KXLDDeuCkdxwnsik6WNT51a&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV EMMA" data-drive-id="1KPFJCiCVCAd8blaV1EcbvPRGeaUPP5m6" data-title="XV EMMA" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1KPFJCiCVCAd8blaV1EcbvPRGeaUPP5m6&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV MARTI" data-drive-id="1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM" data-title="XV MARTI" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV EMA" data-drive-id="1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB" data-title="XV EMA" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
+            <button type="button" class="vx-thumb" data-cat="bodas" aria-label="Boda destacada (reemplazar DRIVE_ID_BODAS)" data-drive-id="" data-title="Boda destacada" data-tags="Bodas, Filmación" data-text="Reemplazá data-drive-id por el ID real de Google Drive de tu video de bodas."><img src="ezeysol.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
           </div>
           <div class="vx-player">
-            <iframe id="vx-frame" title="Reproductor de video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+            <iframe id="vx-frame" title="Reproductor de video" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
           <div class="vx-info"><div id="vx-tags"></div><h3 id="vx-title"></h3><p id="vx-text"></p></div>
         </div>
@@ -511,14 +521,25 @@
         const $ = q => document.querySelector(q);
         const d = $('#vx'), frame = $('#vx-frame');
         const thumbs = [...document.querySelectorAll('.vx-thumb')];
+        const filters = [...document.querySelectorAll('.vx-filter')];
+        let activeCat = 'todos';
+        const visibleThumbs = () => thumbs.filter(t => activeCat === 'todos' || t.dataset.cat === activeCat);
         const show = t => {
-          frame.src = `https://drive.google.com/file/d/${t.dataset.driveId}/preview`;
+          if (!t) return;
+          const id = (t.dataset.driveId || '').trim();
+          frame.src = id ? `https://drive.google.com/file/d/${id}/preview` : '';
           thumbs.forEach(x => x.setAttribute('aria-current', String(x === t)));
           $('#vx-title').textContent = t.dataset.title;
-          $('#vx-text').textContent = t.dataset.text;
+          $('#vx-text').textContent = id ? t.dataset.text : 'Cargá el ID de Google Drive en data-drive-id para reproducir este video.';
           $('#vx-tags').replaceChildren(...t.dataset.tags.split(',').map(n => Object.assign(document.createElement('span'), { textContent: n.trim() })));
         };
-        $('#vx-open').onclick = () => { show(thumbs[0]); d.showModal(); document.body.style.overflow = 'hidden'; };
+        const applyFilter = cat => {
+          activeCat = cat;
+          filters.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.cat === cat)));
+          thumbs.forEach(t => { t.hidden = !(cat === 'todos' || t.dataset.cat === cat); });
+        };
+        filters.forEach(f => f.onclick = () => applyFilter(f.dataset.cat));
+        $('#vx-open').onclick = () => { const list = visibleThumbs(); show(list[0] || thumbs[0]); d.showModal(); document.body.style.overflow = 'hidden'; };
         $('#vx-close').onclick = () => d.close();
         d.addEventListener('close', () => { frame.src = ''; document.body.style.overflow = ''; });
         thumbs.forEach(t => t.onclick = () => show(t));
@@ -606,7 +627,7 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-        <button type="button" data-ev="quince" class="ev-card opt-card selected rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="xv.webp" alt="" loading="lazy" decoding="async">
+        <button type="button" data-ev="quince" class="ev-card opt-card selected rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="xv.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
           </span>
@@ -616,7 +637,7 @@
           </div>
         </button>
 
-        <button type="button" data-ev="boda" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="bodas.webp" alt="" loading="lazy" decoding="async">
+        <button type="button" data-ev="boda" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="bodas.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </span>
@@ -626,7 +647,7 @@
           </div>
         </button>
 
-        <button type="button" data-ev="graduacion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="graduacion.webp" alt="" loading="lazy" decoding="async">
+        <button type="button" data-ev="graduacion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="graduacion.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
           </span>
@@ -636,7 +657,7 @@
           </div>
         </button>
 
-        <button type="button" data-ev="sesion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="recibida.webp" alt="" loading="lazy" decoding="async">
+        <button type="button" data-ev="sesion" class="ev-card opt-card rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="recibida.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
           </span>
@@ -1100,6 +1121,8 @@
     };
 
     function syncFaqAndTarifas(dolar) {
+      const badge = $('#dolar-badge');
+      if (badge) badge.textContent = `USD oficial: $${Math.round(dolar).toLocaleString('es-AR')}`;
       $('#faq')?.querySelectorAll('[data-usd]').forEach(el => {
         el.textContent = Math.round(parseFloat(el.dataset.usd) * dolar).toLocaleString('es-AR');
       });
@@ -1235,6 +1258,8 @@
         .then(data => {
           if (data?.venta) {
             cotizacionDolar = Number(data.venta);
+            const badge = $('#dolar-badge');
+            if (badge) badge.textContent = `USD oficial: $${Math.round(cotizacionDolar).toLocaleString('es-AR')}`;
             syncFaqAndTarifas(cotizacionDolar);
             window.dispatchEvent(new CustomEvent('lm-dolar', { detail: cotizacionDolar }));
           }
@@ -1633,7 +1658,7 @@
           fecha ? `• Fecha: ${fecha}` : '',
           salon ? `• Salón / Lugar: ${salon}` : '',
           tel ? `• Celular: ${tel}` : '',
-          esGrad() ? '¿Me pasás el presupuesto en PDF?' : `• Total de lista: ${fmtARS(totalARS)} ARS (USD $${totalUSD})`,
+          esGrad() ? '¿Me pasás el presupuesto en PDF?' : `• Total de lista: ${fmtARS(totalARS)} ARS (USD $${totalUSD} · ref. ${fmtARS(state.dolar)})`,
           esGrad() ? '' : `• Contado / Transf. (15% OFF): ${fmtARS(cashARS)} ARS`
         ].filter(Boolean).join('\n');
 

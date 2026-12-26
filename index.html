@@ -405,6 +405,7 @@
   <main>
     <section id="hero" aria-labelledby="hero-title" class="relative h-screen min-h-[660px] max-h-[1050px] sticky top-0 flex flex-col justify-end pb-24 sm:pb-32 pt-28 sm:pt-36 overflow-hidden z-0">
       <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-luz" aria-hidden="true"></div>
       <div class="hero-slide active absolute inset-0"><img width="1920" height="1280" fetchpriority="high" decoding="async" src="/hero-1.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="facuyluci.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="xv.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
@@ -492,7 +493,7 @@
           <img src="https://drive.google.com/thumbnail?id=1apzRk5d4a7e6tI2bM2n20gfC6B45FjQB&sz=w640" alt="" loading="lazy" decoding="async" aria-hidden="true">
           <img src="https://drive.google.com/thumbnail?id=1ps4ZQnjX6KXLDDeuCkdxwnsik6WNT51a&sz=w640" alt="" loading="lazy" decoding="async" aria-hidden="true">
           <img src="https://drive.google.com/thumbnail?id=1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM&sz=w640" alt="" loading="lazy" decoding="async" aria-hidden="true">
-          <img src="ezeysol.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <video id="vx-auto" muted playsinline preload="metadata" aria-hidden="true"></video>
         </span>
         <span class="vx-hint">Pulsá para ver</span>
       </button>
@@ -1001,22 +1002,22 @@
             </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="cf-budget" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Presupuesto</label>
+              <label for="cf-budget" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Cobertura</label>
               <select id="cf-budget" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
                 <option value="">Elegí una opción</option>
-                <option value="Desde USD 600">Desde USD 600 (Estándar)</option>
-                <option value="USD 600 - 1000">USD 600 – 1.000</option>
-                <option value="Más de USD 1000">Más de USD 1.000</option>
+                <option value="Quinceaños">Quinceaños</option>
+                <option value="Boda">Boda</option>
+                <option value="Graduación">Graduación</option>
+                <option value="Sesión">Sesión</option>
               </select>
             </div>
             <div>
               <label for="cf-service" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Servicio</label>
               <select id="cf-service" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
                 <option value="">¿Qué necesitás?</option>
-                <option value="Quinceaños">Quinceaños</option>
-                <option value="Bodas">Bodas</option>
-                <option value="Graduaciones">Graduaciones</option>
-                <option value="PH + Video">PH + Video</option>
+                <option value="Fotografía">Fotografía</option>
+                <option value="Filmación">Filmación</option>
+                <option value="Fotografía + Filmación">Fotografía + Filmación</option>
               </select>
             </div>
           </div>
@@ -1188,7 +1189,7 @@
         const msg = [
           'Hola Luca, te escribo desde la web:',
           `• Nombre: ${$('#cf-name').value.trim()}`,
-          $('#cf-budget').value ? `• Presupuesto: ${$('#cf-budget').value}` : '',
+          $('#cf-budget').value ? `• Cobertura: ${$('#cf-budget').value}` : '',
           $('#cf-service').value ? `• Servicio: ${$('#cf-service').value}` : '',
           `• Detalles: ${$('#cf-details').value.trim()}`
         ].filter(Boolean).join('\n');
@@ -1642,6 +1643,59 @@
       renderMomentos();
       syncAvailability();
     })();
+</script>
+<style>
+/* Hero vivo */
+.hero-slide{translate:var(--mx,0px) calc(var(--my,0px) + var(--sy,0px));scale:1.1}
+.hero-luz{position:absolute;inset:0;z-index:15;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(360px circle at var(--lx,50%) var(--ly,40%),rgba(255,236,210,.22),transparent 70%)}
+/* Header legible desde el inicio */
+#main-header::before{content:"";position:absolute;inset:0 0 -1.5rem;z-index:-1;pointer-events:none;background:linear-gradient(rgba(5,5,5,.7),transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);mask-image:linear-gradient(#000 45%,transparent);-webkit-mask-image:linear-gradient(#000 45%,transparent);transition:opacity .4s}
+#main-header.scrolled::before{opacity:0}
+/* Coberturas */
+.service-card.card-foto{align-items:center!important;justify-content:center;text-align:center}
+.card-foto h3{text-transform:uppercase;letter-spacing:.08em;font-size:1.75rem;text-shadow:0 2px 18px rgba(0,0,0,.7);transition:opacity .4s}
+.card-foto-velo{background:rgba(5,5,5,.45);transition:opacity .4s}
+.card-foto-img{transition:transform .8s}
+.card-foto.ver h3,.card-foto.ver .card-foto-velo{opacity:0}
+.card-foto.ver .card-foto-img{transform:scale(1.07)}
+@media(hover:hover){.card-foto:hover h3,.card-foto:hover .card-foto-velo{opacity:0}.card-foto:hover .card-foto-img{transform:scale(1.07)}}
+/* Videos */
+.vx-stack img{animation:vaiven 6s ease-in-out infinite alternate}
+.vx-stack img:nth-child(even){animation-direction:alternate-reverse}
+@keyframes vaiven{from{translate:-3% 0}to{translate:3% 0}}
+#vx-auto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;opacity:0;transition:opacity .6s}
+#vx-auto.listo{opacity:1}
+/* Curva hacia el proceso */
+#metodo{margin-top:-3rem;border-top:0;border-radius:50% 50% 0 0/var(--curva,90px) var(--curva,90px) 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.25)}
+#slider-cinematico{padding-bottom:6rem}
+@media(prefers-reduced-motion:reduce){.vx-stack img{animation:none}.hero-luz{display:none}}
+</style>
+<script>
+(()=>{
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=document.getElementById('hero'),metodo=document.getElementById('metodo');
+let tick=false;
+const scroll=()=>{tick=false;if(quieto)return;
+  hero.style.setProperty('--sy',Math.min(scrollY,innerHeight)*.12+'px');
+  const p=Math.max(0,Math.min(1,metodo.getBoundingClientRect().top/innerHeight));
+  metodo.style.setProperty('--curva',20+p*130+'px');};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(scroll)}},{passive:true});scroll();
+hero.addEventListener('pointermove',e=>{if(quieto)return;
+  const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,st=hero.style;
+  st.setProperty('--lx',x+'px');st.setProperty('--ly',y+'px');
+  st.setProperty('--mx',(.5-x/r.width)*24+'px');st.setProperty('--my',(.5-y/r.height)*16+'px');},{passive:true});
+// En celular: primer toque muestra la foto, el segundo entra
+const cards=document.querySelectorAll('.card-foto');
+cards.forEach(c=>c.addEventListener('click',e=>{
+  if(matchMedia('(hover: none)').matches&&!c.classList.contains('ver')){e.preventDefault();cards.forEach(o=>o.classList.toggle('ver',o===c));}}));
+// Clips automáticos (archivos MP4 en /videos/)
+const v=document.getElementById('vx-auto'),clips=['videos/clip1.mp4','videos/clip2.mp4','videos/clip3.mp4'];
+let n=0;
+const play=()=>{v.src=clips[n];v.play().catch(()=>{});};
+v.addEventListener('playing',()=>v.classList.add('listo'));
+v.addEventListener('ended',()=>{n=(n+1)%clips.length;play();});
+if(!quieto)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){play();o.disconnect();}}).observe(v.parentElement);
+})();
 </script>
 </body>
 </html>

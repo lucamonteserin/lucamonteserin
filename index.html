@@ -393,7 +393,7 @@
       <a href="/tienda/" class="menu-nav-link inline-flex items-center gap-3 text-2xl sm:text-3xl font-light text-white hover:text-white transition-colors tracking-widest uppercase"><svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Tienda digital</a>
       <div class="w-12 h-px bg-white/10 my-1"></div>
       <a href="#proyectos" data-target="#proyectos" class="menu-nav-link text-lg sm:text-xl font-light text-zinc-400 hover:text-white transition-colors tracking-widest uppercase">Sobre mí</a>
-      <a href="#tarifas" data-target="#tarifas" class="menu-nav-link text-lg sm:text-xl font-light text-zinc-400 hover:text-white transition-colors tracking-widest uppercase">Tarifas</a>
+      <a href="#tarifas" data-target="#tarifas" class="menu-nav-link text-lg sm:text-xl font-light text-zinc-400 hover:text-white transition-colors tracking-widest uppercase">Ofertas</a>
       <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link text-lg sm:text-xl font-light text-zinc-400 hover:text-white transition-colors tracking-widest uppercase">Presupuesto</a>
       <a href="#faq" data-target="#faq" class="menu-nav-link text-lg sm:text-xl font-light text-zinc-400 hover:text-white transition-colors tracking-widest uppercase">Preguntas</a>
       <a href="#contacto" data-target="#contacto" class="menu-nav-link text-lg sm:text-xl font-light text-zinc-400 hover:text-white transition-colors tracking-widest uppercase">Contacto</a>
@@ -562,21 +562,21 @@
       <img src="gradu.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1280" class="tarifas-bg">
       <div class="tarifas-velo" aria-hidden="true"></div>
       <div class="max-w-5xl mx-auto px-6 lg:px-10 reveal">
-        <h2 id="tarifas-title" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white mb-10">Tarifas</h2>
-        <div class="tarifas-tabs" role="tablist" aria-label="Categorías de tarifas">
+        <h2 id="tarifas-title" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white mb-10">Ofertas de verano</h2>
+        <div class="tarifas-tabs" role="tablist" aria-label="Categorías de ofertas">
           <button type="button" role="tab" aria-selected="true" data-plan="quince" class="tarifas-tab">Quinceaños</button>
           <button type="button" role="tab" aria-selected="false" data-plan="bodas" class="tarifas-tab">Bodas</button>
           <button type="button" role="tab" aria-selected="false" data-plan="graduaciones" class="tarifas-tab">Graduaciones</button>
-          <button type="button" role="tab" aria-selected="false" data-plan="extras" class="tarifas-tab">Extras</button>
+          <button type="button" role="tab" aria-selected="false" data-plan="sesiones" class="tarifas-tab">Sesiones</button>
         </div>
         <div class="tarifas-panel">
           <div class="p-7 sm:p-10 space-y-6">
             <p id="tarifa-kicker" class="text-xs uppercase tracking-[.2em] text-zinc-400">Cobertura estándar + book</p>
             <div>
-              <span class="block text-[11px] uppercase tracking-[.2em] text-zinc-500 mb-1">Desde</span>
+              <span class="block text-[11px] uppercase tracking-[.2em] text-zinc-500 mb-1" id="tarifa-desde">Desde 3 cuotas de</span>
               <div class="flex items-baseline gap-3 flex-wrap">
-                <span id="tarifa-usd" class="text-4xl sm:text-6xl font-bold text-white tracking-tight">$921.000</span>
-                <span id="tarifa-ars" class="text-xs font-mono text-zinc-400">ARS · sujeto a actualización</span>
+                <span id="tarifa-usd" class="text-4xl sm:text-6xl font-bold text-white tracking-tight">$307.000</span>
+                <span id="tarifa-ars" class="text-xs font-mono text-zinc-400">Total $921.000 · sin interés</span>
               </div>
             </div>
             <div class="flex flex-wrap gap-6 text-xs uppercase tracking-[.14em] text-zinc-300">
@@ -1105,7 +1105,7 @@
       quince: { kicker: 'Cobertura estándar + book', usd: 600, m1: '8 hs + 2 hs book', m2: 'Galería privada', items: ['Cobertura de 8 horas desde la entrada hasta el cierre.', 'Book previo de 2 horas para fotos y/o video.', 'Adelanto en la primera semana y entrega completa dentro del mes.', 'Hasta 3 cuotas sin interés congeladas en pesos al reservar.'] },
       bodas: { kicker: 'Historias y ceremonia', usd: 600, m1: '8 hs + 2 reuniones', m2: 'PH / Video / Ambos', items: ['Acompañamiento en civil, ceremonia y fiesta.', 'Dos reuniones previas para planificar tiempos y momentos clave.', 'Galería privada online sin vencimiento.', 'Equipo de respaldo garantizado ante imprevistos.'] },
       graduaciones: { kicker: 'Promociones y egresados', usd: 600, m1: 'Según cantidad', m2: 'UPD / UUD / Fiesta', items: ['Opciones para UPD, UUD, fiesta, presentación de buzos, book y colación.', 'Refuerzo de fotógrafos en promociones de más de 30 egresados.', 'Presupuesto personalizado en PDF por WhatsApp.', 'Entrega digital organizada por momentos.'] },
-      extras: { kicker: 'Adicionales a medida', usd: 120, m1: 'Dron / Exprés / Live', m2: '2do cámara', items: ['Horas previas extra desde USD 60 por hora.', 'Fotos Exprés editadas en menos de 72 horas.', 'Edición en Vivo para proyectar en la noche.', 'Tomas aéreas con dron habilitadas con video.'] }
+      sesiones: { kicker: 'Sesiones de fotos', usd: 120, m1: '2 hs de fotos', m2: 'Galería privada', items: ['Sesión de fotos de 2 horas.', 'Sin cobertura de evento.', 'Con 2 sesiones: dos fechas o locaciones.', 'Hasta 3 cuotas sin interés congeladas en pesos al reservar.'] }
     };
 
     function syncFaqAndTarifas(dolar) {
@@ -1119,10 +1119,11 @@
       $('#tarifa-kicker').textContent = p.kicker;
       const pesos = v => '$' + Math.round(v * dolar).toLocaleString('es-AR');
       const consultar = activePlan === 'graduaciones';
-      $('#tarifa-usd').textContent = consultar ? 'Consultar precio' : pesos(p.usd);
-      $('#tarifa-hora')?.closest('p')?.classList.toggle('hidden', consultar);
+      $('#tarifa-usd').textContent = consultar ? 'Consultar precio' : pesos(p.usd / 3);
+      $('#tarifa-desde').textContent = consultar ? 'A tu medida' : 'Desde 3 cuotas de';
+      $('#tarifa-hora')?.closest('p')?.classList.toggle('hidden', consultar || activePlan === 'sesiones');
       const hx = $('#tarifa-hora'); if (hx) hx.textContent = pesos(60);
-      $('#tarifa-ars').textContent = consultar ? 'Presupuesto a medida' : 'ARS · sujeto a actualización';
+      $('#tarifa-ars').textContent = consultar ? 'Presupuesto a medida' : `Total ${pesos(p.usd)} · sin interés`;
       $('#tarifa-meta-1').lastChild.textContent = ` ${p.m1}`;
       $('#tarifa-meta-2').lastChild.textContent = ` ${p.m2}`;
       $('#tarifa-items').innerHTML = p.items.map(x => x.replace(/USD (\d+)/g, (_, n) => pesos(Number(n)))).map(t => `<li class="py-3.5 flex items-center gap-3"><svg aria-hidden="true" class="w-4 h-4 text-zinc-400 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>${t}</span></li>`).join('');

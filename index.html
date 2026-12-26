@@ -358,6 +358,13 @@
   #presupuesto-seccion .ev-card.opt-card.selected { border-color:#fff; box-shadow:0 0 0 3px #fff; }
   #presupuesto-seccion .ev-card.opt-card.selected::before { content:"✓"; position:absolute; top:.75rem; right:.75rem; width:2rem; height:2rem; border-radius:999px; background:#fff; color:#000; font-weight:800; display:flex; align-items:center; justify-content:center; }
 </style>
+<style>
+.max-w-6xl{max-width:72rem}.aspect-\[3\/2\]{aspect-ratio:3/2}.object-top{object-position:top}
+#proyectos .rounded-3xl{border-radius:1.5rem}#proyectos .mt-6{margin-top:1.5rem}
+.border-black\/25{border-color:rgba(0,0,0,.25)}.hover\:bg-black:hover{background:#000}.hover\:text-zinc-200:hover{color:#e4e4e7}
+@media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}#hero-title img{width:min(100%,560px,50vh)!important}}
+@media(min-width:1024px){.lg\:gap-20{gap:5rem}}
+</style>
 </head>
 
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -411,8 +418,7 @@
           <h1 id="hero-title" class="w-full max-w-4xl mb-3.5">
             <img fetchpriority="high" src="/titulo.svg" alt="Luca Monteserin, fotógrafo y filmmaker de quinceaños, bodas y graduaciones en Rafaela" class="w-full h-auto object-contain drop-shadow-lg">
           </h1>
-          <p class="section-kicker mb-3">Fotografía &amp; filmación · Rafaela y zona</p>
-          <p class="max-w-xl text-sm sm:text-base text-white/85 leading-relaxed mb-4">QUINCEAÑOS, BODAS Y GRADUACIONES</p>
+          <p class="max-w-xl text-sm sm:text-base text-white/85 leading-relaxed mb-4">Quinceaños, bodas y graduaciones · Rafaela y zona</p>
           <div class="mt-1 flex flex-row items-center justify-center gap-1.5 sm:gap-2 w-full max-w-md">
             <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="btn flex-1 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-zinc-200 flex items-center justify-center gap-2 shadow-lg">
               <svg aria-hidden="true" class="w-5 h-5 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
@@ -471,7 +477,6 @@
       <div class="vx-filters" role="group" aria-label="Filtrar videos por categoría">
         <button type="button" class="vx-filter" data-cat="todos" aria-pressed="true">Todos</button>
         <button type="button" class="vx-filter" data-cat="quince" aria-pressed="false">Quinceaños</button>
-        <button type="button" class="vx-filter" data-cat="bodas" aria-pressed="false">Bodas</button>
       </div>
       <button type="button" id="vx-open" aria-haspopup="dialog">
         <span class="vx-stack">
@@ -493,7 +498,6 @@
             <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV EMMA" data-drive-id="1KPFJCiCVCAd8blaV1EcbvPRGeaUPP5m6" data-title="XV EMMA" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1KPFJCiCVCAd8blaV1EcbvPRGeaUPP5m6&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
             <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV MARTI" data-drive-id="1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM" data-title="XV MARTI" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1ob4LYfPuYxwDC8sDfrNOiZfg5y2L-MxM&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
             <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV EMA" data-drive-id="1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB" data-title="XV EMA" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
-            <button type="button" class="vx-thumb" data-cat="bodas" aria-label="Boda destacada (reemplazar DRIVE_ID_BODAS)" data-drive-id="" data-title="Boda destacada" data-tags="Bodas, Filmación" data-text="Reemplazá data-drive-id por el ID real de Google Drive de tu video de bodas."><img src="ezeysol.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
           </div>
           <div class="vx-player">
             <iframe id="vx-frame" title="Reproductor de video" allow="autoplay; fullscreen" allowfullscreen></iframe>
@@ -743,11 +747,11 @@
         <div>
           <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Book previo / Sesiones</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <button type="button" data-ses="0" class="ses-card opt-card selected rounded-2xl p-5 text-left">
+            <button type="button" data-ses="0" class="ses-card opt-card rounded-2xl p-5 text-left">
               <div class="text-base font-bold">Sin sesión</div>
               <p class="opt-sub text-xs text-zinc-400 mt-1">Solo el día del evento.</p>
             </button>
-            <button type="button" data-ses="1" class="ses-card opt-card rounded-2xl p-5 text-left">
+            <button type="button" data-ses="1" class="ses-card opt-card selected rounded-2xl p-5 text-left">
               <div class="text-base font-bold">1 Sesión</div>
               <p class="opt-sub text-xs text-zinc-400 mt-1">Book previo de 2 hs.</p>
             </button>
@@ -916,7 +920,7 @@
 
 <div id="nav-footer" class="pt-6 mt-8 border-t border-white/10">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
-      <button type="button" id="btn-back" class="rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 text-zinc-200 px-6 py-3 text-xs sm:text-sm font-semibold transition flex items-center gap-2 disabled:opacity-0 disabled:pointer-events-none">
+      <button type="button" id="btn-back" disabled class="rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 text-zinc-200 px-6 py-3 text-xs sm:text-sm font-semibold transition flex items-center gap-2 disabled:opacity-0 disabled:pointer-events-none">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         <span>Volver</span>
       </button>
@@ -932,63 +936,7 @@
       </div>
     </section>
 
-    <!-- CONTACTO FLOTANTE -->
-    <section id="contacto">
-      <div class="max-w-6xl mx-auto px-6 lg:px-10 reveal">
-        <h2 class="contact-hero-word">Contacto</h2>
-        <form id="contact-form" class="contact-float-card p-6 sm:p-10 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">
-            <h3 class="text-xl sm:text-2xl font-medium text-white">Cuéntame tu proyecto</h3>
-            <span class="text-xs text-zinc-400">Rafaela, Castellanos, San Francisco, Crespo y Santa Fe</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="cf-name" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Nombre *</label>
-              <input id="cf-name" type="text" required placeholder="Tu nombre" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
-            </div>
-            <div>
-              <label for="cf-email" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Correo electrónico *</label>
-              <input id="cf-email" type="email" required placeholder="tu@correo.com" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="cf-budget" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Presupuesto</label>
-              <select id="cf-budget" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
-                <option value="">Elige una opción</option>
-                <option value="Desde USD 600">Desde USD 600 (Estándar)</option>
-                <option value="USD 600 - 1000">USD 600 – 1.000</option>
-                <option value="Más de USD 1000">Más de USD 1.000</option>
-              </select>
-            </div>
-            <div>
-              <label for="cf-service" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Servicio</label>
-              <select id="cf-service" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
-                <option value="">¿Qué necesitas?</option>
-                <option value="Quinceaños">Quinceaños</option>
-                <option value="Bodas">Bodas</option>
-                <option value="Graduaciones">Graduaciones</option>
-                <option value="PH + Video">PH + Video</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="cf-details" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Detalles del proyecto *</label>
-            <textarea id="cf-details" rows="4" required placeholder="Fecha, salón, cantidad de invitados y lo que no puede faltar..." class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none"></textarea>
-          </div>
-          <button type="submit" class="w-full rounded-full bg-white text-black py-4 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-zinc-200 transition">
-            <span>Enviar mensaje</span><svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-          <p class="text-[11px] uppercase tracking-[.12em] text-zinc-300 text-center">
-            Usaré tus datos solo para responderte. Más información en la
-            <button type="button" data-legal-doc="privacidad" class="underline text-white hover:text-zinc-200">Política de Privacidad</button>.
-          </p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- FAQ NUMERADO (15 PREGUNTAS) -->
+    <!-- FAQ NUMERADO (15 PREGUNTAS) -->
   <section id="faq" aria-labelledby="faq-title">
     <div class="max-w-5xl mx-auto px-6 lg:px-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
@@ -1027,6 +975,58 @@
       </details>
     </div>
   </section>
+
+  <!-- CONTACTO FLOTANTE -->
+    <section id="contacto">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10 reveal">
+        <h2 class="contact-hero-word">Contacto</h2>
+        <form id="contact-form" class="contact-float-card p-6 sm:p-10 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">
+            <h3 class="text-xl sm:text-2xl font-medium text-white">Contame tu proyecto</h3>
+            <span class="text-xs text-zinc-400">Rafaela, Castellanos, San Francisco, Crespo y Santa Fe</span>
+          </div>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label for="cf-name" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Nombre *</label>
+              <input id="cf-name" type="text" required placeholder="Tu nombre" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
+            </div>
+            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cf-budget" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Presupuesto</label>
+              <select id="cf-budget" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
+                <option value="">Elegí una opción</option>
+                <option value="Desde USD 600">Desde USD 600 (Estándar)</option>
+                <option value="USD 600 - 1000">USD 600 – 1.000</option>
+                <option value="Más de USD 1000">Más de USD 1.000</option>
+              </select>
+            </div>
+            <div>
+              <label for="cf-service" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Servicio</label>
+              <select id="cf-service" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
+                <option value="">¿Qué necesitás?</option>
+                <option value="Quinceaños">Quinceaños</option>
+                <option value="Bodas">Bodas</option>
+                <option value="Graduaciones">Graduaciones</option>
+                <option value="PH + Video">PH + Video</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="cf-details" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Detalles del proyecto *</label>
+            <textarea id="cf-details" rows="4" required placeholder="Fecha, salón, cantidad de invitados y lo que no puede faltar..." class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full rounded-full bg-white text-black py-4 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-zinc-200 transition">
+            <span>Enviar mensaje</span><svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <p class="text-[11px] uppercase tracking-[.12em] text-zinc-300 text-center">
+            Usaré tus datos solo para responderte. Más información en la
+            <button type="button" data-legal-doc="privacidad" class="underline text-white hover:text-zinc-200">Política de Privacidad</button>.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="relative z-20 w-full border-t border-white/10 bg-warm-950 py-8">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
@@ -1178,7 +1178,6 @@
         const msg = [
           'Hola Luca, te escribo desde la web:',
           `• Nombre: ${$('#cf-name').value.trim()}`,
-          `• Email: ${$('#cf-email').value.trim()}`,
           $('#cf-budget').value ? `• Presupuesto: ${$('#cf-budget').value}` : '',
           $('#cf-service').value ? `• Servicio: ${$('#cf-service').value}` : '',
           `• Detalles: ${$('#cf-details').value.trim()}`
@@ -1286,7 +1285,7 @@
         cobertura: 'foto',
         tarifaHora: 60,
         horas: 8,
-        sesiones: 0,
+        sesiones: 1,
         masDe300: false,
         extraFoto: false,
         extraVideo: false,

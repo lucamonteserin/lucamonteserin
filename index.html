@@ -459,6 +459,27 @@
   #fullscreen-menu .justify-between>img{display:none}
 }
 @media(max-width:767px){#fullscreen-menu .menu-photo-col{display:none}}
+/* Sobre mí: foto a sección completa */
+#proyectos{overflow:hidden;background:#050505}
+#proyectos .sobre-foto{margin:0}
+#proyectos .sobre-foto img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:768px){
+  #proyectos{display:flex;align-items:center;min-height:clamp(600px,66vw,900px)}
+  #proyectos .sobre-foto{position:absolute;inset:0}
+  #proyectos .sobre-foto img{object-position:30% 20%}
+  #proyectos .sobre-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,0) 30%,rgba(5,5,5,.72) 55%,rgba(5,5,5,.94) 100%)}
+  #proyectos>div{position:relative;grid-template-columns:1fr 1fr}
+  #proyectos .sobre-texto{grid-column:2}
+  #proyectos .sobre-texto p{color:#e4e4e7}
+}
+@media(max-width:767px){
+  #proyectos{padding-top:0}
+  #proyectos .sobre-foto{position:relative;height:clamp(360px,120vw,620px)}
+  #proyectos .sobre-foto img{object-position:50% 20%}
+  #proyectos .sobre-foto::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,#050505)}
+  #proyectos>div{position:relative;margin-top:-48px}
+  #proyectos .sobre-texto,#proyectos .sobre-texto h2{text-align:left}
+}
 </style>
 </head>
 
@@ -585,9 +606,7 @@
     </section>
 
     <section id="proyectos" aria-labelledby="sobre-title" class="relative py-24 bg-warm-950 z-20 border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center reveal">
-        <div class="w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0c] aspect-[3/2]">
-          <img
+      <figure class="sobre-foto"><img
             src="portada.webp"
             width="1268"
             height="844"
@@ -595,9 +614,9 @@
             decoding="async"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='hero-1.webp';}"
             class="w-full h-full object-cover object-top"
-          >
-        </div>
-        <div class="text-center md:text-left">
+          ></figure>
+      <div class="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center">
+        <div class="sobre-texto text-center md:text-left">
           <p class="section-kicker mb-4">Detrás de la cámara</p>
           <h2 id="sobre-title" class="section-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-6">Hola, soy Luca.</h2>
           <p class="text-sm sm:text-base leading-relaxed text-zinc-300 mb-4">Soy fotógrafo y filmmaker de Rafaela. Me dedico a contar historias a través de imágenes, acompañando quinceaños, bodas y graduaciones.</p>

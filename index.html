@@ -1215,17 +1215,71 @@
         syncFaqAndTarifas(cotizacionDolar);
       }));
 
-      // Formulario Contacto flotante -> WhatsApp
-      $('#contact-form')?.addEventListener('submit', e => {
+      // Formulario Contacto -> Correo (a hola@lucamonteserin.com.ar + auto-respuesta al cliente) + WhatsApp
+      $('#contact-form')?.addEventListener('submit', async e => {
         e.preventDefault();
+        const btn = $('#cf-submit');
+        const status = $('#cf-status');
+        const name = $('#cf-name').value.trim();
+        const whatsapp = $('#cf-whatsapp').value.trim();
+        const email = $('#cf-email').value.trim();
+        const coverage = $('#cf-coverage').value;
+        const service = $('#cf-service').value;
+        const details = $('#cf-details').value.trim();
+
         const msg = [
           'Hola Luca, te escribo desde la web:',
-          `• Nombre: ${$('#cf-name').value.trim()}`,
-          $('#cf-budget').value ? `• Presupuesto: ${$('#cf-budget').value}` : '',
-          $('#cf-service').value ? `• Servicio: ${$('#cf-service').value}` : '',
-          `• Detalles: ${$('#cf-details').value.trim()}`
-        ].filter(Boolean).join('\n');
-        window.open(`https://wa.me/5493492591128?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          `• Nombre: ${name}`,
+          `• WhatsApp: ${whatsapp}`,
+          `• Correo: ${email}`,
+          `• Cobertura: ${coverage}`,
+          `• Necesito: ${service}`,
+          `• Detalles: ${details}`
+        ].join('\n');
+
+        // 1) Abrir WhatsApp con los datos cargados
+        const waUrl = `https://wa.me/5493492591128?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+        // 2) Enviar correo a hola@lucamonteserin.com.ar y auto-respuesta al cliente
+        if (btn) btn.disabled = true;
+        if (status) {
+          status.textContent = 'Enviando tu solicitud por correo...';
+          status.classList.remove('hidden');
+        }
+
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/hola@lucamonteserin.com.ar', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `Nueva consulta: ${coverage} · ${service} (${name})`,
+              _template: 'table',
+              _captcha: 'false',
+              _autoresponse: `Hola ${name}, gracias por escribirme. Recibí tu solicitud de presupuesto para ${coverage} (${service}). Voy a evaluar los detalles y te respondo a la brevedad. — Luca Monteserin`,
+              Nombre: name,
+              WhatsApp: whatsapp,
+              email: email,
+              Cobertura: coverage,
+              Servicio: service,
+              Detalles: details
+            })
+          });
+
+          if (res.ok) {
+            if (status) status.textContent = '¡Listo! Recibí tu consulta y te enviamos un correo de confirmación.';
+            e.target.reset();
+          } else {
+            throw new Error('Error en el envío');
+          }
+        } catch (err) {
+          if (status) status.textContent = 'Se abrió WhatsApp. Si el correo no se envió, revisá tu conexión o enviá el mensaje por WhatsApp.';
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
 
       // Legales & Cookies

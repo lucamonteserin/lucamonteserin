@@ -422,6 +422,17 @@
 @media(max-width:639px){#presupuesto-seccion .ev-grid{gap:.375rem}}
 #slider-cinematico>h2,#slider-cinematico>.vx-filters{max-width:calc(var(--contenedor) - 2 * var(--margen));padding-inline:0}
 #presupuesto-seccion h2.text-white.text-center{font-size:clamp(2rem,4vw,3rem);text-align:left}
+/* Tarjetas del presupuesto destacadas */
+#presupuesto-seccion .ev-grid .ev-card::after{background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.25) 40%,rgba(0,0,0,0) 65%)}
+#presupuesto-seccion .ev-grid .ev-portada{transition:transform .5s var(--ease)}
+@media(hover:hover){#presupuesto-seccion .ev-grid .ev-card:hover .ev-portada{transform:scale(1.05)}}
+@media(min-width:640px){#presupuesto-seccion .ev-grid .ev-card{min-height:22.5rem}}
+@media(min-width:1024px){
+  #presupuesto-seccion .ev-grid .ev-card{min-height:22.5rem;padding:1.75rem}
+  #presupuesto-seccion .ev-grid .ev-card .text-lg{font-size:1.5rem;line-height:1.2}
+  #presupuesto-seccion .ev-grid .ev-card .opt-sub{font-size:.875rem}
+}
+@media(max-width:639px){#presupuesto-seccion .ev-grid .ev-card{min-height:14rem}}
 </style>
 </head>
 

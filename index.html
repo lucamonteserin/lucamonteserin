@@ -395,6 +395,34 @@
     #fullscreen-menu .menu-photo-col img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
     #fullscreen-menu .menu-nav-link { font-family: var(--font-sans) !important; letter-spacing: -0.03em; }
   </style>
+<style id="sistema-diseno">
+:root{--contenedor:1280px;--margen:24px;--seccion:64px;--titulo-gap:32px}
+@media(min-width:1024px){:root{--margen:40px;--seccion:96px;--titulo-gap:48px}}
+/* Mismo ancho y márgenes en todas las secciones */
+#servicios>div,#proyectos>div,#metodo>div,#tarifas>.max-w-5xl,#presupuesto-seccion>.max-w-3xl,#faq>.max-w-5xl,#contacto>div,footer>.max-w-7xl{box-sizing:border-box;width:100%;max-width:var(--contenedor);margin-inline:auto;padding-inline:var(--margen)}
+#presupuesto-seccion .max-w-3xl{max-width:var(--contenedor)}
+/* Mismo aire vertical */
+#servicios,#proyectos,#metodo,#tarifas,#presupuesto-seccion,#faq,#contacto,#slider-cinematico{padding-block:var(--seccion)}
+/* Una sola escala de títulos */
+#servicios h2,#proyectos h2,#metodo h2,#tarifas-title,#presupuesto-seccion h2,#faq-title,#slider-cinematico>h2{font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-transform:none;text-align:left;margin:0 0 16px}
+#tarifas-title,#presupuesto-seccion h2,#slider-cinematico>h2{margin-bottom:var(--titulo-gap)}
+#faq-title{margin-bottom:0}
+#metodo .max-w-2xl{margin-inline:0;text-align:left}
+#slider-cinematico>h2,#slider-cinematico>.vx-filters{box-sizing:border-box;max-width:var(--contenedor);margin-inline:auto;padding-inline:var(--margen);justify-content:flex-start}
+#slider-cinematico>h2 span{margin-left:.25em}
+/* Ofertas: dos columnas en pantallas grandes */
+#tarifa-items{text-transform:none;letter-spacing:0;font-size:.875rem}
+@media(min-width:1024px){
+  #tarifas .tarifas-panel>div:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-content:start}
+  #tarifas .tarifas-panel>div:first-child>*{grid-column:1;justify-self:start}
+  #tarifas .tarifas-panel>div:first-child>div:last-child{grid-column:2;grid-row:1/span 4;justify-self:stretch;margin:0;padding:0 0 0 48px;border-top:0;border-left:1px solid rgba(255,255,255,.1)}
+  #presupuesto-seccion .ev-grid .ev-card{min-height:22.5rem;padding:2rem}
+}
+#presupuesto-seccion .ev-grid{gap:1.25rem}
+@media(max-width:639px){#presupuesto-seccion .ev-grid{gap:.375rem}}
+#slider-cinematico>h2,#slider-cinematico>.vx-filters{max-width:calc(var(--contenedor) - 2 * var(--margen));padding-inline:0}
+#presupuesto-seccion h2.text-white.text-center{font-size:clamp(2rem,4vw,3rem);text-align:left}
+</style>
 </head>
 
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col overflow-x-hidden">

@@ -482,6 +482,20 @@
   #proyectos .sobre-texto,#proyectos .sobre-texto h2{text-align:left}
 }
 </style>
+
+<style id="tarifas-parallax-style">
+  /* Parallax sutil: solo se mueve la fotografía de fondo, no el contenido de ofertas. */
+  #tarifas { overflow: hidden; }
+  #tarifas .tarifas-bg {
+    top: -12.5%;
+    height: 125%;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #tarifas .tarifas-bg { will-change: auto; transform: none !important; }
+  }
+</style>
 </head>
 
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -568,7 +582,6 @@
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="camiypedro.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="recibida.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="gradu.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
-      <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="portada.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="portadagradu.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="absolute inset-0 z-10" style="background:linear-gradient(0deg,#050505 0%,rgba(5,5,5,.55) 22%,rgba(5,5,5,0) 55%)"></div>
 
@@ -1912,6 +1925,33 @@
       renderMomentos();
       syncAvailability();
     })();
+</script>
+
+<script id="tarifas-parallax-script">
+(() => {
+  const section = document.getElementById('tarifas');
+  const background = section?.querySelector('.tarifas-bg');
+  if (!section || !background || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let framePending = false;
+  const updateParallax = () => {
+    const rect = section.getBoundingClientRect();
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    // Progreso desde que la sección entra hasta que sale de la pantalla.
+    const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
+    const movement = (progress - 0.5) * rect.height * 0.18;
+    background.style.transform = `translate3d(0, ${movement.toFixed(2)}px, 0)`;
+    framePending = false;
+  };
+  const requestUpdate = () => {
+    if (framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(updateParallax);
+  };
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  requestUpdate();
+})();
 </script>
 </body>
 </html>

@@ -993,40 +993,64 @@
             <h3 class="text-xl sm:text-2xl font-medium text-white">Contame tu proyecto</h3>
             <span class="text-xs text-zinc-400">Rafaela, Castellanos, San Francisco, Crespo y Santa Fe</span>
           </div>
+
+          <!-- Nombre -->
           <div class="grid grid-cols-1 gap-4">
             <div>
               <label for="cf-name" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Nombre *</label>
-              <input id="cf-name" type="text" required placeholder="Tu nombre" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
+              <input id="cf-name" name="Nombre" type="text" required placeholder="Tu nombre" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
             </div>
-            </div>
+          </div>
+
+          <!-- WhatsApp y Correo -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="cf-budget" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Presupuesto</label>
-              <select id="cf-budget" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
-                <option value="">Elegí una opción</option>
-                <option value="Desde USD 600">Desde USD 600 (Estándar)</option>
-                <option value="USD 600 - 1000">USD 600 – 1.000</option>
-                <option value="Más de USD 1000">Más de USD 1.000</option>
-              </select>
+              <label for="cf-whatsapp" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">WhatsApp *</label>
+              <input id="cf-whatsapp" name="WhatsApp" type="tel" required placeholder="Ej: 3492 123456" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
             </div>
             <div>
-              <label for="cf-service" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Servicio</label>
-              <select id="cf-service" class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
-                <option value="">¿Qué necesitás?</option>
+              <label for="cf-email" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Correo electrónico *</label>
+              <input id="cf-email" name="email" type="email" required placeholder="tu@correo.com" class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Cobertura y Qué necesitás -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cf-coverage" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Cobertura *</label>
+              <select id="cf-coverage" name="Cobertura" required class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
+                <option value="">Elegí una cobertura</option>
                 <option value="Quinceaños">Quinceaños</option>
                 <option value="Bodas">Bodas</option>
                 <option value="Graduaciones">Graduaciones</option>
-                <option value="PH + Video">PH + Video</option>
+                <option value="Familias">Familias</option>
+                <option value="Marcas">Marcas</option>
+                <option value="Sesiones">Sesiones</option>
+              </select>
+            </div>
+            <div>
+              <label for="cf-service" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">¿Qué necesitás? *</label>
+              <select id="cf-service" name="Servicio" required class="w-full rounded-xl bg-[#111] border border-white/15 px-4 py-3 text-sm text-white focus:border-white/50 focus:outline-none">
+                <option value="">Elegí una opción</option>
+                <option value="Fotografía">Fotografía</option>
+                <option value="Filmación">Filmación</option>
+                <option value="Ambos">Ambos</option>
               </select>
             </div>
           </div>
+
+          <!-- Detalles -->
           <div>
             <label for="cf-details" class="block text-[11px] uppercase tracking-[.16em] text-zinc-400 mb-2">Detalles del proyecto *</label>
-            <textarea id="cf-details" rows="4" required placeholder="Fecha, salón, cantidad de invitados y lo que no puede faltar..." class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none"></textarea>
+            <textarea id="cf-details" name="Detalles" rows="4" required placeholder="Fecha, salón, cantidad de invitados y lo que no puede faltar..." class="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/50 focus:outline-none"></textarea>
           </div>
-          <button type="submit" class="w-full rounded-full bg-white text-black py-4 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-zinc-200 transition">
+
+          <button id="cf-submit" type="submit" class="w-full rounded-full bg-white text-black py-4 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-zinc-200 transition disabled:opacity-60">
             <span>Enviar mensaje</span><svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
+
+          <p id="cf-status" class="hidden text-xs text-center text-zinc-300"></p>
+
           <p class="text-[11px] uppercase tracking-[.12em] text-zinc-300 text-center">
             Usaré tus datos solo para responderte. Más información en la
             <button type="button" data-legal-doc="privacidad" class="underline text-white hover:text-zinc-200">Política de Privacidad</button>.

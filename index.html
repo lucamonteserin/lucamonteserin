@@ -496,6 +496,25 @@
     #tarifas .tarifas-bg { will-change: auto; transform: none !important; }
   }
 </style>
+<style id="ajustes-cobertura-sobre-ofertas">
+/* Cobertura: fotos más visibles, título centrado y efecto al pasar */
+#servicios .service-card.card-foto{min-height:480px;justify-content:center;text-align:center}
+#servicios .card-foto-velo{background:linear-gradient(transparent 55%,rgba(5,5,5,.75))}
+#servicios .card-foto-img{transition:transform .7s var(--ease),filter .7s var(--ease)}
+#servicios .card-foto h3{position:relative;padding-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.7);text-decoration:none;transition:transform .45s var(--ease),letter-spacing .45s var(--ease)}
+#servicios .card-foto h3::after{content:"";position:absolute;left:50%;bottom:0;width:100%;height:2px;background:#fff;transform:translateX(-50%) scaleX(0);transition:transform .45s var(--ease)}
+#servicios .card-foto:is(:hover,:focus-visible) .card-foto-img{transform:scale(1.08);filter:brightness(1.1)}
+#servicios .card-foto:is(:hover,:focus-visible) h3{transform:translateY(-10px);letter-spacing:.04em}
+#servicios .card-foto:is(:hover,:focus-visible) h3::after{transform:translateX(-50%) scaleX(1)}
+@media(max-width:767px){#servicios .service-card.card-foto{min-height:420px}}
+/* Sobre mí: parallax */
+#proyectos .sobre-foto{overflow:hidden}
+#proyectos .sobre-foto picture{position:relative;top:-12%;height:124%;will-change:transform}
+/* Ofertas: fundido entre fotos */
+#tarifas .tarifas-bg{opacity:0;transition:opacity 1.4s ease}
+#tarifas .tarifas-bg.activa{opacity:1}
+@media(prefers-reduced-motion:reduce){#proyectos .sobre-foto picture{top:0;height:100%;transform:none!important}}
+</style>
 </head>
 
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -582,6 +601,7 @@
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="camiypedro.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="recibida.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="gradu.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
+      <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="portada.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="hero-slide absolute inset-0"><img width="1920" height="1280" decoding="async" data-src="portadagradu.webp" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-100"></div>
       <div class="absolute inset-0 z-10" style="background:linear-gradient(0deg,#050505 0%,rgba(5,5,5,.55) 22%,rgba(5,5,5,0) 55%)"></div>
 
@@ -766,7 +786,10 @@
 
     <!-- TARIFAS FLOTANTE -->
     <section id="tarifas" aria-labelledby="tarifas-title">
-      <img src="gradu.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1280" class="tarifas-bg">
+      <img src="gradu.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1280" class="tarifas-bg activa">
+      <img src="graduacion.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1280" class="tarifas-bg">
+      <img src="promo2025.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1280" class="tarifas-bg">
+      <img src="portadagradu.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1280" class="tarifas-bg">
       <div class="tarifas-velo" aria-hidden="true"></div>
       <div class="max-w-5xl mx-auto px-6 lg:px-10 reveal">
         <h2 id="tarifas-title" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white mb-10">Ofertas de verano</h2>
@@ -1930,8 +1953,8 @@
 <script id="tarifas-parallax-script">
 (() => {
   const section = document.getElementById('tarifas');
-  const background = section?.querySelector('.tarifas-bg');
-  if (!section || !background || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const backgrounds = [...(section?.querySelectorAll('.tarifas-bg') || [])];
+  if (!section || !backgrounds.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let framePending = false;
   const updateParallax = () => {
@@ -1940,7 +1963,7 @@
     // Progreso desde que la sección entra hasta que sale de la pantalla.
     const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
     const movement = (progress - 0.5) * rect.height * 0.18;
-    background.style.transform = `translate3d(0, ${movement.toFixed(2)}px, 0)`;
+    backgrounds.forEach(bg => bg.style.transform = `translate3d(0, ${movement.toFixed(2)}px, 0)`);
     framePending = false;
   };
   const requestUpdate = () => {
@@ -1951,6 +1974,44 @@
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate, { passive: true });
   requestUpdate();
+})();
+</script>
+<script id="sobre-parallax-y-slider-ofertas">
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Parallax de la foto de "Sobre mí"
+  const figura = document.querySelector('#proyectos .sobre-foto');
+  const foto = figura?.querySelector('picture');
+  if (foto) {
+    let pendiente = false;
+    const mover = () => {
+      const r = figura.getBoundingClientRect();
+      const avance = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+      foto.style.transform = `translate3d(0, ${((avance - 0.5) * r.height * 0.22).toFixed(2)}px, 0)`;
+      pendiente = false;
+    };
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir, { passive: true });
+    pedir();
+  }
+
+  // Fotos que pasan en Ofertas (cambia cada 4,5 segundos)
+  const fotos = [...document.querySelectorAll('#tarifas .tarifas-bg')];
+  let actual = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    for (let paso = 1; paso < fotos.length; paso++) {
+      const i = (actual + paso) % fotos.length;
+      if (fotos[i].complete && fotos[i].naturalWidth) {
+        fotos[actual].classList.remove('activa');
+        fotos[i].classList.add('activa');
+        actual = i;
+        break;
+      }
+    }
+  }, 4500);
 })();
 </script>
 </body>

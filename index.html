@@ -367,6 +367,25 @@
 .service-card.card-foto{display:flex!important;align-items:flex-end}
 .social-icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid rgba(255,255,255,.18);border-radius:50%}
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+    html, body, button, input, select, textarea { font-family: var(--font-sans) !important; }
+    .font-mono, #dolar-badge, .faq-num, .tarifas-panel, #tarifas .tarifas-tab, .vx-filter, .vx-hint, #vx-tags span {
+      font-family: var(--font-mono) !important;
+    }
+
+    /* Menú pantalla completa split-screen */
+    #fullscreen-menu { overscroll-behavior: contain; }
+    #fullscreen-menu .menu-photo-col { position: relative; height: 100%; min-height: 100%; }
+    #fullscreen-menu .menu-photo-col img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    #fullscreen-menu .menu-nav-link { font-family: var(--font-sans) !important; letter-spacing: -0.03em; }
+  </style>
 </head>
 
 <body class="bg-warm-950 text-slate-200 font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col overflow-x-hidden">
@@ -384,56 +403,49 @@
     </div>
   </header>
 
- <div id="fullscreen-menu" aria-label="Navegación principal" class="fixed inset-0 z-50 hidden bg-[#050505] text-white transition-all duration-300">
-    <!-- Grilla dividida: foto a la izquierda (oculta en móvil) + panel de menú a la derecha -->
-    <div class="w-full h-full grid grid-cols-1 md:grid-cols-12">
-
+ <div id="fullscreen-menu" aria-label="Navegación principal" class="fixed inset-0 z-50 hidden h-screen w-screen overflow-hidden bg-[#050505] text-white">
+    <div class="grid h-full w-full grid-cols-1 md:grid-cols-12">
       <!-- Lado izquierdo: Tu foto portada.webp -->
-      <div class="hidden md:block md:col-span-7 relative overflow-hidden bg-[#0a0a0a]">
-        <img src="portada.webp" alt="Luca Monteserin, fotógrafo y filmmaker" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='hero-1.webp';}" class="w-full h-full object-cover object-top grayscale contrast-105">
-        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#050505]/70 pointer-events-none"></div>
+      <div class="menu-photo-col hidden md:block md:col-span-7 overflow-hidden bg-[#0a0a0a]">
+        <img src="portada.webp" alt="Luca Monteserin, fotógrafo y filmmaker" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='hero-1.webp';}" class="grayscale contrast-105">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0b0b0b]/80 pointer-events-none"></div>
       </div>
 
       <!-- Lado derecho: Navegación y contacto -->
-      <div class="md:col-span-5 flex flex-col justify-between bg-[#0b0b0b] border-l border-white/10 p-8 sm:p-12 lg:p-14 h-full overflow-y-auto">
-        
-        <!-- Cabecera: Botón Cerrar tipo píldora -->
+      <div class="md:col-span-5 flex h-full flex-col justify-between overflow-y-auto border-l border-white/10 bg-[#0b0b0b] p-7 sm:p-10 lg:p-12">
         <div class="flex items-center justify-between md:justify-end">
           <img src="/logo.svg" alt="Luca Monteserin" class="h-8 w-auto md:hidden">
-          <button id="close-menu-btn" type="button" class="px-5 py-2.5 rounded-full bg-white text-black text-[11px] font-bold uppercase tracking-[.16em] hover:bg-zinc-200 transition-colors cursor-pointer" aria-label="Cerrar menú">
+          <button id="close-menu-btn" type="button" class="rounded-full bg-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-[.16em] text-black hover:bg-zinc-200 transition-colors cursor-pointer" aria-label="Cerrar menú">
             Cerrar
           </button>
         </div>
 
-        <!-- Enlaces principales (tipografía grande y alineada a la izquierda) -->
-        <nav class="flex flex-col items-start space-y-2.5 sm:space-y-3 my-8">
-          <a href="/quinceanos/" class="menu-nav-link text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold uppercase tracking-tight leading-none text-white hover:text-zinc-400 transition-colors">Quinceaños</a>
-          <a href="/bodas/" class="menu-nav-link text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold uppercase tracking-tight leading-none text-white hover:text-zinc-400 transition-colors">Bodas</a>
-          <a href="/graduaciones/" class="menu-nav-link text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold uppercase tracking-tight leading-none text-white hover:text-zinc-400 transition-colors">Graduaciones</a>
-          <a href="/tienda/" class="menu-nav-link text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold uppercase tracking-tight leading-none text-white hover:text-zinc-400 transition-colors">Tienda digital</a>
-          
-          <div class="w-10 h-px bg-white/15 my-3"></div>
+        <nav class="my-8 flex flex-col items-start space-y-2.5">
+          <a href="/quinceanos/" class="menu-nav-link text-3xl sm:text-4xl font-bold uppercase leading-none text-white hover:text-zinc-400 transition-colors">Quinceaños</a>
+          <a href="/bodas/" class="menu-nav-link text-3xl sm:text-4xl font-bold uppercase leading-none text-white hover:text-zinc-400 transition-colors">Bodas</a>
+          <a href="/graduaciones/" class="menu-nav-link text-3xl sm:text-4xl font-bold uppercase leading-none text-white hover:text-zinc-400 transition-colors">Graduaciones</a>
+          <a href="/tienda/" class="menu-nav-link text-3xl sm:text-4xl font-bold uppercase leading-none text-white hover:text-zinc-400 transition-colors">Tienda digital</a>
 
-          <a href="#proyectos" data-target="#proyectos" class="menu-nav-link text-lg sm:text-xl font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Sobre mí</a>
-          <a href="#tarifas" data-target="#tarifas" class="menu-nav-link text-lg sm:text-xl font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Ofertas</a>
-          <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link text-lg sm:text-xl font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Presupuesto</a>
-          <a href="#faq" data-target="#faq" class="menu-nav-link text-lg sm:text-xl font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Preguntas</a>
-          <a href="#contacto" data-target="#contacto" class="menu-nav-link text-lg sm:text-xl font-semibold uppercase tracking-wide text-zinc-500 hover:text-white transition-colors">Contacto</a>
+          <div class="my-3 h-px w-10 bg-white/15"></div>
+
+          <a href="#proyectos" data-target="#proyectos" class="menu-nav-link text-base sm:text-lg font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Sobre mí</a>
+          <a href="#tarifas" data-target="#tarifas" class="menu-nav-link text-base sm:text-lg font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Ofertas</a>
+          <a href="#presupuesto-seccion" data-target="#presupuesto-seccion" class="menu-nav-link text-base sm:text-lg font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Presupuesto</a>
+          <a href="#faq" data-target="#faq" class="menu-nav-link text-base sm:text-lg font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Preguntas</a>
+          <a href="#contacto" data-target="#contacto" class="menu-nav-link text-base sm:text-lg font-semibold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors">Contacto</a>
         </nav>
 
-        <!-- Pie: Redes sociales y correo en formato editorial -->
-        <div class="flex flex-col gap-5 pt-6 border-t border-white/10 font-mono text-xs uppercase tracking-[.12em]">
-          <div class="flex flex-col gap-2">
-            <a href="https://instagram.com/lucamonteserin" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors inline-flex items-center gap-1.5">Instagram <span>↗</span></a>
-            <a href="https://youtube.com/@lucamonteserinph" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors inline-flex items-center gap-1.5">YouTube <span>↗</span></a>
-            <a href="https://wa.me/5493492591128" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors inline-flex items-center gap-1.5">WhatsApp <span>↗</span></a>
+        <div class="flex flex-col gap-4 border-t border-white/10 pt-5 text-xs uppercase tracking-[.12em]">
+          <div class="flex flex-col gap-1.5">
+            <a href="https://instagram.com/lucamonteserin" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors">Instagram ↗</a>
+            <a href="https://youtube.com/@lucamonteserinph" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors">YouTube ↗</a>
+            <a href="https://wa.me/5493492591128" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors">WhatsApp ↗</a>
           </div>
           <div>
-            <span class="block text-[10px] text-zinc-500 mb-1">Mail</span>
+            <span class="block text-[10px] text-zinc-500 mb-0.5">Mail</span>
             <a href="mailto:hola@lucamonteserin.com.ar" class="normal-case text-sm text-zinc-200 hover:text-white transition-colors">hola@lucamonteserin.com.ar</a>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -1254,6 +1266,7 @@
       // Formulario Contacto -> Correo (a hola@lucamonteserin.com.ar + auto-respuesta al cliente) + WhatsApp
       $('#contact-form')?.addEventListener('submit', async e => {
         e.preventDefault();
+        const form = e.currentTarget;
         const btn = $('#cf-submit');
         const status = $('#cf-status');
         const name = $('#cf-name').value.trim();
@@ -1272,47 +1285,44 @@
           `• Necesito: ${service}`,
           `• Detalles: ${details}`
         ].join('\n');
-
-        // 1) Abrir WhatsApp con los datos cargados
         const waUrl = `https://wa.me/5493492591128?text=${encodeURIComponent(msg)}`;
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-        // 2) Enviar correo a hola@lucamonteserin.com.ar y auto-respuesta al cliente
         if (btn) btn.disabled = true;
         if (status) {
-          status.textContent = 'Enviando tu solicitud por correo...';
+          status.textContent = 'Enviando solicitud por correo...';
           status.classList.remove('hidden');
         }
 
         try {
           const res = await fetch('https://formsubmit.co/ajax/hola@lucamonteserin.com.ar', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
               _subject: `Nueva consulta: ${coverage} · ${service} (${name})`,
               _template: 'table',
               _captcha: 'false',
-              _autoresponse: `Hola ${name}, gracias por escribirme. Recibí tu solicitud de presupuesto para ${coverage} (${service}). Voy a evaluar los detalles y te respondo a la brevedad. — Luca Monteserin`,
+              _replyto: email,
+              _autoresponse: `Hola ${name}, recibimos tu solicitud de presupuesto para ${coverage} (${service}). Vamos a evaluarla y te respondemos a la brevedad. — Luca Monteserin`,
               Nombre: name,
               WhatsApp: whatsapp,
-              email: email,
+              email,
               Cobertura: coverage,
               Servicio: service,
               Detalles: details
             })
           });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === 'false') throw new Error(data.message || 'Error FormSubmit');
 
-          if (res.ok) {
-            if (status) status.textContent = '¡Listo! Recibí tu consulta y te enviamos un correo de confirmación.';
-            e.target.reset();
-          } else {
-            throw new Error('Error en el envío');
+          if (status) {
+            status.innerHTML = `¡Listo! Enviamos tu consulta y la confirmación a tu correo. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline text-white ml-1">Abrir WhatsApp</a>`;
           }
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          form.reset();
         } catch (err) {
-          if (status) status.textContent = 'Se abrió WhatsApp. Si el correo no se envió, revisá tu conexión o enviá el mensaje por WhatsApp.';
+          if (status) {
+            status.innerHTML = `No se pudo confirmar el envío automático por correo (verificá la activación de FormSubmit en hola@lucamonteserin.com.ar). <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline text-white ml-1">Enviar por WhatsApp</a>`;
+          }
         } finally {
           if (btn) btn.disabled = false;
         }

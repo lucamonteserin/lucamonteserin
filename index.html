@@ -357,6 +357,15 @@
   #presupuesto-seccion .ev-card.ev-card::before { z-index:2; }
   #presupuesto-seccion .ev-card.opt-card.selected { border-color:#fff; box-shadow:0 0 0 3px #fff; }
   #presupuesto-seccion .ev-card.opt-card.selected::before { content:"✓"; position:absolute; top:.75rem; right:.75rem; width:2rem; height:2rem; border-radius:999px; background:#fff; color:#000; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  #presupuesto-seccion .ev-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; }
+  #presupuesto-seccion .ev-grid .ev-card { min-width:0; padding:1rem; }
+  @media(max-width:639px){
+    #presupuesto-seccion .ev-grid { gap:.375rem; }
+    #presupuesto-seccion .ev-grid .ev-card { min-height:9.5rem; padding:.5rem .25rem; border-radius:.75rem; text-align:center; gap:0; }
+    #presupuesto-seccion .ev-grid .ev-card .text-lg { font-size:clamp(.62rem,3vw,.85rem); line-height:1.2; letter-spacing:-.02em; }
+    #presupuesto-seccion .ev-grid .opt-sub { display:none; }
+    #presupuesto-seccion .ev-grid .ev-card.selected::before { top:.3rem; right:.3rem; width:1.25rem; height:1.25rem; font-size:.7rem; }
+  }
 </style>
 <style>
 .max-w-6xl{max-width:72rem}.aspect-\[3\/2\]{aspect-ratio:3/2}.object-top{object-position:top}
@@ -376,7 +385,7 @@
       --font-mono: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
     html, body, button, input, select, textarea { font-family: var(--font-sans) !important; }
-    .font-mono, #dolar-badge, .faq-num, .tarifas-panel, #tarifas .tarifas-tab, .vx-filter, .vx-hint, #vx-tags span {
+    .font-mono, .faq-num, .tarifas-panel, #tarifas .tarifas-tab, .vx-filter, .vx-hint, #vx-tags span {
       font-family: var(--font-sans) !important;
     }
 
@@ -652,9 +661,6 @@
     <section id="presupuesto-seccion" class="relative py-24 bg-warm-950 z-20 border-t border-white/5">
       <div class="max-w-3xl mx-auto px-5">
         <h2 class="text-3xl sm:text-5xl font-bold text-white text-center mb-8">Armá tu presupuesto</h2>
-        <div class="flex justify-end mb-3"><span id="dolar-badge" class="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full whitespace-nowrap">
-        USD oficial: $1.535
-      </span></div>
         <div class="w-full h-[2px] bg-white/10 overflow-hidden mb-6"><div id="progress-fill" class="h-full bg-white transition-all duration-500 ease-out" style="width:16.66%"></div></div>
         <!-- Indicador de paso -->
     <div class="flex items-center justify-between mb-6 sm:mb-8">
@@ -671,7 +677,7 @@
         <p class="text-sm sm:text-base text-zinc-400">Respondé unas preguntas rápidas y al final ves tu presupuesto. En graduaciones te enviamos una propuesta personalizada.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+      <div class="ev-grid">
         <button type="button" data-ev="quince" class="ev-card opt-card selected rounded-2xl p-6 text-left flex flex-col gap-4 cursor-pointer"><img class="ev-portada" src="xv.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="opt-icon w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
@@ -1193,8 +1199,6 @@
     };
 
     function syncFaqAndTarifas(dolar) {
-      const badge = $('#dolar-badge');
-      if (badge) badge.textContent = `USD oficial: $${Math.round(dolar).toLocaleString('es-AR')}`;
       $('#faq')?.querySelectorAll('[data-usd]').forEach(el => {
         el.textContent = Math.round(parseFloat(el.dataset.usd) * dolar).toLocaleString('es-AR');
       });
@@ -1382,8 +1386,6 @@
         .then(data => {
           if (data?.venta) {
             cotizacionDolar = Number(data.venta);
-            const badge = $('#dolar-badge');
-            if (badge) badge.textContent = `USD oficial: $${Math.round(cotizacionDolar).toLocaleString('es-AR')}`;
             syncFaqAndTarifas(cotizacionDolar);
             window.dispatchEvent(new CustomEvent('lm-dolar', { detail: cotizacionDolar }));
           }
@@ -1461,7 +1463,6 @@
 
       window.addEventListener('lm-dolar', e => {
         state.dolar = e.detail;
-        $('#dolar-badge').textContent = `USD oficial: ${fmtARS(state.dolar)}`;
         if (state.step === 6) renderResult();
       });
 
@@ -1487,7 +1488,6 @@
         $('#nav-footer').classList.toggle('hidden', target === 6);
         $('#btn-next-label').textContent = target === 5 ? (esGrad() ? 'Ver resumen' : 'Ver presupuesto') : 'Siguiente';
         $('#horas-wrap').classList.toggle('hidden', esGrad());
-        $('#dolar-badge').classList.toggle('hidden', esGrad());
         $('#datos-sub').textContent = esGrad() ? 'Completá estos datos para preparar tu presupuesto en PDF.' : 'Completá estos datos para armar tu presupuesto personalizado y ver el precio final.';
 
         syncAvailability();
@@ -1765,7 +1765,7 @@
           fecha ? `• Fecha: ${fecha}` : '',
           salon ? `• Salón / Lugar: ${salon}` : '',
           tel ? `• Celular: ${tel}` : '',
-          esGrad() ? '¿Me pasás el presupuesto en PDF?' : `• Total de lista: ${fmtARS(totalARS)} ARS (USD $${totalUSD} · ref. ${fmtARS(state.dolar)})`,
+          esGrad() ? '¿Me pasás el presupuesto en PDF?' : `• Total de lista: ${fmtARS(totalARS)} ARS (USD $${totalUSD})`,
           esGrad() ? '' : `• Contado / Transf. (15% OFF): ${fmtARS(cashARS)} ARS`
         ].filter(Boolean).join('\n');
 

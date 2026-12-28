@@ -451,7 +451,8 @@
 #fullscreen-menu .border-t span{color:#77756f;margin-bottom:8px}
 #fullscreen-menu .justify-between>img{filter:brightness(0)}
 #fullscreen-menu .menu-photo-col>div{display:none}
-#fullscreen-menu .menu-photo-col img{filter:grayscale(1);object-position:50% 25%}
+#fullscreen-menu .menu-photo-col img{filter:grayscale(0);object-position:50% 25%;transition:filter .5s ease}
+#fullscreen-menu .menu-photo-col:hover img{filter:grayscale(1)}
 @media(min-width:768px){
   #fullscreen-menu>.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(360px,1fr);grid-template-rows:100%}
   #fullscreen-menu .menu-photo-col{display:block}

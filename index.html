@@ -273,7 +273,7 @@
     #vx-close:hover { background: #1a1a1c; color: #fff; border-color: #1a1a1c; }
     .vx-grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0,1fr); text-align: left; }
     .vx-player { position: relative; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
-    #vx-frame { width: 100%; height: 100%; border: 0; display: block; }
+    #vx-player { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }
     .vx-thumbs { display: flex; gap: .6rem; overflow-x: auto; order: 2; }
     .vx-thumb { flex: 0 0 5.5rem; aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; opacity: .65; background: #111; transition: opacity .2s ease; }
     .vx-thumb:hover { opacity: .9; }
@@ -652,38 +652,86 @@
             <button type="button" class="vx-thumb" data-cat="quince" aria-label="XV EMA" data-drive-id="1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB" data-title="XV EMA" data-tags="Quinceaños, Filmación" data-text=""><img src="https://drive.google.com/thumbnail?id=1RG3UWWkSxgOtMiL72--E9SS2h3MinHHB&sz=w400" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>
           </div>
           <div class="vx-player">
-            <iframe id="vx-frame" title="Reproductor de video" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <video id="vx-player" controls playsinline preload="metadata" aria-label="Reproductor de mejores videos"></video>
           </div>
           <div class="vx-info"><div id="vx-tags"></div><h3 id="vx-title"></h3><p id="vx-text"></p></div>
         </div>
       </dialog>
       <script>
       (() => {
-        const $ = q => document.querySelector(q);
-        const d = $('#vx'), frame = $('#vx-frame');
-        const thumbs = [...document.querySelectorAll('.vx-thumb')];
-        const filters = [...document.querySelectorAll('.vx-filter')];
-        let activeCat = 'todos';
-        const visibleThumbs = () => thumbs.filter(t => activeCat === 'todos' || t.dataset.cat === activeCat);
-        const show = t => {
-          if (!t) return;
-          const id = (t.dataset.driveId || '').trim();
-          frame.src = id ? `https://drive.google.com/file/d/${id}/preview?autoplay=1` : '';
-          thumbs.forEach(x => x.setAttribute('aria-current', String(x === t)));
-          $('#vx-title').textContent = t.dataset.title;
-          $('#vx-text').textContent = id ? t.dataset.text : 'Cargá el ID de Google Drive en data-drive-id para reproducir este video.';
-          $('#vx-tags').replaceChildren(...t.dataset.tags.split(',').map(n => Object.assign(document.createElement('span'), { textContent: n.trim() })));
+        const section = document.querySelector('#slider-cinematico');
+        if (!section) return;
+        const dialog = section.querySelector('#vx');
+        const player = section.querySelector('#vx-player');
+        const thumbs = [...section.querySelectorAll('.vx-thumb')];
+        const openButton = section.querySelector('#vx-open');
+        const closeButton = section.querySelector('#vx-close');
+        let currentIndex = 0;
+        let playlistActive = false;
+
+        // Google Drive entrega el archivo como medio reproducible; el evento
+        // "ended" del elemento video permite pasar al siguiente sin temporizadores.
+        const sourceFor = id => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+
+        const updateDetails = (thumb, index) => {
+          thumbs.forEach((item, i) => {
+            item.setAttribute('aria-current', String(i === index));
+          });
+          section.querySelector('#vx-title').textContent = thumb.dataset.title || '';
+          section.querySelector('#vx-text').textContent = thumb.dataset.text || '';
+          section.querySelector('#vx-tags').replaceChildren(
+            ...(thumb.dataset.tags || '').split(',').filter(Boolean).map(tag => {
+              const span = document.createElement('span');
+              span.textContent = tag.trim();
+              return span;
+            })
+          );
         };
-        const applyFilter = cat => {
-          activeCat = cat;
-          filters.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.cat === cat)));
-          thumbs.forEach(t => { t.hidden = !(cat === 'todos' || t.dataset.cat === cat); });
+
+        const playAt = async (index) => {
+          if (!thumbs.length) return;
+          currentIndex = (index + thumbs.length) % thumbs.length;
+          const thumb = thumbs[currentIndex];
+          const id = (thumb.dataset.driveId || '').trim();
+          updateDetails(thumb, currentIndex);
+          player.pause();
+          player.removeAttribute('src');
+          player.load();
+          if (!id) return;
+          player.src = sourceFor(id);
+          try {
+            await player.play();
+          } catch (error) {
+            // Si el navegador bloquea el inicio, los controles quedan disponibles.
+            console.warn('No se pudo iniciar la reproducción automática:', error);
+          }
         };
-        filters.forEach(f => f.onclick = () => applyFilter(f.dataset.cat));
-        $('#vx-open').onclick = () => { const list = visibleThumbs(); show(list[0] || thumbs[0]); d.showModal(); document.body.style.overflow = 'hidden'; };
-        $('#vx-close').onclick = () => d.close();
-        d.addEventListener('close', () => { frame.src = ''; document.body.style.overflow = ''; });
-        thumbs.forEach(t => t.onclick = () => show(t));
+
+        openButton.addEventListener('click', () => {
+          playlistActive = true;
+          dialog.showModal();
+          document.body.style.overflow = 'hidden';
+          playAt(currentIndex);
+        });
+
+        closeButton.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => {
+          playlistActive = false;
+          player.pause();
+          player.removeAttribute('src');
+          player.load();
+          document.body.style.overflow = '';
+        });
+
+        thumbs.forEach((thumb, index) => {
+          thumb.addEventListener('click', () => {
+            if (playlistActive) playAt(index);
+          });
+        });
+
+        player.addEventListener('ended', () => {
+          if (playlistActive) playAt(currentIndex + 1);
+        });
       })();
       </script>
     </section>
